@@ -1,8 +1,7 @@
 import { icon } from "../layout.mjs";
-import { heroGlow, afterHero } from "../ui.mjs";
+import { heroGlow, afterHero, field } from "../ui.mjs";
 import { site, services } from "../../site.config.mjs";
 
-const field = "w-full rounded-xl border border-surface-700 bg-surface-950/60 px-4 py-3 text-sm text-surface-100 placeholder-surface-500 outline-none transition-colors focus:border-primary-400";
 
 export const contactPage = {
   path: "/contact",
