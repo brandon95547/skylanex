@@ -22,9 +22,18 @@
     });
   }
 
+  // A step a visitor took; nothing happens where analytics isn't running.
+  var track = function (name) {
+    if (window.dataLayer) { (function () { window.dataLayer.push(arguments); })("event", name); }
+  };
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest('a[href^="/signup"]')) { track("sign_up_start"); }
+  });
+
   /* ---- Newsletter signup ---- */
   var newsletter = document.querySelector("form[data-newsletter]");
   if (newsletter) {
+    newsletter.addEventListener("submit", function () { track("newsletter_submit"); });
     fetch(newsletter.getAttribute("action") + "/open?brand=" + encodeURIComponent(newsletter.getAttribute("data-newsletter")))
       .then(function (r) { return r.json(); })
       .then(function (state) { newsletter.hidden = !state.open; })
@@ -155,6 +164,7 @@
         })
         .then(function () {
           form.reset();
+          track("generate_lead");
           say("Thanks — your message has been sent.", OK);
         })
         .catch(function (err) {
