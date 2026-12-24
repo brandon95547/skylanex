@@ -4,6 +4,7 @@ export const site = {
   name: "Skylanex",
   tagline: "Websites, apps & AI software",
   domain: "https://www.skylanex.com", // canonical is www (site forces www + https)
+  gaMeasurementId: "G-9QTFWHWVF7", // Google Analytics; public by nature. Blank turns it off.
   email: "info@skylanex.com",
   owner: "Brandon Sanders",
   location: "Mooresboro, NC",

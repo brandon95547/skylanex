@@ -187,7 +187,7 @@ export function layout({ title, metaTitle, description, path = "/", content = ""
   <meta name="description" content="${esc(desc)}" />
   <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />
   <meta name="theme-color" content="#0a0b12" />
-  <link rel="canonical" href="${canonical}" />
+${site.gaMeasurementId ? `  <meta name="ga-measurement-id" content="${site.gaMeasurementId}" />\n` : ""}  <link rel="canonical" href="${canonical}" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/images/skylanex-mark.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -4,9 +4,8 @@ import { site } from "../../site.config.mjs";
 // Privacy and Terms, because the footer links to them.
 //
 // WRITTEN FROM WHAT THE SITE ACTUALLY DOES, not from a template. This is a static site
-// with no analytics, no cookies, no local storage and no third-party fonts — verified by
-// grepping for every one of those before writing a word. The only personal data it ever
-// receives is whatever someone types into the contact form. Saying more than that would be
+// whose one third party is Google Analytics (assets/js/main.js), with no third-party
+// fonts. The only personal details anyone types in go through the contact form. Saying more than that would be
 // inventing obligations; saying less would be hiding the one thing that matters.
 //
 // NOT LEGAL ADVICE, and it should be read by someone before it stands as the site's
@@ -43,20 +42,19 @@ export const privacyPage = legalPage({
   file: "privacy.html",
   title: "Privacy Policy",
   description: "What " + site.name + " collects, what it does not, and how to reach us about it.",
-  updated: "September 2026",
+  updated: "December 2026",
   body: [
     `<div>${h("The short version")}${p(
-      `This site sets no cookies, runs no analytics, and loads nothing from a third party. The only personal information ${site.name} receives is what you choose to type into the contact form.`
+      `We use Google Analytics to count visits and see which pages people read. It sets cookies. Beyond that, the only personal information ${site.name} receives is what you choose to type into the contact form.`
     )}</div>`,
-    `<div>${h("What we collect")}${p("Only what you send us:")}${ul([
+    `<div>${h("What we collect")}${p("What you send us, and what a visit records:")}${ul([
       "<strong>Contact form.</strong> Your name, email address, and message. It is delivered to us as email so we can reply.",
       "<strong>Server logs.</strong> Our web server records the standard request line — IP address, page requested, timestamp, browser user agent — as every web server does. These are used to keep the site running and secure, and are not linked to anything else.",
+      "<strong>Google Analytics.</strong> Which pages were opened, roughly where from, on what kind of device, and which site sent you. It uses cookies that tell a returning visitor from a new one. Google processes this for us; see <a class=\"text-primary-200 hover:text-primary-200\" href=\"https://policies.google.com/technologies/partner-sites\">how Google uses it</a>. You can block the cookies in your browser, or use Google's <a class=\"text-primary-200 hover:text-primary-200\" href=\"https://tools.google.com/dlpage/gaoptout\">opt-out add-on</a>.",
     ])}</div>`,
     `<div>${h("What we do not collect")}${ul([
-      "No cookies of any kind, including analytics or advertising cookies.",
-      "No analytics or tracking scripts.",
-      "No browser storage. Nothing is written to local or session storage.",
-      "No third-party fonts, embeds, or content delivery networks — fonts are served from this domain, so no other company sees your visit.",
+      "No advertising cookies, and no advertising.",
+      "No third-party fonts or embeds — fonts are served from this domain.",
       "No accounts, and no profiles built about you.",
     ])}</div>`,
     `<div>${h("How we use it")}${p(

@@ -2,6 +2,26 @@
 (function () {
   "use strict";
 
+  /* ---- Google Analytics ---- */
+  // Third-party, so it is fetched only after the page has loaded and the browser is idle.
+  // It runs on the live site alone, and reports the address without its query string.
+  var gaMeta = document.querySelector('meta[name="ga-measurement-id"]');
+  if (gaMeta && /(^|\.)skylanex\.com$/.test(location.hostname) && !/^\/(login|signup)\b/.test(location.pathname)) {
+    var loadAnalytics = function () {
+      window.dataLayer = window.dataLayer || [];
+      var gtag = function () { window.dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", gaMeta.content, { page_location: location.origin + location.pathname });
+      var tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaMeta.content);
+      document.head.appendChild(tag);
+    };
+    window.addEventListener("load", function () {
+      (window.requestIdleCallback || function (run) { setTimeout(run, 1); })(loadAnalytics);
+    });
+  }
+
   /* ---- Mobile menu ---- */
   var toggle = document.getElementById("menu-toggle");
   var menu = document.getElementById("mobile-menu");
