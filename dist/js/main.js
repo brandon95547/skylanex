@@ -137,7 +137,8 @@
           message: body,
           reply_to: email,
           // Hidden field — a real visitor never sees it, so anything here is a bot.
-          website: (data.get("website") || "").toString()
+          website: (data.get("website") || "").toString(),
+          elapsed: Math.round(performance.now())
         })
       })
         .then(function (res) {
