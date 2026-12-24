@@ -1,3 +1,4 @@
+import { field } from "./ui.mjs";
 // layout.mjs — HTML shell (head, nav, mobile menu, footer) + icon set.
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -316,6 +317,14 @@ function footer(path) {
             <a href="/contact" class="inline-flex items-center gap-2 hover:text-fg">${icon("mail", "h-4 w-4 text-primary-200")} ${site.email}</a>
             <p class="flex max-w-xs items-start gap-2">${icon("pin", "mt-0.5 h-4 w-4 shrink-0 text-primary-200")} Charlotte · Greenville–Spartanburg · Remote</p>
           </div>
+          <!-- Shown by main.js once Opios says signups are open. -->
+          <form method="post" action="/opios/join" data-newsletter="Skylanex" class="mt-6 max-w-xs" hidden>
+            <label for="newsletter-email" class="text-sm font-medium text-fg">Get Skylanex updates by email</label>
+            <input type="hidden" name="brand" value="Skylanex" />
+            <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" class="mt-2 ${field}" />
+            <button type="submit" class="btn btn-primary mt-2">Subscribe</button>
+          </form>
         </div>
         ${cols
           .map(

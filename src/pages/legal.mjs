@@ -49,6 +49,7 @@ export const privacyPage = legalPage({
     )}</div>`,
     `<div>${h("What we collect")}${p("What you send us, and what a visit records:")}${ul([
       "<strong>Contact form.</strong> Your name, email address, and message. It is delivered to us as email so we can reply.",
+      "<strong>Newsletter.</strong> If you sign up for email updates, we keep your address once you confirm it. Every email has an unsubscribe link.",
       "<strong>Accounts.</strong> If you sign up to use a tool here, such as Shot Matrix, we keep your name, email address and sign-in details. The account is the same one Phansora uses, and signing in sets a session cookie.",
       "<strong>Server logs.</strong> Our web server records the standard request line — IP address, page requested, timestamp, browser user agent — as every web server does. These are used to keep the site running and secure, and are not linked to anything else.",
       "<strong>Google Analytics.</strong> Which pages were opened, roughly where from, on what kind of device, and which site sent you. It uses cookies that tell a returning visitor from a new one. Google processes this for us; see <a class=\"text-primary-200 hover:text-primary-200\" href=\"https://policies.google.com/technologies/partner-sites\">how Google uses it</a>. You can block the cookies in your browser, or use Google's <a class=\"text-primary-200 hover:text-primary-200\" href=\"https://tools.google.com/dlpage/gaoptout\">opt-out add-on</a>.",

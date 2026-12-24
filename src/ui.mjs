@@ -145,3 +145,6 @@ export function ctaBadge(cls = "h-24 w-24") {
     <svg viewBox="0 0 1152 924" class="relative h-1/2 w-1/2 text-primary-200"><use href="#skx-eagle"/></svg>
   </span>`;
 }
+
+// A text field, as the contact form and the footer's signup draw it.
+export const field = "w-full rounded-xl border border-surface-700 bg-surface-950/60 px-4 py-3 text-sm text-surface-100 placeholder-surface-500 outline-none transition-colors focus:border-primary-400";

@@ -22,6 +22,15 @@
     });
   }
 
+  /* ---- Newsletter signup ---- */
+  var newsletter = document.querySelector("form[data-newsletter]");
+  if (newsletter) {
+    fetch(newsletter.getAttribute("action") + "/open?brand=" + encodeURIComponent(newsletter.getAttribute("data-newsletter")))
+      .then(function (r) { return r.json(); })
+      .then(function (state) { newsletter.hidden = !state.open; })
+      .catch(function () { /* stays hidden */ });
+  }
+
   /* ---- Mobile menu ---- */
   var toggle = document.getElementById("menu-toggle");
   var menu = document.getElementById("mobile-menu");
