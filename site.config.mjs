@@ -37,7 +37,7 @@ export const site = {
 // profile would tell Google the wrong entity owns it.
 export const social = [
   { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/profile.php?id=61592734813287", org: true },
-  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/skylanex_/", org: true },
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/xphansorax/", org: true },
   { label: "GitHub", icon: "github", href: "https://github.com/brandon95547" },
   // The channel is Phansora's, not a Skylanex-branded one. Deliberate: it is where the
   // video is, and the footer already links Phansora as a product.
