@@ -736,6 +736,14 @@ export const products = {
       // something honest on the other side of it.
       href: "/products/mercavo",
     },
+    // No href: there is no page to open yet, so the card says "Coming soon" and is not a link.
+    {
+      name: "Motius",
+      blurb: "Learn piano in your browser, one lit-up note at a time.",
+      category: "saas",
+      badge: "Web App",
+      icon: "headphones",
+    },
   ],
 
   // Creative reel. Not on the products page any more — kept because the films exist and

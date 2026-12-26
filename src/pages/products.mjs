@@ -66,7 +66,7 @@ function productCard(p) {
   return `<article class="reveal group flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6 transition-colors hover:border-primary-500/50">
     <span class="grid h-12 w-12 place-items-center rounded-xl ring-1 ring-inset ${lane.tile}">${icon(p.icon, "h-5 w-5")}</span>
     <h3 class="mt-5 text-lg font-bold text-fg">
-      <a href="${p.href}"${external(p.href)} class="after:absolute after:inset-0 focus:outline-none focus-visible:underline">${p.name}</a>
+      ${p.href ? `<a href="${p.href}"${external(p.href)} class="after:absolute after:inset-0 focus:outline-none focus-visible:underline">${p.name}</a>` : p.name}
     </h3>
     <p class="mt-2 mb-4 text-sm leading-relaxed text-fg-secondary">${p.blurb}</p>
     <!-- mt-auto, so the badge and the link below it sit on one baseline across the row
@@ -77,7 +77,7 @@ function productCard(p) {
          marks made a uniform row of cards look like two different kinds of thing; that a
          link leaves the site is already carried by target/rel and by the hostname in the
          status bar. -->
-    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-200">${p.cta || "View details"} ${icon("arrow", "h-4 w-4")}</span>
+    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${p.href ? `text-primary-200">${p.cta || "View details"} ${icon("arrow", "h-4 w-4")}` : `text-fg-secondary">Coming soon`}</span>
   </article>`;
 }
 
