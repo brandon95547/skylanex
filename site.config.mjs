@@ -11,7 +11,7 @@ export const site = {
   description:
     "Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.",
   phansoraUrl: "https://www.phansora.com",
-  twitter: "@skylanex_",
+  twitter: "@_skylanex_",
   // Where the studio says it is. `line` is the sentence the homepage and footer show;
   // `served` is the Organization schema's areaServed. Mooresboro itself is too small to
   // be a search term, so the site names the two metros it sits between. Remote clients
@@ -43,7 +43,7 @@ export const social = [
   // The channel is Phansora's, not a Skylanex-branded one. Deliberate: it is where the
   // video is, and the footer already links Phansora as a product.
   { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@Phansora-h8t" },
-  { label: "X", icon: "twitter", href: "https://x.com/skylanex_", org: true },
+  { label: "X", icon: "twitter", href: "https://x.com/_skylanex_", org: true },
 ];
 
 // Top navigation (order matters). `path` is the built file's route.
