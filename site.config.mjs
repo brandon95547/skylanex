@@ -5,6 +5,7 @@ export const site = {
   tagline: "Websites, apps & AI software",
   domain: "https://www.skylanex.com", // canonical is www (site forces www + https)
   gaMeasurementId: "G-9QTFWHWVF7", // Google Analytics; public by nature. Blank turns it off.
+  recaptchaSiteKey: "6Lc7-VEuAAAAAH5uEPJJUvWk2iulbsqZ85HXemU8", // Google reCAPTCHA for the contact form; public by nature. Its secret half is in phansora-api. Blank = no box.
   email: "info@skylanex.com",
   owner: "Brandon Sanders",
   location: "Mooresboro, NC",

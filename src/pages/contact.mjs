@@ -39,15 +39,13 @@ export const contactPage = {
             <option value="Something else">Something else</option>
           </select>
         </label>
-        <!-- Honeypot: hidden from people and screen readers, skipped by tab. Bots fill
-             every input they find, and the API drops any submission that has this set. -->
-        <div class="hidden" aria-hidden="true">
-          <label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
-        </div>
         <label class="mt-4 block">
           <span class="mb-1.5 block text-sm font-medium text-surface-200">Project details</span>
           <textarea name="message" rows="5" required placeholder="A sentence or two about what you’re building…" class="${field}"></textarea>
         </label>
+        <!-- Google's box is 304 by 78 px, or 164 by 144 where the form is narrower.
+             Its room is kept so the button doesn't move. -->
+        ${site.recaptchaSiteKey ? `<div data-recaptcha="${site.recaptchaSiteKey}" class="mt-5 min-h-[78px] max-[386px]:min-h-[144px] text-sm text-fg-secondary"></div>` : ""}
         <button type="submit" class="btn btn-primary mt-5 w-full sm:w-auto">Send message ${icon("arrow", "h-4 w-4")}</button>
         <p id="form-note" class="mt-3 text-sm text-fg-muted"></p>
       </form>

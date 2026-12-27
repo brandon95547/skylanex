@@ -96,6 +96,34 @@
   /* ---- Contact form: POST to the API, mailto only if it is unreachable ---- */
   var form = document.getElementById("contact-form");
   if (form) {
+    // Google's "I'm not a robot" box. Its script is large and third-party, so it is
+    // fetched only as the box nears the screen. The API checks the token.
+    var captchaHolder = form.querySelector("[data-recaptcha]");
+    var captcha = null, captchaWidget;
+    if (captchaHolder) {
+      window.onRecaptchaLoad = function () {
+        captchaWidget = window.grecaptcha.render(captchaHolder, {
+          sitekey: captchaHolder.getAttribute("data-recaptcha"),
+          theme: "dark",
+          size: captchaHolder.clientWidth < 304 ? "compact" : "normal"
+        });
+        captcha = window.grecaptcha;
+      };
+      var captchaNear = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
+        captchaNear.disconnect();
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.google.com/recaptcha/api.js?render=explicit&onload=onRecaptchaLoad";
+        script.onerror = function () {
+          captchaHolder.textContent =
+            "The \"I'm not a robot\" box didn't load. Please turn off your ad blocker and reload the page.";
+        };
+        document.head.appendChild(script);
+      }, { rootMargin: "400px" });
+      captchaNear.observe(captchaHolder);
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var note = document.getElementById("form-note");
@@ -125,6 +153,12 @@
         return;
       }
 
+      var token = captcha ? captcha.getResponse(captchaWidget) : "";
+      if (captchaHolder && !token) {
+        say("Please tick \"I'm not a robot\" first.", BAD);
+        return;
+      }
+
       var to = form.getAttribute("data-email") || "info@skylanex.com";
       var endpoint = form.getAttribute("data-endpoint") || "/api/contact";
       var subject = "Skylanex inquiry" + (topic ? " — " + topic : "") + " — " + name;
@@ -145,9 +179,7 @@
           subject: subject,
           message: body,
           reply_to: email,
-          // Hidden field — a real visitor never sees it, so anything here is a bot.
-          website: (data.get("website") || "").toString(),
-          elapsed: Math.round(performance.now())
+          captcha: token
         })
       })
         .then(function (res) {
@@ -183,6 +215,8 @@
         })
         .finally(function () {
           if (submitBtn) { submitBtn.disabled = false; }
+          // A token works only once.
+          if (captcha) { captcha.reset(captchaWidget); }
         });
     });
   }
