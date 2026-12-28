@@ -44,23 +44,57 @@
   var toggle = document.getElementById("menu-toggle");
   var menu = document.getElementById("mobile-menu");
   if (toggle && menu) {
+    var header = document.getElementById("site-nav");
+    var behind = document.querySelectorAll("body > main, body > footer");
+    var isOpen = function () { return menu.classList.contains("is-open"); };
     var setOpen = function (open) {
       menu.classList.toggle("is-open", open);
       toggle.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      // the page the menu covers is out of reach of the keyboard and screen readers
+      behind.forEach(function (el) { el.inert = open; });
     };
+    // Safari takes the focus off a menu link when the button is pressed, and doesn't give it
+    // to the button. So it is noted before the press, and only then moved to the button:
+    // a plain tap had no focus to keep, and gets no focus ring.
+    var focusWasInMenu = false;
+    toggle.addEventListener("pointerdown", function () {
+      focusWasInMenu = menu.contains(document.activeElement);
+    });
     toggle.addEventListener("click", function () {
-      setOpen(!menu.classList.contains("is-open"));
+      setOpen(!isOpen());
+      if (focusWasInMenu) toggle.focus();
+      focusWasInMenu = false;
     });
     // close when a link is tapped
     menu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { setOpen(false); });
     });
-    // close on Escape
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menu.classList.contains("is-open")) setOpen(false);
+      if (!isOpen()) return;
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.focus();
+      } else if (e.key === "Tab") {
+        // Tab goes round the header and the menu, and never leaves them
+        var stops = [header, menu].reduce(function (all, part) {
+          return all.concat(Array.from(part.querySelectorAll("a[href], button")));
+        }, []).filter(function (el) { return el.getClientRects().length; });
+        var first = stops[0], last = stops[stops.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    // the full menu takes over on a wide screen, where the button that closes this one is gone
+    window.addEventListener("resize", function () {
+      if (isOpen() && !toggle.getClientRects().length) setOpen(false);
     });
   }
 
