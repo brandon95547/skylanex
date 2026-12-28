@@ -43,7 +43,7 @@ function accountPage({ mode, title, lead, fields, submit, switchText, switchLabe
         <form id="account-form" data-mode="${mode}" class="space-y-4" novalidate>
           ${fields}
           <p id="account-error" class="text-sm text-rose-300" role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary min-h-[3rem] w-full text-base"><span data-label>${submit}</span></button>
+          <button type="submit" class="btn btn-signature min-h-[3rem] w-full text-base"><span data-label>${submit}</span></button>
         </form>
       </div>
 
@@ -66,7 +66,7 @@ export const loginPage = {
       title: "Log in",
       lead: "To use Shot Matrix, our free screenshot tool.",
       fields: [
-        label("Email", `<input name="email" type="email" inputmode="email" autocomplete="email username" autocapitalize="off" spellcheck="false" required class="${field}" />`),
+        label("Email", `<input name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" required class="${field}" />`),
         `<div>${label("Password", `<input name="password" type="password" autocomplete="current-password" required class="${field}" />`)}
         ${passwordReset}</div>`,
       ].join("\n          "),
@@ -91,7 +91,7 @@ export const signupPage = {
       title: "Create an account",
       lead: "Free. It’s what lets you use Shot Matrix, and it keeps the tool free for everyone.",
       fields: [
-        label("Email", `<input name="email" type="email" inputmode="email" autocomplete="email username" autocapitalize="off" spellcheck="false" required class="${field}" />`),
+        label("Email", `<input name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" required class="${field}" />`),
         label("Password", `<input name="password" type="password" autocomplete="new-password" aria-describedby="password-rules" required class="${field}" />
           <span id="password-rules" class="mt-1.5 block text-xs leading-relaxed text-fg-muted">At least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol.</span>`),
         label("Confirm password", `<input name="password_confirm" type="password" autocomplete="new-password" required class="${field}" />`),

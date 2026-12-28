@@ -14,7 +14,7 @@
 //   npm run og -- /products   regenerate one route
 //
 // The card is composed as HTML and screenshotted rather than drawn, so it inherits
-// the real site: the same brand field, the same constellation, the same eagle, the
+// the real site: the same brand field, the same eagle, the
 // same two typefaces. A card drawn separately drifts from the site the first time
 // the palette moves.
 
@@ -22,30 +22,16 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { site } from "../site.config.mjs";
 import { eagleSprite, mark } from "../src/layout.mjs";
 import { pages, ogSlug } from "../src/pages-index.mjs";
+import { ROOT, fontFace, requireChrome, screenshot } from "./render.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "assets", "images", "og");
-
-const CHROME =
-  process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 const W = 1200;
 const H = 630;
-
-// Fonts are inlined as data URIs. Headless Chrome renders a file:// page, and a
-// file:// @font-face request is blocked by default — embedding sidesteps the flag
-// and makes the temp file self-contained.
-function fontFace(family, file, weightRange) {
-  const b64 = fs.readFileSync(path.join(ROOT, "assets", "fonts", file)).toString("base64");
-  return `@font-face{font-family:"${family}";font-weight:${weightRange};font-display:block;
-    src:url(data:font/woff2;base64,${b64}) format("woff2");}`;
-}
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -66,6 +52,10 @@ function eyebrowFor(page) {
     "/products/shot-matrix": "Free developer tool",
     "/products/archis": "Free naming tool",
     "/products/mercavo": "WordPress plugin",
+    "/updates": "What’s new and next",
+    "/products/talari": "Illustrated book studio",
+    "/products/motius": "Piano lessons",
+    "/products/pulse": "For TikTok LIVE",
     "/phansora": "The AI creation suite",
     "/privacy": "Legal",
     "/terms": "Legal",
@@ -104,29 +94,29 @@ function cardHtml(page) {
     body{
       position:relative;
       font-family:"Inter",sans-serif;
-      color:#e7eef5;
+      color:#f7f4ef;
       background:
-        radial-gradient(90% 70% at 82% 8%, rgba(21,79,121,.32) 0%, transparent 62%),
-        radial-gradient(70% 60% at 6% 96%, rgba(5,50,70,.42) 0%, transparent 58%),
-        #06090e;
+        radial-gradient(90% 70% at 82% 8%, rgba(255,255,255,.07) 0%, transparent 62%),
+        radial-gradient(70% 60% at 6% 96%, rgba(255,255,255,.04) 0%, transparent 58%),
+        #101012;
     }
     .glow{position:absolute;border-radius:9999px;filter:blur(80px);pointer-events:none}
-    .glow-a{left:50%;top:-18%;width:720px;height:420px;transform:translateX(-50%);background:rgba(21,143,224,.15)}
-    .glow-b{right:-8%;top:16%;width:420px;height:320px;background:rgba(11,180,219,.10)}
+    .glow-a{left:50%;top:-18%;width:720px;height:420px;transform:translateX(-50%);background:rgba(255,255,255,.05)}
+    .glow-b{right:-8%;top:16%;width:420px;height:320px;background:rgba(255,255,255,.04)}
     .wrap{position:relative;height:100%;display:flex;flex-direction:column;
       justify-content:space-between;padding:64px 72px}
     .brand{display:flex;align-items:center;gap:16px}
-    .brand svg{width:52px;height:52px;color:#fff}
+    .brand svg{width:52px;height:52px;color:#f7f4ef}
     .brand span{font-family:"Saira",sans-serif;font-weight:600;font-size:26px;
-      letter-spacing:.22em;text-transform:uppercase;color:#fff;line-height:1}
+      letter-spacing:.22em;text-transform:uppercase;color:#f7f4ef;line-height:1}
     .eyebrow{font-family:"Saira",sans-serif;font-weight:600;font-size:17px;
-      letter-spacing:.18em;text-transform:uppercase;color:#5ee7ff;margin-bottom:20px}
+      letter-spacing:.18em;text-transform:uppercase;color:#d6d3cd;margin-bottom:20px}
     h1{font-family:"Saira",sans-serif;font-weight:800;font-size:${size}px;line-height:1.06;
-      letter-spacing:.005em;color:#fff;max-width:960px;text-wrap:balance}
-    .sub{margin-top:22px;font-size:24px;line-height:1.45;color:#a3b6cb;max-width:820px}
+      letter-spacing:.005em;color:#f7f4ef;max-width:960px;text-wrap:balance}
+    .sub{margin-top:22px;font-size:24px;line-height:1.45;color:#b9b7b3;max-width:820px}
     .foot{display:flex;align-items:flex-end;justify-content:space-between}
     .domain{font-family:"Saira",sans-serif;font-weight:600;font-size:19px;
-      letter-spacing:.14em;text-transform:uppercase;color:#7389a4}
+      letter-spacing:.14em;text-transform:uppercase;color:#96949a}
     /* The banner's diagonal, as a lit hairline — the same motif that seams the hero. */
     .chev{position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none}
   </style></head><body>
@@ -135,10 +125,10 @@ function cardHtml(page) {
     <svg class="chev" viewBox="0 0 1440 64" preserveAspectRatio="none" fill="none">
       <path d="M0 63.5 L1010 63.5 L1136 6 L1440 6" stroke="url(#g)" stroke-width="1.25"/>
       <defs><linearGradient id="g" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#61c7ff" stop-opacity="0"/>
-        <stop offset=".62" stop-color="#61c7ff" stop-opacity=".5"/>
-        <stop offset=".78" stop-color="#5ee7ff" stop-opacity=".85"/>
-        <stop offset="1" stop-color="#61c7ff" stop-opacity=".08"/>
+        <stop stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset=".62" stop-color="#ffffff" stop-opacity=".5"/>
+        <stop offset=".78" stop-color="#ffffff" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
       </linearGradient></defs>
     </svg>
     <div class="wrap">
@@ -188,21 +178,8 @@ const SHOT_H = ENCODER && ENCODER.bin !== "sips" ? H + 200 : H;
 function shoot(page, tmpDir) {
   const slug = ogSlug(page.path);
   const htmlPath = path.join(tmpDir, `${slug}.html`);
-  fs.writeFileSync(htmlPath, cardHtml(page), "utf8");
   const png = path.join(ENCODER ? tmpDir : OUT, `${slug}.png`);
-  execFileSync(
-    CHROME,
-    [
-      "--headless",
-      "--disable-gpu",
-      "--hide-scrollbars",
-      "--force-device-scale-factor=1",
-      `--window-size=${W},${SHOT_H}`,
-      `--screenshot=${png}`,
-      `file://${htmlPath}`,
-    ],
-    { stdio: "pipe" }
-  );
+  screenshot({ html: cardHtml(page), htmlPath, png, width: W, height: SHOT_H });
   if (ENCODER) {
     execFileSync(ENCODER.bin, ENCODER.args(png, path.join(OUT, `${slug}.jpg`)), { stdio: "pipe" });
   }
@@ -210,10 +187,7 @@ function shoot(page, tmpDir) {
 }
 
 function main() {
-  if (!fs.existsSync(CHROME)) {
-    console.error(`Chrome not found at ${CHROME}. Set CHROME_PATH to override.`);
-    process.exit(1);
-  }
+  requireChrome();
   const only = process.argv.slice(2);
   const indexed = pages.filter((p) => !p.noindex); // no card for a page kept out of search
   const targets = only.length ? indexed.filter((p) => only.includes(p.path)) : indexed;

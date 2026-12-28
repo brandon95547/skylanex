@@ -1,0 +1,66 @@
+{
+  "products": [
+    {
+      "name": "Book Alchemy",
+      "line": "Turns any book or long document into an audio course.",
+      "status": "launched"
+    },
+    {
+      "name": "Chrono Origin",
+      "line": "Traces any story or claim back to its earliest source.",
+      "status": "launched"
+    },
+    {
+      "name": "Narrava Studio",
+      "line": "Makes videos from script to final cut.",
+      "status": "in progress"
+    },
+    {
+      "name": "Research Atlas",
+      "line": "Turns research into a visual map of sources and ideas.",
+      "status": "launched"
+    },
+    {
+      "name": "SpokenVerse",
+      "line": "Turns writing into natural-sounding speech.",
+      "status": "launched"
+    },
+    {
+      "name": "Talari",
+      "line": "Designs illustrated books, page by page.",
+      "status": "in progress"
+    },
+    {
+      "name": "Archis",
+      "line": "Creates new names from ancient word roots.",
+      "status": "launched"
+    },
+    {
+      "name": "Mercavo",
+      "line": "Online stores for WordPress, without WooCommerce.",
+      "status": "planned"
+    },
+    {
+      "name": "Motius",
+      "line": "Teaches piano in your browser, with lessons and games.",
+      "status": "in progress"
+    },
+    {
+      "name": "Pulse",
+      "line": "Reads your TikTok LIVE comments out loud.",
+      "status": "planned"
+    },
+    {
+      "name": "Shot Matrix",
+      "line": "Screenshots any site in every browser and screen size.",
+      "status": "launched"
+    },
+    {
+      "name": "UI Bible",
+      "line": "Design standards and working code for every interface.",
+      "status": "launched"
+    }
+  ],
+  "updates": [],
+  "releases": []
+}

@@ -16,7 +16,11 @@ import { productsPage } from "./pages/products.mjs";
 import { shotMatrixPage } from "./pages/shotmatrix.mjs";
 import { archisPage } from "./pages/archis.mjs";
 import { mercavoPage } from "./pages/mercavo.mjs";
+import { talariPage } from "./pages/talari.mjs";
+import { motiusPage } from "./pages/motius.mjs";
+import { pulsePage } from "./pages/pulse.mjs";
 import { phansoraPage } from "./pages/phansora.mjs";
+import { updatePages } from "./pages/updates.mjs";
 import { aboutPage } from "./pages/about.mjs";
 import { contactPage } from "./pages/contact.mjs";
 import { privacyPage, termsPage } from "./pages/legal.mjs";
@@ -34,7 +38,11 @@ export const pages = [
   shotMatrixPage,
   archisPage,
   mercavoPage,
+  talariPage,
+  motiusPage,
+  pulsePage,
   phansoraPage,
+  ...updatePages,
   aboutPage,
   contactPage,
   privacyPage,

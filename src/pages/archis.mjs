@@ -50,7 +50,7 @@ export const archisPage = {
     "Free name generator: describe what a name should carry and Archis blends real roots from Greek, Latin, Sanskrit and more into new words, with their origins.",
   render: () => `
   ${heroGlow(`
-    <div class="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
+    <div class="mx-auto max-w-page px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
       <nav aria-label="Breadcrumb" class="mb-6 text-sm text-fg-muted">
         <a href="/products" class="hover:text-fg">Products</a> <span aria-hidden="true" class="mx-1.5">/</span> <span class="text-fg-secondary">Archis</span>
       </nav>
@@ -58,7 +58,7 @@ export const archisPage = {
       <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight text-fg sm:text-5xl">Names that have never been said, from roots that have.</h1>
       <p class="mt-5 max-w-2xl text-lg leading-relaxed text-fg-secondary">Tell Archis what a name should carry — <span class="text-fg">truth, wisdom, hidden knowledge</span> — and it finds the roots that hold those ideas across the old languages, then blends them into a word that is new. Click any name and it shows the roots, the languages, and the join.</p>
       <div class="mt-9 flex flex-wrap items-center gap-3">
-        <a href="${APP}" class="btn btn-primary min-h-[3.25rem] px-6 text-base">Open Archis ${icon("arrow", "h-4 w-4")}</a>
+        <a href="${APP}" class="btn btn-signature min-h-[3.25rem] px-6 text-base">Open Archis ${icon("arrow", "h-4 w-4")}</a>
         <a href="${REPO}" target="_blank" rel="noopener" class="btn btn-ghost min-h-[3.25rem] px-6 text-base">${icon("github", "h-4 w-4")} View on GitHub</a>
       </div>
     </div>

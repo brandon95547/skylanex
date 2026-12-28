@@ -6,7 +6,7 @@
   <title>Shot Matrix — free cross-browser screenshot tool · Skylanex</title>
   <meta name="description" content="Free cross-browser screenshot tool: capture any page in Chromium, Firefox and WebKit at eight device widths, and catch layout breaks and failed requests." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#0a0b12" />
+  <meta name="theme-color" content="#101012" />
   <meta name="ga-measurement-id" content="G-9QTFWHWVF7" />
   <link rel="canonical" href="https://www.skylanex.com/products/shot-matrix/" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -31,7 +31,7 @@
        is otherwise discovered only after the CSS parses, which puts it a full
        round trip behind the stylesheet that asks for it. -->
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/app.css?v=5f27233b03" />
+  <link rel="stylesheet" href="/css/app.css?v=90503bb451" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.skylanex.com/#org","name":"Skylanex","url":"https://www.skylanex.com/","logo":"https://www.skylanex.com/images/skylanex-mark-512.png","image":"https://www.skylanex.com/images/og/home.jpg","description":"Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.","email":"info@skylanex.com","founder":{"@type":"Person","name":"Brandon Sanders","sameAs":["https://github.com/brandon95547"]},"address":{"@type":"PostalAddress","addressLocality":"Mooresboro","addressRegion":"NC","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Charlotte, NC"},{"@type":"City","name":"Gastonia, NC"},{"@type":"City","name":"Shelby, NC"},{"@type":"City","name":"Spartanburg, SC"},{"@type":"City","name":"Greenville, SC"},{"@type":"City","name":"Gaffney, SC"},{"@type":"State","name":"North Carolina"},{"@type":"State","name":"South Carolina"},{"@type":"Country","name":"United States"}],"knowsAbout":["Web Design","Web Application Development","Mobile App Development","Artificial Intelligence","Machine Learning","Natural Language Processing","Computer Vision","AI Application Development","Large Language Models"],"sameAs":["https://www.facebook.com/profile.php?id=61592734813287","https://www.instagram.com/xphansorax/","https://x.com/_skylanex_"]},{"@type":"WebSite","@id":"https://www.skylanex.com/#website","url":"https://www.skylanex.com/","name":"Skylanex","publisher":{"@id":"https://www.skylanex.com/#org"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.skylanex.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.skylanex.com/products/"},{"@type":"ListItem","position":3,"name":"Shot Matrix","item":"https://www.skylanex.com/products/shot-matrix/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shot Matrix","url":"https://www.skylanex.com/products/shot-matrix/","description":"Free cross-browser screenshot tool: capture any page in Chromium, Firefox and WebKit at eight device widths, and catch layout breaks and failed requests.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@id":"https://www.skylanex.com/#org"}}</script>
@@ -41,7 +41,7 @@
 
   <!-- ===== NAV ===== -->
   <header id="site-nav" class="sticky top-0 z-50 border-b border-transparent transition-colors">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+    <nav class="mx-auto flex max-w-page items-center justify-between px-5 py-4 sm:px-8">
       <a href="/" class="group flex items-center gap-2.5" aria-label="Skylanex home">
     <svg class="h-9 w-9 text-fg shrink-0 transition-colors" viewBox="0 0 1152 924" aria-hidden="true">
     <use href="#skx-eagle" />
@@ -108,7 +108,7 @@
     
     <!-- Below lg the copy reaches the right-hand side, where the line rises: keep it clear. -->
     <div class="relative pb-6 lg:pb-0">
-    <div class="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
+    <div class="mx-auto max-w-page px-5 pb-24 pt-16 sm:px-8 sm:pt-20">
       <nav aria-label="Breadcrumb" class="mb-6 text-sm text-fg-muted">
         <a href="/products/" class="hover:text-fg">Products</a> <span aria-hidden="true" class="mx-1.5">/</span> <span class="text-fg-secondary">Shot Matrix</span>
       </nav>
@@ -125,7 +125,7 @@
           placeholder="https://your-site.com"
           class="w-full rounded-xl border border-surface-700 bg-surface-950/80 py-3.5 pl-12 pr-4 text-base text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-primary-400" />
       </div>
-      <button id="sm-go" type="submit" class="btn btn-primary min-h-[3.25rem] shrink-0 px-6 text-base">
+      <button id="sm-go" type="submit" class="btn btn-signature min-h-[3.25rem] shrink-0 px-6 text-base">
         <span data-label>Capture screenshots</span> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
       </button>
     </div>
@@ -256,7 +256,7 @@
         <linearGradient id="skx-chev" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
           <stop stop-color="var(--color-primary-400)" stop-opacity="0"/>
           <stop offset="0.62" stop-color="var(--color-primary-400)" stop-opacity="0.5"/>
-          <stop offset="0.78" stop-color="var(--color-secondary-300)" stop-opacity="0.85"/>
+          <stop offset="0.78" stop-color="var(--color-primary-200)" stop-opacity="0.85"/>
           <stop offset="1" stop-color="var(--color-primary-400)" stop-opacity="0.08"/>
         </linearGradient>
       </defs>
@@ -338,7 +338,7 @@
         <p class="mt-3 leading-relaxed text-fg-secondary">The same matrix with no limits. It uses real pixel densities, can render dark mode, and takes a <code class="whitespace-nowrap rounded bg-surface-800 px-1.5 py-0.5 text-[0.9em] text-fg">--dismiss</code> selector for cookie banners. Each run writes a contact sheet you open locally.</p>
         <a href="https://github.com/brandon95547/shotmatrix" target="_blank" rel="noopener" class="btn btn-ghost mt-6"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-2.97 18.32c.47.09.64-.2.64-.45v-1.6c-2.62.57-3.17-1.26-3.17-1.26-.43-1.09-1.05-1.38-1.05-1.38-.86-.59.07-.58.07-.58.95.07 1.45.98 1.45.98.84 1.45 2.21 1.03 2.75.79.09-.61.33-1.03.6-1.27-2.09-.24-4.29-1.05-4.29-4.65 0-1.03.37-1.87.97-2.53-.1-.24-.42-1.2.09-2.5 0 0 .79-.25 2.59.97a9 9 0 0 1 4.72 0c1.8-1.22 2.59-.97 2.59-.97.51 1.3.19 2.26.09 2.5.6.66.97 1.5.97 2.53 0 3.61-2.2 4.4-4.3 4.64.34.29.64.87.64 1.75v2.6c0 .25.17.55.65.45A9.4 9.4 0 0 0 12 2.6z" fill="currentColor" stroke="none"/></svg> View on GitHub</a>
       </div>
-      <pre class="overflow-x-auto rounded-2xl border border-surface-800 bg-surface-950 p-5 text-sm leading-7 text-fg"><code><span class="text-fg-muted"># Node 18+ and about 400 MB of browsers</span>
+      <pre tabindex="0" role="region" aria-label="Commands to run Shot Matrix" class="overflow-x-auto rounded-2xl border border-surface-800 bg-surface-950 p-5 text-sm leading-7 text-fg"><code><span class="text-fg-muted"># Node 18+ and about 400 MB of browsers</span>
 git clone https://github.com/brandon95547/shotmatrix
 cd shotmatrix && npm install
 npx playwright install chromium firefox webkit
@@ -363,7 +363,7 @@ node shot.mjs https://your-site.com</code></pre>
   </main>
 
   <footer class="border-t border-surface-800 bg-surface-950">
-    <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+    <div class="mx-auto max-w-page px-5 py-14 sm:px-8">
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
         <div>
           <a href="/" class="group flex items-center gap-2.5" aria-label="Skylanex home">
@@ -399,7 +399,7 @@ node shot.mjs https://your-site.com</code></pre>
         </div><div>
           <h3 class="eyebrow text-fg-secondary">Company</h3>
           <ul class="mt-4 space-y-2.5 text-sm">
-            <li><a href="/about/" class="text-surface-50 hover:text-primary-200">About Us</a></li><li><a href="/products/" class="text-surface-50 hover:text-primary-200">Products</a></li><li><a href="/contact/" class="text-surface-50 hover:text-primary-200">Contact</a></li><li><a href="https://www.phansora.com" class="text-surface-50 hover:text-primary-200">Phansora ↗</a></li>
+            <li><a href="/about/" class="text-surface-50 hover:text-primary-200">About Us</a></li><li><a href="/products/" class="text-surface-50 hover:text-primary-200">Products</a></li><li><a href="/updates/" class="text-surface-50 hover:text-primary-200">Product updates</a></li><li><a href="/contact/" class="text-surface-50 hover:text-primary-200">Contact</a></li><li><a href="https://www.phansora.com" class="text-surface-50 hover:text-primary-200">Phansora ↗</a></li>
           </ul>
         </div>
         <div>
@@ -419,7 +419,7 @@ node shot.mjs https://your-site.com</code></pre>
     </div>
   </footer>
 
-  <script src="/js/main.js?v=4e4bc51474" defer></script>
+  <script src="/js/main.js?v=b667c3c71a" defer></script>
   <script src="/js/shotmatrix.js?v=bd65af97a5" defer></script>
 </body>
 </html>

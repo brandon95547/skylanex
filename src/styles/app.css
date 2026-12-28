@@ -1,16 +1,12 @@
 /* Skylanex — Tailwind entry + design tokens.
  *
- * Four semantic ramps declared in @theme, with a safelist so every shade is always
- * available. The values are transcribed from the design token sheet, not sampled:
+ * Black and white, the look Phansora's public site has: near-black grounds, off-white
+ * type, light buttons. Color comes from the pictures, and from one button.
  *
- *   surface   — the sheet's neutral scale, mapped by USAGE (see the ramp's own note)
- *   primary   — #2563EB, the brand blue. CTAs, links, focus.
- *   secondary — cyan. The glows, the lit constellation nodes, the second half of the
- *               brand gradient. This is where the OLD `accent` went: it was cyan, and
- *               everything that used it wanted a cooler blue rather than a new hue.
- *   accent    — violet. New with the redesign and deliberately unused so far. Reach
- *               for it when a design asks for contrast AGAINST the blue, never for
- *               "a second blue" — that is what secondary is.
+ *   surface — the grounds, the borders and the quiet end of the text
+ *   primary — off-white. Links, icons, tinted chips, every ordinary button.
+ *   accent  — violet. The page's one main button (.btn-signature) and the focus ring,
+ *             nothing else.
  *
  * emerald / rose stay from Tailwind defaults for success and error only.
  */
@@ -58,7 +54,7 @@
 @source "../../dist/**/*.html";
 
 /* Always compile the full semantic ramps (mirrors Phansora's safelist). */
-@source inline("{bg,text,border,ring,from,via,to,fill,divide}-{primary,secondary,accent,surface,emerald,rose}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("{bg,text,border,ring,from,via,to,fill,divide}-{primary,accent,surface,emerald,rose}-{50,100,200,300,400,500,600,700,800,900,950}");
 @source inline("{bg,text,border,ring}-surface-850");
 @source inline("text-{fg,fg-secondary,fg-muted}");
 
@@ -67,129 +63,73 @@
    * button touch below about 850px, so the `md` step (768px) is too early for them. */
   --breakpoint-nav: 57.5rem;
 
-  /* ================================================================
-   * Skylanex design tokens v1.0 — transcribed from the design sheet.
-   *
-   * READ THIS BEFORE CHANGING A HEX. These are not sampled or invented; every value
-   * below is the one written on the sheet. Two exceptions, both flagged in place:
-   * primary-100 and accent-100, whose labels are corrupted in the source PNG.
-   *
-   * The sheet defines 50–500 only. Steps 600–950 are extensions, because the markup
-   * already uses them (from-primary-900, and the gradients that build on it) and a
-   * missing step compiles to nothing rather than to an error. They continue the same
-   * hue rather than introducing a new one — see each ramp.
-   * ================================================================ */
+  /* `max-w-page`: a block that carries its own side padding (header, footer, heroes).
+   * It is 6xl plus that padding, so its text starts where the sections' text does. */
+  --container-page: 76rem;
 
-  /* ---- surface: the sheet's neutral scale, mapped BY USAGE ----------------
-   * The sheet names five surfaces (Background, Surface 1/2/3, Border) alongside an
-   * eleven-step neutral scale. The markup addresses them as surface-50..950, so the
-   * two are reconciled here by what each step is actually FOR rather than by number:
-   *
-   *   950  Background      #0A0A0F   the page          (22 uses)
-   *   900  Surface 1       #111827   cards and panels  (43 uses)
-   *   850  Surface 2       #1A1F2E   elevated
-   *   800  Border/Divider  #2A3344   every border      (42 uses)
-   *   700  Surface 3       #1F2937   the raised edge
-   *
-   * Below 700 it is the neutral scale unchanged, which is where the text steps live. */
-  --color-surface-50: #f3f4f6;
-  --color-surface-100: #e5e7eb;
-  --color-surface-200: #d1d5db;
-  --color-surface-300: #9ca3af;
-  --color-surface-400: #6b7280;
-  --color-surface-500: #4b5563;
-  --color-surface-600: #374151;
-  --color-surface-700: #1f2937;
-  --color-surface-800: #2a3344;
-  --color-surface-850: #1a1f2e;
-  --color-surface-900: #111827;
-  --color-surface-950: #0a0a0f;
+  /* The values are Phansora's (its site-theme.css), so the two sites match. */
 
-  /* ---- primary: the brand blue -------------------------------------------
-   * 500 is #2563EB, the sheet's brand blue and the fill on every primary button.
-   * 400 is the hover step, and it is LIGHTER — which is why btn-primary:hover reads
-   * as lifting rather than dimming.
-   * 600–950 continue into navy for the gradient backgrounds; 950 is #0F172A, which
-   * the sheet names as the start of its Dark Blue Gradient. */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #bfdbfe;   /* label corrupted in the sheet PNG — inferred */
-  --color-primary-200: #93c5fd;
-  --color-primary-300: #60a5fa;
-  --color-primary-400: #3b82f6;
-  --color-primary-500: #2563eb;
-  --color-primary-600: #1d4ed8;
-  --color-primary-700: #1e40af;
-  --color-primary-800: #1e3a8a;
-  --color-primary-900: #172554;
-  --color-primary-950: #0f172a;
+  /* ---- surface: by what each step is for ----------------------------------
+   *   950 the page · 900 cards and panels · 850 elevated · 800 every border
+   *   700 a field's border, the raised edge · 600 a ghost button's border
+   *   500 and up: quiet text, placeholders */
+  --color-surface-50: #fdfcfa;
+  --color-surface-100: #f7f4ef;
+  --color-surface-200: #e0deda;
+  --color-surface-300: #c2c2c1;
+  --color-surface-400: #a3a3a3;
+  --color-surface-500: #919093;
+  --color-surface-600: #4d4d55;
+  --color-surface-700: #3a3a40;
+  --color-surface-800: #2e2e33;
+  --color-surface-850: #252529;
+  --color-surface-900: #1c1c1f;
+  --color-surface-950: #101012;
 
-  /* ---- secondary: cyan ----------------------------------------------------
-   * New with this redesign, and the far end of the sheet's Primary Gradient
-   * (#2563EB → #06B6D4). Nothing in the markup reaches for it yet. */
-  --color-secondary-50: #ecfeff;
-  --color-secondary-100: #cffafe;
-  --color-secondary-200: #a5f3fc;
-  --color-secondary-300: #67e8f9;
-  --color-secondary-400: #22d3ee;
-  --color-secondary-500: #06b6d4;
-  --color-secondary-600: #0891b2;
-  --color-secondary-700: #0e7490;
-  --color-secondary-800: #155e75;
-  --color-secondary-900: #164e63;
-  --color-secondary-950: #083344;
+  /* ---- primary: off-white --------------------------------------------------
+   * 100 fills a button and 200 is link text. 500 is mostly used thinned, as the tint
+   * behind an icon or a chip. A label on a solid step up to 500 is dark, never white. */
+  --color-primary-50: #ffffff;
+  --color-primary-100: #f7f4ef;
+  --color-primary-200: #e8e5e0;
+  --color-primary-300: #dcd9d5;
+  --color-primary-400: #cfccc8;
+  --color-primary-500: #c2c2c1;
+  --color-primary-600: #919093;
+  --color-primary-700: #66666b;
+  --color-primary-800: #424249;
+  --color-primary-900: #2e2e33;
+  --color-primary-950: #1c1c1f;
 
-  /* ---- accent: violet -----------------------------------------------------
-   * Was a glow cyan under the old palette. It is violet now, and the cyan it used to
-   * be has become `secondary` — so anything that wanted "a second blue" should reach
-   * for secondary, and anything that wanted contrast against the blue wants accent. */
-  --color-accent-50: #f3f0ff;
-  --color-accent-100: #ede9fe;   /* label corrupted in the sheet PNG — inferred */
-  --color-accent-200: #ddd6fe;
-  --color-accent-300: #c4b5fd;
-  --color-accent-400: #a78bfa;
-  --color-accent-500: #8b5cf6;
-  --color-accent-600: #7c3aed;
-  --color-accent-700: #6d28d9;
-  --color-accent-800: #5b21b6;
-  --color-accent-900: #4c1d95;
-  --color-accent-950: #2e1065;
+  /* ---- accent: violet, with the orchid that lights it ---------------------- */
+  --color-accent-50: #f5f2ff;
+  --color-accent-100: #ebe5ff;
+  --color-accent-200: #d9ceff;
+  --color-accent-300: #c3b2ff;
+  --color-accent-400: #a68cff;
+  --color-accent-500: #8b66ff;
+  --color-accent-600: #7040ee;
+  --color-accent-700: #5a2fd0;
+  --color-accent-800: #4824a8;
+  --color-accent-900: #341a7a;
+  --color-accent-950: #1f0f4c;
+  --color-orchid: #b03a9e;
 
-  /* ---- foreground: the text ladder ---------------------------------------
-   * SEPARATE FROM THE NEUTRAL SCALE ON PURPOSE, and that separation is the fix.
-   *
-   * ui.skylanex.com/dark-theme#accessibility sets three text ratios against the page:
-   * primary 15.0, body 9.4, captions 8.2 — and captions must still clear 4.7 on the
-   * lightest ground anything sits on. The sheet's neutral scale has no steps at those
-   * numbers: its 300 measures 7.78 and its 400 measures 4.09 here, so the two steps
-   * carrying most of the site's prose were both under the caption floor, and 400 was
-   * under it by half. That is the "too dark to read" everyone was seeing.
-   *
-   * These are the design system's own values, verified on THIS site's grounds rather
-   * than assumed from its page — the canvas here is #0a0a0f against the system's
-   * #101010, so every ratio measures a little higher, never lower.
-   *
-   *   fg            15.55 page · 13.97 card · 9.99 on the lightest ground
-   *   fg-secondary   9.74 · 8.75 · 6.26
-   *   fg-muted       8.50 · 7.64 · 5.46
-   *
-   * NOT WHITE, deliberately. Pure white reads 19.75 here, and the standard caps primary
-   * at 15.0 specifically to stay below the point where light type blooms on a dark
-   * field. White survives in one place: on a brand fill, where a label is measured
-   * against the fill and not the page.
-   *
-   * The neutral scale is untouched and still does surfaces and borders. */
-  --color-fg: #e5e4e3;
-  --color-fg-secondary: #b6b6b6;
-  --color-fg-muted: #aaaaaa;
+  /* ---- foreground: the text ladder -----------------------------------------
+   * Kept apart from the surfaces so a ground can move without moving the text.
+   * Off-white rather than white, which blooms on a dark page. Every step clears
+   * 4.5:1 on the lightest ground text sits on. */
+  --color-fg: #f7f4ef;
+  --color-fg-secondary: #c2c2c1;
+  --color-fg-muted: #a3a3a3;
 
-  /* ---- semantic ----------------------------------------------------------
-   * State only, never decoration. `info` is deliberately the same hex as
-   * primary-400: on this site an informational message IS the brand blue. */
+  /* ---- semantic -
+   * State only, never decoration. */
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
-  --color-info: #3b82f6;
-  --color-muted: #6b7280;
+  --color-info: #c2c2c1;
+  --color-muted: #919093;
 
   /* ---- type ---------------------------------------------------------------
    * Inter throughout. Saira is gone: the sheet's font stack does not include it, and
@@ -251,11 +191,11 @@
     font-family: var(--font-display);
   }
   ::selection {
-    background-color: var(--color-primary-500);
+    background-color: var(--color-accent-600);
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--color-accent-400);
     outline-offset: 2px;
   }
 }
@@ -277,7 +217,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.6rem;
+    border-radius: 9999px;
     padding: 0.75rem 1.4rem;
     font-size: 0.9rem;
     font-weight: 600;
@@ -285,11 +225,21 @@
     transition: background-color .2s, border-color .2s, color .2s, transform .2s;
   }
   .btn-primary {
-    background-color: var(--color-primary-500);
-    color: #fff;
-    box-shadow: 0 10px 30px -12px var(--color-primary-700);
+    background-color: var(--color-primary-100);
+    color: var(--color-surface-950);
   }
-  .btn-primary:hover { background-color: var(--color-primary-400); }
+  .btn-primary:hover { background-color: var(--color-primary-50); }
+  /* The page's one main button, and the only violet on it. */
+  .btn-signature {
+    background-color: var(--color-accent-600);
+    background-image:
+      radial-gradient(120% 160% at 85% 0%, color-mix(in oklab, var(--color-orchid) 75%, transparent), transparent 60%),
+      linear-gradient(var(--color-accent-600), var(--color-accent-700));
+    color: #fff;
+    box-shadow: 0 10px 30px -12px var(--color-accent-600);
+    transition: filter .2s, transform .2s;
+  }
+  .btn-signature:hover { filter: brightness(1.12); }
   .btn-ghost {
     border: 1px solid var(--color-surface-600);
     color: var(--color-fg);
@@ -301,14 +251,6 @@
     border: 1px solid var(--color-surface-800);
     background-color: color-mix(in oklab, var(--color-surface-900) 85%, transparent);
     border-radius: 1rem;
-  }
-
-  /* Brand gradient text */
-  .grad-text {
-    background-image: linear-gradient(100deg, var(--color-primary-300), var(--color-secondary-300));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
   }
 
   /* ---- Brand motifs, lifted from the banner ---------------------------- */
@@ -347,8 +289,7 @@
   /* Constellation field. The dots are CSS; the connecting LINES are an SVG the
    * markup supplies, because line geometry is not something gradients can fake
    * and a tiled pattern reads as wallpaper rather than a network. */
-  /* The deep vignette the banner sits in: not flat black, a blue-black that lifts
-   * slightly toward the upper right where the network is densest. */
+  /* The hero's ground: not flat black, a near-black that lifts toward the upper right. */
   /*
    * NO LAYER HERE MAY BE BIGGER THAN THE ELEMENT, OR ANCHORED OUTSIDE IT. That is not a
    * style preference. This used to be two radials whose ellipses were nearly twice the
@@ -362,7 +303,7 @@
     background-color: var(--color-surface-950);
     background-image:
       linear-gradient(215deg, color-mix(in oklab, var(--color-primary-900) 32%, transparent) 0%, transparent 55%),
-      linear-gradient(35deg, color-mix(in oklab, var(--color-secondary-950) 42%, transparent) 0%, transparent 45%);
+      linear-gradient(35deg, color-mix(in oklab, var(--color-primary-950) 60%, transparent) 0%, transparent 45%);
     background-size: 100% 100%;
     background-position: 0 0;
     background-repeat: no-repeat;
@@ -383,10 +324,10 @@
    * a layer painting outside its own box — and iOS paints it the same black. */
   .brand-field--lit {
     background-image:
-      linear-gradient(180deg, color-mix(in oklab, var(--color-primary-600) 16%, transparent) 0%, color-mix(in oklab, var(--color-primary-600) 9%, transparent) 55%, transparent 100%),
-      linear-gradient(270deg, color-mix(in oklab, var(--color-secondary-500) 10%, transparent) 0%, transparent 45%),
+      linear-gradient(180deg, color-mix(in oklab, var(--color-primary-600) 7%, transparent) 0%, color-mix(in oklab, var(--color-primary-600) 3%, transparent) 55%, transparent 100%),
+      linear-gradient(270deg, color-mix(in oklab, var(--color-primary-600) 4%, transparent) 0%, transparent 45%),
       linear-gradient(215deg, color-mix(in oklab, var(--color-primary-900) 32%, transparent) 0%, transparent 55%),
-      linear-gradient(35deg, color-mix(in oklab, var(--color-secondary-950) 42%, transparent) 0%, transparent 45%);
+      linear-gradient(35deg, color-mix(in oklab, var(--color-primary-950) 60%, transparent) 0%, transparent 45%);
   }
 
   /* The call-to-action card: the diagonal it always had (Tailwind's own to-br, written
@@ -396,8 +337,8 @@
   .cta-field {
     background-color: var(--color-surface-950);
     background-image:
-      linear-gradient(215deg, color-mix(in oklab, var(--color-primary-500) 20%, transparent) 0%, transparent 38%),
-      linear-gradient(35deg, color-mix(in oklab, var(--color-secondary-500) 10%, transparent) 0%, transparent 38%),
+      linear-gradient(215deg, color-mix(in oklab, var(--color-primary-500) 10%, transparent) 0%, transparent 38%),
+      linear-gradient(35deg, color-mix(in oklab, var(--color-primary-500) 5%, transparent) 0%, transparent 38%),
       linear-gradient(to bottom right in oklab, var(--color-primary-900) 0%, var(--color-surface-900) 50%, var(--color-surface-950) 100%);
     background-size: 100% 100%;
     background-position: 0 0;
@@ -405,7 +346,7 @@
   }
   /* The same top-right corner of light for a card that keeps its own background colour. */
   .corner-glow {
-    background-image: linear-gradient(215deg, color-mix(in oklab, var(--color-primary-500) 15%, transparent) 0%, transparent 38%);
+    background-image: linear-gradient(215deg, color-mix(in oklab, var(--color-primary-500) 9%, transparent) 0%, transparent 38%);
     background-size: 100% 100%;
     background-position: 0 0;
     background-repeat: no-repeat;
@@ -416,8 +357,8 @@
    * black square — where the blur was a separate filtered layer outside the tile. */
   .monogram-halo {
     box-shadow:
-      -14px -14px 48px -6px color-mix(in oklab, var(--color-primary-500) 22%, transparent),
-      14px 14px 48px -6px color-mix(in oklab, var(--color-secondary-500) 12%, transparent);
+      -14px -14px 48px -6px color-mix(in oklab, var(--color-primary-500) 12%, transparent),
+      14px 14px 48px -6px color-mix(in oklab, var(--color-primary-500) 7%, transparent);
   }
 }
 
@@ -499,92 +440,11 @@
     background-color: transparent;
     color: var(--color-fg-muted);
   }
-  .reel-step:focus-visible { outline: 2px solid var(--color-primary-400); outline-offset: 2px; }
-  /* 44px on a coarse pointer, grown underneath as the row players' is. */
+  .reel-step:focus-visible { outline: 2px solid var(--color-accent-400); outline-offset: 2px; }
+  /* 44px on a coarse pointer, grown underneath. */
   @media (pointer: coarse) {
     .reel-step::after { content: ""; position: absolute; inset: -0.25rem; }
   }
-
-  /* ── Course sessions: the audio rows on /phansora ────────────────────────
-     Sizes are the UI Bible's row player (ui.skylanex.com, Audio Player): a 28px
-     play button, a 28px waveform, and a time label at a fixed width so the
-     waveform does not resize as the clock counts. The native <audio> element is
-     not used here on purpose — in a list it is 54px of unstyleable chrome per
-     row, looks different in every browser, and nothing stops two playing at once. */
-  .session-play {
-    position: relative;
-    display: grid;
-    height: 1.75rem;
-    width: 1.75rem;
-    flex-shrink: 0;
-    place-items: center;
-    border-radius: 9999px;
-    border: 1px solid color-mix(in oklab, var(--color-primary-400) 50%, transparent);
-    color: var(--color-primary-200);
-    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .session-play:hover { border-color: var(--color-primary-400); color: var(--color-primary-100); }
-  /* Outlined at rest, filled while playing. In a column of rows that fill is how
-     you find the one you are hearing without reading any of them. */
-  .audio-row.is-playing .session-play {
-    background-color: var(--color-primary-500);
-    border-color: transparent;
-    color: #fff;
-  }
-  .session-play .g-pause { display: none; }
-  .audio-row.is-playing .g-play { display: none; }
-  .audio-row.is-playing .g-pause { display: block; }
-
-  /* 44px on a coarse pointer. The button stays 28px and the target grows
-     underneath it — the only way to reach that number in a row this dense
-     without pushing the rows apart to make room. */
-  @media (pointer: coarse) {
-    .session-play::after { content: ""; position: absolute; inset: -0.5rem; }
-  }
-
-  .wave {
-    position: relative;
-    display: flex;
-    height: 1.75rem;
-    min-width: 0;
-    /* Its bars are all flex-basis 0, so without a basis of its own the waveform
-       has no intrinsic width and collapses to nothing beside the play button. */
-    flex: 1 1 0;
-    /* Capped, not stretched. The reference leaves space to the right of the
-       waveform, and letting it fill a wide card would put the bars far outside
-       the 3-4px each the bar count is chosen for. */
-    max-width: 6rem;
-    align-items: center;
-    gap: 1px;
-    cursor: pointer;
-    /* pan-y, not none: these rows are 28px tall and three deep, and `none` would
-       make a thumb dragged up the panel swallow the scroll instead of moving the
-       page. Horizontal drags still reach the scrubber. */
-    touch-action: pan-y;
-  }
-  .wave > span {
-    min-width: 0;
-    flex: 1 1 0;
-    border-radius: 9999px;
-    background-color: var(--color-surface-600);
-    transition: background-color .12s linear;
-  }
-  /* Played and unplayed differ in lightness as well as hue: the split is what
-     tells a reader where they are, and hue alone is the first thing to go for a
-     colour-blind one. */
-  .wave > span.on { background-color: var(--color-primary-400); }
-  .wave::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--p, 0) * 100%);
-    width: 1px;
-    background-color: var(--color-fg);
-    opacity: var(--head, 0);
-  }
-  .wave:focus-visible { outline: 2px solid var(--color-primary-400); outline-offset: 4px; border-radius: 2px; }
-
 
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: translateY(0); }
@@ -993,9 +853,9 @@
     color: var(--color-surface-100);
   }
   .pal-chip.is-active {
-    background-color: var(--color-primary-500);
-    border-color: var(--color-primary-500);
-    color: #fff;
+    background-color: var(--color-primary-100);
+    border-color: var(--color-primary-100);
+    color: var(--color-surface-950);
   }
   .pal-item[hidden] { display: none; }
 }

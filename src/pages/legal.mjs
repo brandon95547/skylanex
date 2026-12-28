@@ -52,7 +52,7 @@ export const privacyPage = legalPage({
       "<strong>Newsletter.</strong> If you sign up for email updates, we keep your address once you confirm it. Every email has an unsubscribe link.",
       "<strong>Accounts.</strong> If you sign up to use a tool here, such as Shot Matrix, we keep your name, email address and sign-in details. The account is the same one Phansora uses, and signing in sets a session cookie.",
       "<strong>Server logs.</strong> Our web server records the standard request line — IP address, page requested, timestamp, browser user agent — as every web server does. These are used to keep the site running and secure, and are not linked to anything else.",
-      "<strong>Google Analytics.</strong> Which pages were opened, roughly where from, on what kind of device, and which site sent you. It uses cookies that tell a returning visitor from a new one. Google processes this for us; see <a class=\"text-primary-200 hover:text-primary-200\" href=\"https://policies.google.com/technologies/partner-sites\">how Google uses it</a>. You can block the cookies in your browser, or use Google's <a class=\"text-primary-200 hover:text-primary-200\" href=\"https://tools.google.com/dlpage/gaoptout\">opt-out add-on</a>.",
+      "<strong>Google Analytics.</strong> Which pages were opened, roughly where from, on what kind of device, and which site sent you. It uses cookies that tell a returning visitor from a new one. Google processes this for us; see <a class=\"text-primary-200 underline underline-offset-4 hover:text-fg\" href=\"https://policies.google.com/technologies/partner-sites\">how Google uses it</a>. You can block the cookies in your browser, or use Google's <a class=\"text-primary-200 underline underline-offset-4 hover:text-fg\" href=\"https://tools.google.com/dlpage/gaoptout\">opt-out add-on</a>.",
     ])}</div>`,
     `<div>${h("What we do not collect")}${ul([
       "No advertising cookies, and no advertising.",
@@ -66,14 +66,14 @@ export const privacyPage = legalPage({
       "Correspondence is kept for as long as it is useful to the working relationship. Ask us to delete yours and we will."
     )}</div>`,
     `<div>${h("Your choices")}${p(
-      `Email <a class="text-primary-200 hover:text-primary-200" href="mailto:${site.email}">${site.email}</a> to ask what we hold about you, to correct it, or to have it deleted. There is no form to fill in and no account to close.`
+      `Email <a class="text-primary-200 underline underline-offset-4 hover:text-fg" href="mailto:${site.email}">${site.email}</a> to ask what we hold about you, to correct it, or to have it deleted. There is no form to fill in and no account to close.`
     )}</div>`,
     `<div>${h("Children")}${p("This site is aimed at businesses and is not directed at children under 13.")}</div>`,
     `<div>${h("Changes")}${p(
       "If this policy changes, the date at the top changes with it. There is no separate archive; the current version is the one that applies."
     )}</div>`,
     `<div>${h("Contact")}${p(
-      `${site.name}, ${site.location}. <a class="text-primary-200 hover:text-primary-200" href="mailto:${site.email}">${site.email}</a>`
+      `${site.name}, ${site.location}. <a class="text-primary-200 underline underline-offset-4 hover:text-fg" href="mailto:${site.email}">${site.email}</a>`
     )}</div>`,
   ].join(""),
 });
@@ -110,7 +110,7 @@ export const termsPage = legalPage({
       "These terms may change; the date at the top says when they last did. Continuing to use the site means the current version applies."
     )}</div>`,
     `<div>${h("Contact")}${p(
-      `${site.name}, ${site.location}. <a class="text-primary-200 hover:text-primary-200" href="mailto:${site.email}">${site.email}</a>`
+      `${site.name}, ${site.location}. <a class="text-primary-200 underline underline-offset-4 hover:text-fg" href="mailto:${site.email}">${site.email}</a>`
     )}</div>`,
   ].join(""),
 });

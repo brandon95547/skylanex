@@ -1,5 +1,5 @@
 import { icon } from "../layout.mjs";
-import { heroGlow, afterHero, ctaBand } from "../ui.mjs";
+import { heroGlow, afterHero, capabilityStrip, ctaBand } from "../ui.mjs";
 import { products, site } from "../../site.config.mjs";
 
 // The five products of the suite, in the order this page presents them — which is not
@@ -77,59 +77,30 @@ const CHRONO_CAPABILITIES = [
 ];
 
 // The three timelines shown beside the Chrono Origin screenshot. The first is the one
-// the screenshot has open, which is why it carries the ring the app gives a selection —
-// the panel and the picture are showing the same thing.
+// the screenshot has open, which is why it carries the ring the app gives a selection.
 const TIMELINES = [
-  { name: "Ancient Israelite Religion", blurb: "From Canaanite roots to Second Temple Judaism." },
+  { name: "The Printed Book", blurb: "From a woodblock scroll in 868 to the first copyright law." },
   { name: "The Flood Narrative", blurb: "A global story through time and cultures." },
-  { name: "Jesus Parallels", blurb: "Comparative figures and influences across history." },
+  { name: "Ancient Israelite Religion", blurb: "From Canaanite roots to Second Temple Judaism." },
 ];
 
 const BOOK_ALCHEMY_CAPABILITIES = [
   { icon: "book", title: "Multiple Formats", sub: "Import PDFs, EPUB, DOCX, TXT and more." },
   { icon: "mic", title: "Natural AI Voices", sub: "High-quality, realistic narration with multiple voice options." },
-  { icon: "list", title: "Smart Chapters", sub: "Automatic chapter detection and easy navigation." },
+  { icon: "list", title: "Structured Lessons", sub: "Each book becomes a course, one lesson at a time." },
   { icon: "download", title: "Your Audio Library", sub: "Listen online or download for offline use." },
 ];
 
-// The three books beside the Book Alchemy screenshot. Covers, page counts and running
-// times are the reference's own. Its pull quote under each play button is not here:
-// the panel has to stand the same height as the screenshot beside it, and the quote
-// is what made it taller. The three are in this file's history if they come back.
-//
-// PLACEHOLDER AUDIO. The files under assets/audio/book-alchemy are 90-second excerpts
-// of unrelated narration, standing in until the real samples land — which is why the
-// button says "a sample of" and the card's running time is the book's, not the file's.
-// `seconds` is the length of the file that is actually there: it is what the scrubber
-// reads out, so it moves when the file does.
-const EXAMPLES = [
-  {
-    slug: "kybalion",
-    title: "The Kybalion",
-    meta: "342 pages · 2h 18m",
-    cover: "The Kybalion, a black clothbound cover lettered in gold above a triangle set in a circle.",
-    seconds: 90,
-  },
-  {
-    slug: "art-of-war",
-    title: "The Art of War",
-    meta: "273 pages · 1h 52m",
-    cover: "The Art of War, an aged paper cover with an ink-wash rider on horseback carrying a standard.",
-    seconds: 90,
-  },
-  {
-    slug: "meditations",
-    title: "Meditations",
-    meta: "256 pages · 1h 46m",
-    cover: "Meditations, a dark cover lettered in gold over a marble bust of Marcus Aurelius.",
-    seconds: 90,
-  },
+// What happens to a book, step by step, in the words of the app's own Create Course form.
+const COURSE_STEPS = [
+  { name: "Add your source", blurb: "Upload a book, add up to ten links, or paste the text." },
+  { name: "Choose the settings", blurb: "Pick how much detail the course goes into, and the voice that reads it." },
+  { name: "Listen, lesson by lesson", blurb: "The book comes back as a course of short lessons you can play or download." },
 ];
-// The reference's own four, wording and all.
 const SPOKENVERSE_CAPABILITIES = [
-  { icon: "mic", title: "Realistic AI Voices", sub: "Human-like, natural speech across languages." },
-  { icon: "sliders", title: "Voice Customization", sub: "Adjust tone, emotion, speed, and pitch." },
-  { icon: "app", title: "Multiple Formats", sub: "Export as MP3, WAV and more." },
+  { icon: "mic", title: "Realistic AI Voices", sub: "Natural speech from text you type or paste." },
+  { icon: "sliders", title: "Your Choice of Voice", sub: "Pick a voice or add your own, and set the speed." },
+  { icon: "app", title: "Multiple Formats", sub: "Export as MP3 or WAV." },
   { icon: "folder", title: "Creative Freedom", sub: "Perfect for videos, audiobooks, podcasts, and other projects." },
 ];
 
@@ -229,105 +200,7 @@ function sectionHead(i) {
   </div>`;
 }
 
-/** The four-up strip of what a product does, under its screenshot. */
-function capabilityStrip(items) {
-  return `<ul class="reveal mt-6 grid gap-px overflow-hidden rounded-2xl border border-surface-800 bg-surface-800 sm:grid-cols-2 lg:grid-cols-4">
-    ${items
-      .map(
-        (c) => `<li class="flex items-start gap-3 bg-surface-900/60 p-5">
-      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
-        ${icon(c.icon, "h-4.5 w-4.5")}
-      </span>
-      <span class="min-w-0">
-        <span class="block text-sm font-semibold text-fg">${c.title}</span>
-        <span class="mt-0.5 block text-sm text-fg-secondary">${c.sub}</span>
-      </span>
-    </li>`
-      )
-      .join("")}
-  </ul>`;
-}
-
-/**
- * The waveform shape, before there is a real one.
- *
- * Lifted from the UI Bible's audio player: a shape seeded from the file name, so it is
- * deterministic — a given clip always looks the same, which is the whole reason a shape
- * is worth drawing in a list rather than a progress bar that is the same rectangle for
- * every row. It is rendered here rather than in the browser so a row arrives with its
- * shape already in it; main.js replaces it with the file's real peaks on play, when the
- * file has to be fetched anyway.
- */
-function seededPeaks(seed, buckets) {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i += 1) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  const out = [];
-  for (let b = 0; b < buckets; b += 1) {
-    h ^= h << 13;
-    h ^= h >>> 17;
-    h ^= h << 5;
-    h >>>= 0;
-    // Envelope: a clip fades in and out rather than starting at full level.
-    const env = Math.sin((b / buckets) * Math.PI);
-    out.push(0.25 + 0.75 * ((h % 1000) / 1000) * (0.4 + 0.6 * env));
-  }
-  return out;
-}
-
-// One bar per 3-4px of the waveform's width, which is the Bible's rule. That page's
-// count for a row is 48-72 bars, but it also says fewer at narrow widths and never
-// more — and this control is narrow: the reference does not stretch the waveform to
-// the card's edge, so app.css caps it at 6rem and it runs 72-96px. 24 bars is 3-4px
-// across that whole range; 48 would be a smear at any of it.
-const WAVE_BARS = 24;
-
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
-
-/**
- * One book, as a card: the cover, what it is, a sample, and a line out of it.
- *
- * The player is deliberately not `<audio controls>`. The Bible rules the native
- * element out for a set like this — 54px of unstyleable chrome per card, a different
- * look in every browser, and nothing stopping two of them playing at once. What is
- * here is the row player it specifies instead: a 28px button and the waveform. No
- * time label, which that page allows: the running time above is the book's, and a
- * second clock beside it would be two numbers claiming to be the same thing.
- *
- * Cover left and player right on a phone, cover on top from `sm` up. The cards are
- * one width within any breakpoint, so the three shapes stay comparable — which is
- * the whole reason a waveform is drawn here rather than a progress bar.
- */
-function example(e) {
-  const bars = seededPeaks(e.slug, WAVE_BARS)
-    .map((v) => `<span style="height:${Math.round(v * 100)}%"></span>`)
-    .join("");
-  return `<li>
-    <article class="audio-row flex h-full gap-3 rounded-xl border border-surface-800 bg-surface-950 p-3 sm:flex-col"
-      data-src="/audio/book-alchemy/${e.slug}.mp3" data-title="${e.title}" data-seconds="${e.seconds}">
-      <!-- self-start, or the cover stretches to the card's height in the phone
-           layout and object-cover crops the title off its own spine. -->
-      <img src="/images/phansora/covers/${e.slug}.webp" width="142" height="178" loading="lazy" decoding="async"
-        alt="${e.cover}"
-        class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
-      <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="text-sm font-semibold text-fg">${e.title}</h4>
-        <p class="mt-0.5 text-[13px] text-fg-muted">${e.meta}</p>
-        <div class="mt-3 flex items-center gap-2">
-          <button type="button" class="session-play" aria-label="Play a sample of ${e.title}">
-            ${icon("play", "h-3.5 w-3.5 g-play")}
-            ${icon("pause", "h-3.5 w-3.5 g-pause")}
-          </button>
-          <div class="wave" role="slider" tabindex="0" aria-label="Seek within the ${e.title} sample"
-            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-            aria-valuetext="0:00 of ${clock(e.seconds)}">${bars}</div>
-        </div>
-      </div>
-    </article>
-  </li>`;
-}
 
 /**
  * One clip's poster in the SpokenVerse player: a real frame, a play button, its length.
@@ -380,8 +253,7 @@ function reelChip(r, i) {
 }
 
 /** One example timeline. Static copy, not a link — the button above goes to the app. */
-function timeline(t, i) {
-  const open = i === 0;
+function numberedRow(t, i, open = false) {
   return `<div class="flex items-start gap-3 rounded-xl border ${
     open ? "border-primary-400/70 bg-surface-900/80 ring-1 ring-primary-400/30" : "border-surface-800 bg-surface-950"
   } p-4">
@@ -403,15 +275,15 @@ export const phansoraPage = {
     "Phansora is a suite of AI-powered tools for creators, researchers, and thinkers — video production, audio courses, research reports, origin tracing, and speech.",
   render: () => `
   ${heroGlow(`
-    <div class="mx-auto max-w-6xl px-5 pb-14 pt-20 sm:px-8 sm:pt-24">
+    <div class="mx-auto max-w-page px-5 pb-14 pt-20 sm:px-8 sm:pt-24">
       <!-- The eyebrow and the pillars flank the headline on a wide screen and stack
            above and below it on a narrow one, which is the only arrangement that keeps
            the headline centred without pushing it off-centre to make room. -->
       <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-start lg:gap-8">
-        <p class="eyebrow text-primary-200 lg:pt-3">The AI creation suite</p>
-        <div class="mt-6 text-center lg:mt-0">
+        <p class="eyebrow text-center text-primary-200 lg:pt-3 lg:text-left">The AI creation suite</p>
+        <div class="mt-3 text-center lg:mt-0">
           <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight text-fg sm:text-6xl">
-            Discover <span class="bg-gradient-to-r from-primary-300 via-primary-200 to-accent-400 bg-clip-text text-transparent">Phansora</span>
+            Discover Phansora
           </h1>
           <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-fg-secondary">
             A suite of AI-powered tools for creators, researchers, and thinkers.
@@ -433,15 +305,12 @@ export const phansoraPage = {
       ${sectionHead(0)}
 
       <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <!-- The editor itself. Native resolution is 1672 wide and the card never
-             renders wider than that, so there is no 2x variant to serve — the smaller
-             file is for phones, where the full one is four times the pixels needed. -->
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/narrava-studio.webp"
-            srcset="/images/phansora/narrava-studio-940.webp 940w, /images/phansora/narrava-studio.webp 1672w"
+            srcset="/images/phansora/narrava-studio-940.webp 940w, /images/phansora/narrava-studio.webp 1480w"
             sizes="(min-width: 1024px) 56vw, 100vw"
-            width="1672" height="941" loading="lazy" decoding="async"
-            alt="The Narrava Studio editor: a media library of generated clips, a preview of a cloaked figure before a mountain castle reading “Ideas Become Reality”, and a multi-track timeline with narration, text, and a cinematic look applied."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="The Narrava Studio editor with a video called The Corner Bakery: its pictures in the media library, a preview of golden bread captioned “By seven, the bread is golden”, and a timeline of five scenes with narration and music."
             class="block w-full" />
         </figure>
 
@@ -461,21 +330,21 @@ export const phansoraPage = {
 
       <!-- Product 02. The sides swap: the panel leads and the screenshot follows, so
            two sections running down the page do not read as the same shape twice. The
-           timeline picture is also wider than the editor one (2:1 against 16:9), so it
+           timeline picture is also wider than the editor one (2:1 against 16:10), so it
            takes the larger share of the row here. -->
       <div class="mt-24">${sectionHead(1)}</div>
 
       <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
         <div class="flex flex-col gap-3 rounded-2xl border border-surface-800 bg-surface-900/60 p-5">
-          ${TIMELINES.map((t, i) => timeline(t, i)).join("\n")}
+          ${TIMELINES.map((t, i) => numberedRow(t, i, i === 0)).join("\n")}
         </div>
 
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/chrono-origin.webp"
-            srcset="/images/phansora/chrono-origin-940.webp 940w, /images/phansora/chrono-origin.webp 1774w"
+            srcset="/images/phansora/chrono-origin-940.webp 940w, /images/phansora/chrono-origin.webp 1480w"
             sizes="(min-width: 1024px) 64vw, 100vw"
-            width="1774" height="887" loading="lazy" decoding="async"
-            alt="Chrono Origin tracing Ancient Israelite Religion: five evidence cards from Canaanite Religion, marked first trace, through the Tel Dan and Mesha steles and the Hebrew Bible to Second Temple Judaism, plotted on a dated axis from 1600 BCE to 400 CE above a density strip and a count of 42 sources."
+            width="1480" height="740" loading="lazy" decoding="async"
+            alt="A Chrono Origin timeline of the printed book: Bi Sheng’s movable type in the 1040s, the Jikji in 1377 and the Gutenberg Bible around 1455, joined by arrows under a line of dates."
             class="block w-full" />
         </figure>
       </div>
@@ -484,37 +353,25 @@ export const phansoraPage = {
 
       <!-- Product 03. Back to screenshot-left, so the page alternates rather than
            settling into one shape — and because this pairing is section 01's again:
-           an editor, and beside it what came out of it. The screenshot is 3:2 where
-           Narrava's was 16:9, so it takes a smaller share of the row than that one
-           did; at 1.35fr a picture this tall left the panel too narrow to lay a
-           waveform out in. -->
+           an editor, and beside it what came out of it. -->
       <div class="mt-24">${sectionHead(2)}</div>
 
       <div class="reveal mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/book-alchemy.webp"
-            srcset="/images/phansora/book-alchemy-940.webp 940w, /images/phansora/book-alchemy.webp 1536w"
+            srcset="/images/phansora/book-alchemy-940.webp 940w, /images/phansora/book-alchemy.webp 1480w"
             sizes="(min-width: 1024px) 52vw, 100vw"
-            width="1536" height="1024" loading="lazy" decoding="async"
-            alt="The Book Alchemy converter: The Kybalion loaded as a 342-page PDF beside its cover, a neutral narration voice, playback speed and output format, and the book's six chapters — The All through Rhythm — each with its own play control, above a waveform scrubber."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="Book Alchemy’s My Courses: Meditations, The Art of War and The Kybalion on the shelf, with Meditations open beside them, its eight lessons listed above the player."
             class="block w-full" />
         </figure>
 
         <div class="flex flex-col rounded-2xl border border-surface-800 bg-surface-900/60 p-5">
           <h3 class="text-sm font-semibold text-fg">From Book to Audio</h3>
-          <!-- The reference's line here is "Original content on the left. AI-narrated
-               audio on the right", which describes a split these cards do not have —
-               the cover and the player are stacked in each one. This says what the
-               cards actually are, and keeps the promise the films panel makes about
-               not fetching anything until asked. -->
-          <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Three books, and the narration made from them. Nothing loads until you press play.</p>
-          <!-- Capped between sm and lg. Left to fill the page at those widths the
-               cards run to 240px and the waveform stretches to a bar chart; the
-               Bible's count is one bar per 3-4px of width, and this is what keeps
-               one set of bars inside that range at every width the page has. -->
-          <ol class="mt-4 grid w-full max-w-md grid-cols-1 gap-3 sm:max-w-xl sm:grid-cols-3 lg:max-w-none">
-            ${EXAMPLES.map(example).join("\n")}
-          </ol>
+          <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Three steps from the page to your headphones.</p>
+          <div class="mt-4 flex flex-col gap-3">
+            ${COURSE_STEPS.map((step, i) => numberedRow(step, i)).join("\n")}
+          </div>
         </div>
       </div>
 
@@ -524,35 +381,23 @@ export const phansoraPage = {
            alternation 01-03 run on: from here down the references are the brief. -->
       <div class="mt-24">${sectionHead(3)}</div>
 
-      <!-- 1.35fr : 1fr is section 01's split, and it is what stands these two at the
-           same height: the map is 1.41:1, and at that share the panel's heading, its
-           line of copy and a 1.31:1 diagram come out within a few pixels of the
-           figure. items-start so the remainder is a few pixels of nothing rather than
-           a stretched card. -->
       <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <!-- Cropped out of the reference at 1083x769 — inside the mock's own card
-             border, because the figure draws that chrome itself. That is all the
-             resolution there is, so it is 1.7x at the width this renders and will be
-             soft on a retina screen until a real capture lands. -->
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/research-atlas.webp"
-            srcset="/images/phansora/research-atlas-940.webp 940w, /images/phansora/research-atlas.webp 1083w"
+            srcset="/images/phansora/research-atlas-940.webp 940w, /images/phansora/research-atlas.webp 1480w"
             sizes="(min-width: 1024px) 56vw, 100vw"
-            width="1083" height="769" loading="lazy" decoding="async"
-            alt="The Research Atlas map for “another world in antarctica”: five sources and 1963 attributed items broken out into People, Organizations, Places, a core timeline, events, connections and claims, then where the sources overlap, where they differ, the evidence behind them and the open research gaps — each row carrying its own count."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="A Research Atlas map of the Great Fire of London, drawn from three sources: the People branch is open to show King Charles II, Thomas Farriner, John Evelyn and others, each with the sources that name them."
             class="block w-full" />
         </figure>
 
         <div class="flex flex-col rounded-2xl border border-surface-800 bg-surface-900/60 p-5">
           <h3 class="text-sm font-semibold text-fg">From Question to Knowledge</h3>
           <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Start with a subject and watch the research expand into connected sources, evidence, people, events, and ideas.</p>
-          <!-- The reference's diagram, not a rebuild of it: curved coloured edges, a
-               glow and a handwritten aside are a picture, and drawing them in SVG would
-               be a different picture. The heading and the line above it are real text
-               rather than part of the crop, which is how the other four panels read. -->
-          <img src="/images/phansora/research-atlas-map.webp" width="766" height="586"
+          <!-- A close-up of the same map, large enough to read a card. -->
+          <img src="/images/phansora/research-atlas-map.webp" width="960" height="735"
             loading="lazy" decoding="async"
-            alt="The subject “another world in antarctica”, 5 sources and 1963 items, fanning out into People, Organizations, Places, a core timeline, events and connections, which in turn link on to ancient maps, government records, similar accounts and research notes."
+            alt="The People branch of the map up close: Thomas Farriner, John Evelyn, Samuel Pepys and Sir Thomas Bloodworth, each with a line about them and the source it came from."
             class="mt-4 block w-full rounded-xl border border-surface-800" />
         </div>
       </div>
@@ -562,18 +407,13 @@ export const phansoraPage = {
       <!-- Product 05. Screenshot left, as its reference draws it. -->
       <div class="mt-24">${sectionHead(4)}</div>
 
-      <!-- 1.35fr : 1fr, section 01's split again, and for the same reason: at that share
-           the panel — its heading, a 16:9 player and a row of two-line chips — stands at
-           the 3:2 screenshot's height to the pixel. items-start, so the widths where the
-           two part company leave a gap under the shorter card rather than a stretched
-           figure with a band of empty frame below its picture. -->
       <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/spokenverse.webp"
-            srcset="/images/phansora/spokenverse-940.webp 940w, /images/phansora/spokenverse.webp 1536w"
+            srcset="/images/phansora/spokenverse-940.webp 940w, /images/phansora/spokenverse.webp 1480w"
             sizes="(min-width: 1024px) 56vw, 100vw"
-            width="1536" height="1024" loading="lazy" decoding="async"
-            alt="The SpokenVerse text-to-speech studio: a line on knowledge being shared, at 107 of 5,000 characters, read by the Nova voice — female, natural, expressive — in English (US) at 1.0x speed, 0% pitch and a neutral emotion, above a twelve-second waveform ready to play and three recent generations: The Forgotten Library, Beyond the Veil and Ancient Civilizations."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="SpokenVerse’s text-to-speech screen: a short text about a lighthouse keeper, the voice, speed and output format beside it, and a recording playing below as a waveform."
             class="block w-full" />
         </figure>
 

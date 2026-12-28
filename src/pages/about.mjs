@@ -29,16 +29,16 @@ export const aboutPage = {
             Skylanex is an independent software studio, founded and led by ${site.owner}. For over a decade we have shipped websites and web and mobile applications for enterprises and startups — and today we build them with AI where it genuinely helps: apps, models, and automation that hold up in production.
           </p>
           <p class="mt-4 max-w-xl leading-relaxed text-fg-secondary">
-            Alongside client work we build and run our own products under <a href="${site.phansoraUrl}" target="_blank" rel="noopener" class="text-primary-200 hover:text-primary-200">Phansora</a> — a suite of AI tools that proves this stuff works outside a demo.
+            Alongside client work we build and run our own products under <a href="${site.phansoraUrl}" target="_blank" rel="noopener" class="text-primary-200 underline underline-offset-4 hover:text-fg">Phansora</a> — a suite of AI tools that proves this stuff works outside a demo.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/contact" class="btn btn-primary">Work with us ${icon("arrow", "h-4 w-4")}</a>
+            <a href="/contact" class="btn btn-signature">Work with us ${icon("arrow", "h-4 w-4")}</a>
             <a href="/products" class="btn btn-ghost">See the products</a>
           </div>
         </div>
         <div class="relative mx-auto w-full max-w-xs">
           <div class="monogram-halo relative grid aspect-square place-items-center rounded-3xl border border-surface-800 bg-gradient-to-br from-surface-900 to-surface-950">
-            <span class="grad-text text-7xl font-extrabold">${site.owner.split(" ").map((w) => w[0]).join("")}</span>
+            <span class="text-fg text-7xl font-extrabold">${site.owner.split(" ").map((w) => w[0]).join("")}</span>
           </div>
         </div>
       </div>

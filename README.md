@@ -5,16 +5,15 @@ Static marketing site for **Skylanex** — an independent AI software studio
 leadership. **No dashboard, no backend** — it builds to plain static HTML you can
 host anywhere (Netlify, Vercel, Cloudflare Pages, S3+CloudFront, nginx).
 
-Brand: violet primary + cyan accent on ink. Logo mark = an ascending double-arch
-(leadership / cloud / horizon) with a guiding star, in the brand gradient. Assets:
-`assets/images/skylanex-mark.svg` (icon) and `skylanex-logo.svg` (full lockup);
-the nav renders the mark inline via `mark()` in `src/layout.mjs`.
+Brand: black and white, as on Phansora. Violet is kept for the one main button on a page,
+and color otherwise appears only in pictures. The logo mark is an eagle:
+`assets/images/skylanex-mark.svg`; the nav renders it inline via `mark()` in `src/layout.mjs`.
 
 ## Stack
 - **Tailwind CSS v4** (latest; Tailwind v5 is not released yet). Palette is organized
   the same way as the Phansora site — semantic `surface` / `primary` / `accent`
   ramps declared in `@theme` (`src/styles/app.css`) with an `@source inline(...)`
-  safelist. New scheme though: **violet primary + cyan accent on ink**.
+  safelist. The scheme is **black and white, with violet for the main button**.
 - A tiny static-site generator (`build.mjs`) that renders shared layout + page
   modules into `dist/` with clean directory-index URLs (`/services/index.html`).
 - Vanilla JS (`assets/js/main.js`) for the mobile menu, sticky-nav, reveal-on-scroll,
@@ -27,6 +26,14 @@ npm run build         # build:html + build:css -> dist/
 npm run watch:css     # (optional) rebuild CSS on change; re-run build:html for content
 ```
 Serve `dist/` with any static server, e.g. `python3 -m http.server --directory dist`.
+
+## Roadmap and changelog
+`/updates`, `/changelog` and the Coming Soon cards on `/products` follow the launches in Wheelhouse.
+```bash
+npm run roadmap       # with Wheelhouse running: writes src/data/roadmap.json
+npm run build
+```
+The changelog page starts with the first release.
 
 ## Structure
 ```

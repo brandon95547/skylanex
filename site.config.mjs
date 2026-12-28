@@ -628,11 +628,11 @@ export const products = {
     // Sizes is the image column of this card — 0.78fr of a 1152px grid, so it tops out
     // around 490px and the 940 file covers it even at 2x.
     image: "/images/phansora/narrava-studio.webp",
-    srcset: "/images/phansora/narrava-studio-940.webp 940w, /images/phansora/narrava-studio.webp 1672w",
+    srcset: "/images/phansora/narrava-studio-940.webp 940w, /images/phansora/narrava-studio.webp 1480w",
     sizes: "(min-width: 1024px) 44vw, 100vw",
-    width: 1672,
-    height: 941,
-    alt: "The Narrava Studio editor: a media library of generated clips, a preview of a cloaked figure before a mountain castle reading \u201cIdeas Become Reality\u201d, and a multi-track timeline with narration, text, and a cinematic look applied.",
+    width: 1480,
+    height: 925,
+    alt: "The Narrava Studio editor with a video called The Corner Bakery: its pictures in the media library, a preview of golden bread captioned “By seven, the bread is golden”, and a timeline of five scenes with narration and music.",
   },
 
   // `href` is "#" on the ones still waiting for a landing page of their own. They are
@@ -656,15 +656,6 @@ export const products = {
       badge: "Developer Tool",
       icon: "grid",
       href: "/products/shot-matrix",
-    },
-    {
-      name: "Narrava Studio",
-      blurb:
-        "The all-in-one AI video studio. Script, storyboard, generate media, cut on a multi-track timeline, and caption it — idea to final cut in one place.",
-      category: "saas",
-      badge: "SaaS Platform",
-      icon: "clapper",
-      href: "/phansora#narrava-studio",
     },
     {
       name: "Book Alchemy",
@@ -726,6 +717,39 @@ export const products = {
       href: "https://archis.skylanex.com",
       cta: "Open Archis",
     },
+  ],
+
+  // Products that aren't out yet. What each card's heading is comes from the roadmap
+  // (src/data/roadmap.json), so a card needs no moving when its product launches. No dates here. A card without an `href` has no page
+  // yet, so it is drawn without a link.
+  comingSoon: [
+    {
+      name: "Narrava Studio",
+      blurb:
+        "The all-in-one AI video studio. Script, storyboard, generate media, cut on a multi-track timeline, and caption it — idea to final cut in one place.",
+      category: "saas",
+      badge: "SaaS Platform",
+      icon: "clapper",
+      href: "/phansora#narrava-studio",
+    },
+    {
+      name: "Talari",
+      blurb:
+        "Design illustrated books page by page, with artwork, frames, and borders made for print.",
+      category: "saas",
+      badge: "SaaS Platform",
+      icon: "palette",
+      href: "/products/talari",
+    },
+    {
+      name: "Motius",
+      blurb:
+        "Learn piano in your browser, with step-by-step lessons and games you play on a real keyboard.",
+      category: "other",
+      badge: "Music App",
+      icon: "headphones",
+      href: "/products/motius",
+    },
     {
       name: "Mercavo",
       blurb:
@@ -737,13 +761,14 @@ export const products = {
       // something honest on the other side of it.
       href: "/products/mercavo",
     },
-    // No href: there is no page to open yet, so the card says "Coming soon" and is not a link.
     {
-      name: "Motius",
-      blurb: "Learn piano in your browser, one lit-up note at a time.",
-      category: "saas",
-      badge: "Web App",
-      icon: "headphones",
+      name: "Pulse",
+      blurb:
+        "Reads your TikTok LIVE comments out loud while you stream, so you never miss one.",
+      category: "other",
+      badge: "Creator Tool",
+      icon: "chat",
+      href: "/products/pulse",
     },
   ],
 
@@ -1396,7 +1421,7 @@ export const solutions = [
 // ---------------------------------------------------------------------------
 // Design solutions — the kinds of products Skylanex designs and builds, shown
 // on /solutions. Each renders a section with a static, modern WebP demo
-// (assets/images/solutions/<slug>.webp, 1200×675) plus copy. This is the
+// (assets/images/solutions/<slug>-640.webp and -1200.webp, drawn by scripts/solution-pictures.mjs) plus copy. This is the
 // product-type view of the studio; the AI-specific work lives under /services.
 // `example` (optional) links a solution to a deeper, real example page.
 // ---------------------------------------------------------------------------
@@ -1409,7 +1434,8 @@ export const designSolutions = [
     summary:
       "Fast, modern marketing sites designed around the one action your business needs a visitor to take — with the credibility to earn it in the first three seconds.",
     outcomes: ["Conversion-first layout & messaging", "Core Web Vitals green on mobile", "SEO-ready structure & schema", "A design system, not a template"],
-    image: "/images/solutions/website.webp",
+    image: "/images/solutions/website",
+    imageAlt: "Drawing of a bakery website with a headline and an order button",
     example: { href: "/website-solutions", label: "See examples" },
   },
   {
@@ -1420,7 +1446,8 @@ export const designSolutions = [
     summary:
       "From dashboards to full SaaS products and native-feel mobile apps — designed around real workflows and built production-grade on modern infrastructure.",
     outcomes: ["Web & mobile product design", "Design systems & component libraries", "Auth, billing & integrations", "Scalable, maintainable builds"],
-    image: "/images/solutions/app.webp",
+    image: "/images/solutions/app",
+    imageAlt: "Drawing of a booking app on a tablet and a phone",
   },
   {
     slug: "crm",
@@ -1430,7 +1457,8 @@ export const designSolutions = [
     summary:
       "Custom CRMs, sales pipelines, and client portals shaped to how you actually sell and serve — wired to the tools you already run.",
     outcomes: ["Pipelines & deal tracking", "Contact & account 360° views", "Automations & reminders", "Integrations with your stack"],
-    image: "/images/solutions/crm.webp",
+    image: "/images/solutions/crm",
+    imageAlt: "Drawing of a sales board with deals in four columns",
   },
   {
     slug: "dashboard",
@@ -1440,7 +1468,8 @@ export const designSolutions = [
     summary:
       "BI dashboards, admin panels, and reporting interfaces that turn scattered numbers into the handful of metrics that actually move the business.",
     outcomes: ["KPI & metric dashboards", "Interactive charts & filters", "Role-based admin panels", "Live data & scheduled reports"],
-    image: "/images/solutions/dashboard.webp",
+    image: "/images/solutions/dashboard",
+    imageAlt: "Drawing of a dashboard with three figures and a bar chart",
   },
   {
     slug: "ai-chat",
@@ -1450,7 +1479,8 @@ export const designSolutions = [
     summary:
       "Conversational assistants and copilots that answer from your content with citations — embedded in your product or standing on their own.",
     outcomes: ["Grounded RAG assistants", "In-product copilots", "Support & intake bots", "Cited, trustworthy answers"],
-    image: "/images/solutions/ai-chat.webp",
+    image: "/images/solutions/ai-chat",
+    imageAlt: "Drawing of a chat where an assistant answers a customer’s question",
   },
   {
     slug: "ecommerce",
@@ -1460,7 +1490,8 @@ export const designSolutions = [
     summary:
       "Fast, beautiful storefronts with frictionless catalog, cart, and checkout — built to sell on mobile and keep customers coming back.",
     outcomes: ["Catalog & product pages", "Streamlined cart & checkout", "Payments & inventory sync", "Built for mobile conversion"],
-    image: "/images/solutions/ecommerce.webp",
+    image: "/images/solutions/ecommerce",
+    imageAlt: "Drawing of an online shop with products and a cart",
   },
 ];
 

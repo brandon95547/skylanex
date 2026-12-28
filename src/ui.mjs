@@ -39,6 +39,25 @@ export function ctaBand({ title, sub, primaryLabel = "Start a project", primaryH
   </section>`;
 }
 
+/** The four-up strip of what a product does, under its screenshot. */
+export function capabilityStrip(items) {
+  return `<ul class="reveal mt-6 grid gap-px overflow-hidden rounded-2xl border border-surface-800 bg-surface-800 sm:grid-cols-2 lg:grid-cols-4">
+    ${items
+      .map(
+        (c) => `<li class="flex items-start gap-3 bg-surface-900/60 p-5">
+      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
+        ${icon(c.icon, "h-4.5 w-4.5")}
+      </span>
+      <span class="min-w-0">
+        <span class="block text-sm font-semibold text-fg">${c.title}</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">${c.sub}</span>
+      </span>
+    </li>`
+      )
+      .join("")}
+  </ul>`;
+}
+
 export function statRow() {
   return `<section class="border-y border-surface-800 bg-surface-950 px-5 py-14 sm:px-8">
     <div class="mx-auto grid max-w-5xl grid-cols-2 gap-8 text-center sm:grid-cols-4">
@@ -55,7 +74,7 @@ export function statRow() {
 }
 
 /**
- * Hero container: the deep blue-black field, plus either supplied artwork or the two
+ * Hero container: the near-black field, plus either supplied artwork or the two
  * soft blooms that keep the corners from going dead flat.
  *
  * `art` takes supplied artwork: `wide`, and `phone`, its right-hand part for narrow
@@ -116,7 +135,7 @@ export function chevronRule() {
         <linearGradient id="skx-chev" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
           <stop stop-color="var(--color-primary-400)" stop-opacity="0"/>
           <stop offset="0.62" stop-color="var(--color-primary-400)" stop-opacity="0.5"/>
-          <stop offset="0.78" stop-color="var(--color-secondary-300)" stop-opacity="0.85"/>
+          <stop offset="0.78" stop-color="var(--color-primary-200)" stop-opacity="0.85"/>
           <stop offset="1" stop-color="var(--color-primary-400)" stop-opacity="0.08"/>
         </linearGradient>
       </defs>
@@ -144,7 +163,7 @@ export function ctaBadge(cls = "h-24 w-24") {
       <defs>
         <linearGradient id="cb-edge" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="var(--color-primary-400)"/>
-          <stop offset="1" stop-color="var(--color-secondary-400)"/>
+          <stop offset="1" stop-color="var(--color-primary-600)"/>
         </linearGradient>
       </defs>
       <path d="M60 6 L107 33 L107 87 L60 114 L13 87 L13 33 Z"

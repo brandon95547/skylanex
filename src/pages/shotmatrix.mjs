@@ -82,7 +82,7 @@ function tool() {
           placeholder="https://your-site.com"
           class="w-full rounded-xl border border-surface-700 bg-surface-950/80 py-3.5 pl-12 pr-4 text-base text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-primary-400" />
       </div>
-      <button id="sm-go" type="submit" class="btn btn-primary min-h-[3.25rem] shrink-0 px-6 text-base">
+      <button id="sm-go" type="submit" class="btn btn-signature min-h-[3.25rem] shrink-0 px-6 text-base">
         <span data-label>Capture screenshots</span> ${icon("arrow", "h-4 w-4")}
       </button>
     </div>
@@ -177,7 +177,7 @@ export const shotMatrixPage = {
   scripts: ["/js/shotmatrix.js"],
   render: () => `
   ${heroGlow(`
-    <div class="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
+    <div class="mx-auto max-w-page px-5 pb-24 pt-16 sm:px-8 sm:pt-20">
       <nav aria-label="Breadcrumb" class="mb-6 text-sm text-fg-muted">
         <a href="/products" class="hover:text-fg">Products</a> <span aria-hidden="true" class="mx-1.5">/</span> <span class="text-fg-secondary">Shot Matrix</span>
       </nav>
@@ -225,7 +225,7 @@ export const shotMatrixPage = {
         <p class="mt-3 leading-relaxed text-fg-secondary">The same matrix with no limits. It uses real pixel densities, can render dark mode, and takes a <code class="whitespace-nowrap rounded bg-surface-800 px-1.5 py-0.5 text-[0.9em] text-fg">--dismiss</code> selector for cookie banners. Each run writes a contact sheet you open locally.</p>
         <a href="${REPO}" target="_blank" rel="noopener" class="btn btn-ghost mt-6">${icon("github", "h-4 w-4")} View on GitHub</a>
       </div>
-      <pre class="overflow-x-auto rounded-2xl border border-surface-800 bg-surface-950 p-5 text-sm leading-7 text-fg"><code><span class="text-fg-muted"># Node 18+ and about 400 MB of browsers</span>
+      <pre tabindex="0" role="region" aria-label="Commands to run Shot Matrix" class="overflow-x-auto rounded-2xl border border-surface-800 bg-surface-950 p-5 text-sm leading-7 text-fg"><code><span class="text-fg-muted"># Node 18+ and about 400 MB of browsers</span>
 git clone ${REPO}
 cd shotmatrix && npm install
 npx playwright install chromium firefox webkit

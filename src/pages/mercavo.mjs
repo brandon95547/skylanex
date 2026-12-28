@@ -1,113 +1,114 @@
-import { icon } from "../layout.mjs";
-import { heroGlow, afterHero, ctaBand } from "../ui.mjs";
+import { comingSoonPage } from "../product-page.mjs";
 
-// Mercavo's landing page, written while Mercavo is still being built.
-//
-// The card on /products pointed at "#" until this existed, which is a link that goes
-// nowhere and tells a visitor nothing. This page's job is smaller than Archis's: say what
-// the thing is, say plainly that it is not finished, and give someone who wants it a way
-// to say so. It deliberately does NOT describe features in the present tense — everything
-// below is what Mercavo WILL do, and the page says which parts are still being written.
-//
-// No screenshots, for the same reason: there is nothing shipped to photograph, and a mock
-// presented as a product is the one thing a "coming soon" page must not do.
+// Mercavo isn't running anywhere we can photograph, so its two pictures are drawings and
+// say so. What the page claims comes from the plugin's own README.
 
-const PLANNED = [
-  {
-    icon: "cart",
-    title: "Products, cart and checkout",
-    body: "A catalogue, a cart and a checkout that belong to the plugin rather than to a framework layered on top of it. Simple and variable products, stock counts, and a checkout that is one page.",
-  },
-  {
-    icon: "list",
-    title: "Orders and inventory",
-    body: "Orders with a real status history, inventory that decrements when it should, and refunds that reverse both. The parts a shop discovers it needs in its second week, not its sixth month.",
-  },
-  {
-    icon: "scale",
-    title: "Tax and shipping",
-    body: "Rates by region, per-product tax classes, and shipping priced by weight, by zone or by flat rate — configured in the admin rather than in a filter hook.",
-  },
-  {
-    icon: "bolt",
-    title: "No WooCommerce underneath",
-    body: "Not a WooCommerce extension and not a fork. Mercavo is the commerce layer itself, so a site carries one plugin's tables, one plugin's admin and one plugin's updates.",
-  },
+const SHAPES = {
+  mug: '<path d="M14 18h26v20a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8zM40 23h4a6 6 0 0 1 0 12h-4"/>',
+  lamp: '<path d="M22 12h20l7 18H15zM32 30v18M22 50h20"/>',
+  bag: '<path d="M14 24h36l-3 26H17zM24 24v-4a8 8 0 0 1 16 0v4"/>',
+};
+
+const PRODUCTS = [
+  { name: "Stoneware mug", price: "$18.00", shape: "mug" },
+  { name: "Reading lamp", price: "$64.00", shape: "lamp" },
+  { name: "Canvas bag", price: "$32.00", shape: "bag" },
 ];
 
-// Said plainly. A "coming soon" page that implies more progress than exists is worse than
-// no page, because the person reading it is deciding whether to wait.
-const STATUS = [
-  ["Where it is", "In active development. The data model and the product/cart layer are the parts being built now."],
-  ["What is not decided", "Payment gateway coverage beyond the first integration, and whether migration from an existing WooCommerce store ships in the first release."],
-  ["When", "No date yet. We would rather say nothing than name a month twice."],
+const shape = (name, cls) =>
+  `<svg viewBox="0 0 64 64" class="${cls}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SHAPES[name]}</svg>`;
+
+const line = (label, value, strong = false) =>
+  `<p class="flex justify-between gap-4 ${strong ? "font-semibold text-fg" : "text-fg-secondary"}"><span>${label}</span><span class="tabular-nums">${value}</span></p>`;
+
+const pill = (label) =>
+  `<p class="mt-5 rounded-full bg-primary-100 py-2.5 text-center text-sm font-semibold text-surface-950">${label}</p>`;
+
+const storefront = `<div class="grid gap-5 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+    ${PRODUCTS.map(
+      (p, i) => `<div class="rounded-xl border border-surface-800 bg-surface-900 p-3 ${i === 2 ? "hidden sm:block" : ""}">
+      <div class="grid aspect-square place-items-center rounded-lg bg-surface-800 text-fg-secondary">${shape(p.shape, "h-1/2 w-1/2")}</div>
+      <p class="mt-3 text-sm font-semibold text-fg">${p.name}</p>
+      <p class="mt-0.5 text-sm text-fg-secondary">${p.price}</p>
+      <p class="mt-3 rounded-full border border-surface-600 py-1.5 text-center text-xs font-semibold text-fg">Add to cart</p>
+    </div>`
+    ).join("")}
+  </div>
+  <div class="rounded-xl border border-surface-700 bg-surface-900 p-5 text-sm">
+    <p class="text-base font-semibold text-fg">Your cart</p>
+    <div class="mt-4 space-y-2.5">
+      ${line("Stoneware mug × 2", "$36.00")}
+      ${line("Reading lamp", "$64.00")}
+    </div>
+    <div class="mt-4 space-y-2.5 border-t border-surface-800 pt-4">
+      ${line("Shipping", "$6.00")}
+      ${line("Tax", "$7.00")}
+      ${line("Total", "$113.00", true)}
+    </div>
+    ${pill("Check out")}
+  </div>
+</div>`;
+
+const ORDERS = [
+  ["#1042", "$113.00", "Processing"],
+  ["#1041", "$32.00", "Completed"],
+  ["#1040", "$64.00", "Refunded"],
+  ["#1039", "$82.00", "Completed"],
 ];
 
-export const mercavoPage = {
-  path: "/products/mercavo",
-  file: "products/mercavo.html",
-  title: "Mercavo",
+const orders = `<div class="p-5 text-sm sm:p-8">
+  <p class="text-base font-semibold text-fg">Orders</p>
+  <div class="mt-4 divide-y divide-surface-800 rounded-xl border border-surface-800 bg-surface-900">
+    ${ORDERS.map(
+      ([id, total, status]) => `<p class="grid grid-cols-3 items-center gap-3 px-4 py-3.5 text-fg-secondary">
+      <span class="font-semibold text-fg">${id}</span><span class="tabular-nums">${total}</span>
+      <span class="justify-self-end rounded-md bg-surface-800 px-2 py-1 text-xs font-medium text-fg">${status}</span>
+    </p>`
+    ).join("")}
+  </div>
+</div>`;
+
+export const mercavoPage = comingSoonPage({
+  name: "Mercavo",
+  slug: "mercavo",
   metaTitle: "Mercavo — WordPress commerce without WooCommerce · Skylanex",
   description:
-    "Mercavo is standalone WordPress commerce — products, cart, checkout, orders, inventory, tax and shipping, with no WooCommerce underneath. In development.",
-  render: () => `
-  ${heroGlow(`
-    <div class="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
-      <nav aria-label="Breadcrumb" class="mb-6 text-sm text-fg-muted">
-        <a href="/products" class="hover:text-fg">Products</a> <span aria-hidden="true" class="mx-1.5">/</span> <span class="text-fg-secondary">Mercavo</span>
-      </nav>
-      <p class="eyebrow mb-3 text-primary-200">WordPress plugin</p>
-      <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight text-fg sm:text-5xl">Standalone WordPress commerce. Coming soon.</h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-fg-secondary">Mercavo is a commerce plugin that owns its own stack — products, cart, checkout, orders, inventory, tax and shipping, with <span class="text-fg">no WooCommerce underneath it</span>. It is currently in development and is not available yet.</p>
-      <div class="mt-9 flex flex-wrap items-center gap-3">
-        <a href="/contact" class="btn btn-primary min-h-[3.25rem] px-6 text-base">Tell us you want it ${icon("arrow", "h-4 w-4")}</a>
-        <a href="/products" class="btn btn-ghost min-h-[3.25rem] px-6 text-base">See what is shipping</a>
-      </div>
-      <!-- accent, not amber. The theme declares four ramps (surface / primary / secondary
-           / accent) and reserves emerald and rose for success and error; amber is not in
-           it. accent is violet and documented as the hue to reach for when something
-           needs contrast AGAINST the blue, which is what a status chip beside a primary
-           CTA is asking for. -->
-      <p class="mt-5 inline-flex items-center gap-2 rounded-lg border border-accent-500/25 bg-accent-500/10 px-3 py-2 text-sm text-accent-200">
-        ${icon("wrench", "h-4 w-4")} In development — no release date announced
-      </p>
-    </div>
-  `)}
-
-  <section class="${afterHero} px-5 pb-20 sm:px-8">
-    <div class="mx-auto max-w-6xl">
-      <h2 class="reveal text-2xl font-bold tracking-tight text-fg sm:text-3xl">What it will do</h2>
-      <p class="reveal mt-3 max-w-2xl text-base leading-relaxed text-fg-secondary">Written as intent, not as a feature list of something you can install today.</p>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2">
-        ${PLANNED.map(
-          (f) => `<article class="reveal flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-surface-700/40 text-fg-secondary ring-1 ring-inset ring-surface-600/40">${icon(f.icon, "h-5 w-5")}</span>
-          <h3 class="mt-5 text-lg font-bold text-fg">${f.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-fg-secondary">${f.body}</p>
-        </article>`
-        ).join("")}
-      </div>
-    </div>
-  </section>
-
-  <section class="px-5 pb-24 sm:px-8">
-    <div class="mx-auto max-w-6xl">
-      <h2 class="reveal text-2xl font-bold tracking-tight text-fg sm:text-3xl">Where it actually stands</h2>
-      <dl class="reveal mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-        ${STATUS.map(
-          ([term, text]) => `<div>
-          <dt class="text-sm font-semibold text-fg">${term}</dt>
-          <dd class="mt-1 text-sm leading-relaxed text-fg-secondary">${text}</dd>
-        </div>`
-        ).join("")}
-      </dl>
-    </div>
-  </section>
-
-  ${ctaBand({
-    title: "Need commerce on WordPress before Mercavo lands?",
-    sub: "We build the shop as well as the plugin. Tell us what it has to sell and how, and we'll tell you honestly whether to wait for this or to build now.",
-    primaryLabel: "Start a project",
-  })}
-  `,
-};
+    "Mercavo is a WordPress plugin that adds a complete online store: products, cart, checkout, orders, stock, tax and shipping, without WooCommerce. Coming soon.",
+  eyebrow: "WordPress plugin",
+  tagline: "An online store for WordPress, without WooCommerce.",
+  intro: "Products, cart, checkout, orders, tax and shipping, all in one plugin.",
+  hero: {
+    drawing: storefront,
+    alt: "A drawing of a small shop: three products with an Add to cart button each, beside a cart showing two items, shipping, tax and the total.",
+  },
+  capabilities: [
+    { icon: "grid", title: "Products", sub: "Sizes, colors and downloads, with stock counts." },
+    { icon: "cart", title: "Cart and checkout", sub: "Coupons, shipping and tax, added up for you." },
+    { icon: "list", title: "Orders", sub: "Full or partial refunds that put stock back." },
+    { icon: "chart", title: "Reports", sub: "See your sales, and export them to a spreadsheet." },
+  ],
+  detail: {
+    title: "One plugin runs the whole shop",
+    sub: "It works with classic and block themes.",
+    steps: [
+      ["Add your products", "Type them in, or import them from a spreadsheet."],
+      ["Set shipping and tax", "Charge a flat rate, ship free or offer local pickup. Tax follows your own rate table."],
+      ["Choose how you’re paid", "Bank transfer, check, Stripe or PayPal."],
+      ["Look after your orders", "Follow each order, refund it, and hear about it when stock runs low."],
+    ],
+    screen: {
+      drawing: orders,
+      alt: "A drawing of an order list: four orders, each with its total and whether it is processing, completed or refunded.",
+    },
+  },
+  status: [
+    ["Built so far", "Products, cart, checkout, orders, stock, coupons, tax, shipping and reports."],
+    ["Still to do", "Testing Stripe and PayPal with real accounts."],
+    ["When", "We’ll announce the date once it’s ready."],
+  ],
+  cta: {
+    title: "Need a store before Mercavo is ready?",
+    sub: "We build online stores too. Tell us what you sell, and we’ll tell you whether to wait or start now.",
+  },
+});

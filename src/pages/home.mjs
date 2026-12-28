@@ -38,17 +38,17 @@ export const home = {
   preload: heroArtPreload(HERO_ART),
   render: () => `
   ${heroGlow(`
-    <div class="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8 sm:pt-20 lg:pb-32 lg:pt-32">
+    <div class="mx-auto max-w-page px-5 pb-24 pt-12 sm:px-8 sm:pt-20 lg:pb-32 lg:pt-32">
       <div class="max-w-xl">
         <p class="reveal eyebrow mb-4 text-primary-200">AI. Software. Outcomes.</p>
         <h1 class="reveal text-4xl font-extrabold leading-[1.08] tracking-tight text-fg sm:text-5xl lg:text-[3.5rem]">
-          We build <span class="grad-text">intelligent software</span> that works.
+          We build intelligent software that works.
         </h1>
         <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-fg-secondary">
           Websites, web and mobile apps, and custom AI software — we turn complex ideas into reliable products that drive real results.
         </p>
         <div class="reveal mt-8 flex flex-wrap items-center gap-3">
-          <a href="/contact" class="btn btn-primary">Start a project ${icon("arrow", "h-4 w-4")}</a>
+          <a href="/contact" class="btn btn-signature">Start a project ${icon("arrow", "h-4 w-4")}</a>
           <a href="/products" class="btn btn-ghost">Explore our products</a>
         </div>
         <!-- The assurances, in one bordered strip rather than as loose chips. Together
@@ -118,8 +118,8 @@ export const home = {
                 (p) => `<div class="flex items-center gap-3 rounded-xl border border-surface-800 bg-surface-950/60 px-4 py-3.5">
               <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/20">${icon(p.icon, "h-4 w-4")}</span>
               <span class="min-w-0">
-                <span class="block truncate text-sm font-semibold text-surface-50">${p.name}</span>
-                <span class="block truncate text-xs text-fg-muted">${p.sub}</span>
+                <span class="block text-sm font-semibold text-surface-50">${p.name}</span>
+                <span class="block text-xs text-fg-muted">${p.sub}</span>
               </span>
             </div>`
               )
@@ -166,7 +166,7 @@ export const home = {
           ]
             .map(
               (step, i) => `<li class="reveal text-center">
-            <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-primary-500 text-sm font-bold text-white ring-4 ring-surface-950">${i + 1}</span>
+            <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-primary-100 text-sm font-bold text-surface-950 ring-4 ring-surface-950">${i + 1}</span>
             <h3 class="mt-4 text-base font-semibold text-fg">${step.t}</h3>
             <p class="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-fg-secondary">${step.d}</p>
           </li>`

@@ -1,24 +1,11 @@
 import { icon } from "../layout.mjs";
 import { heroGlow, afterHero } from "../ui.mjs";
 import { products, site } from "../../site.config.mjs";
+import { statusOf } from "../roadmap.mjs";
 
-// Colour lanes for the grid, keyed by CATEGORY rather than per product.
-//
-// The mock gives every card its own hue, which is seven of them and outside the brand
-// ramps. This does the same job inside the palette the rest of the site is built from:
-// each of the four categories gets one lane, so the tile and its badge say what kind of
-// thing a card is before a word of it is read — and two SaaS platforms now look like
-// two SaaS platforms rather than like two unrelated products.
-//
-// Written out in full rather than composed from the key, because `bg-${x}-500/15` is a
-// string Tailwind's scanner never sees and would compile to nothing. Written literally
-// they need no safelist entry: this file is already covered by `@source "../**/*.mjs"`.
-const LANES = {
-  saas: { tile: "bg-primary-500/15 text-primary-200 ring-primary-500/25", badge: "bg-primary-500/10 text-primary-200 ring-primary-500/20" },
-  ai: { tile: "bg-secondary-500/15 text-secondary-300 ring-secondary-500/25", badge: "bg-secondary-500/10 text-secondary-300 ring-secondary-500/20" },
-  dev: { tile: "bg-emerald-500/15 text-emerald-300 ring-emerald-500/25", badge: "bg-emerald-500/10 text-emerald-300 ring-emerald-500/20" },
-  other: { tile: "bg-surface-700/40 text-fg-secondary ring-surface-600/40", badge: "bg-surface-800 text-fg-secondary ring-surface-700" },
-};
+// The roadmap says what is out. A product it doesn't name stays where the config lists it.
+const isOut = (p) => (statusOf(p.name) ?? (products.items.includes(p) ? "launched" : "planned")) === "launched";
+const cards = [...products.items, ...products.comingSoon];
 
 // The platform everything else sits under, so it gets the width and the screenshot rather
 // than a slot in the grid beside its own components.
@@ -61,10 +48,10 @@ function featuredCard() {
 const external = (href) =>
   String(href || "").startsWith("http") ? ' target="_blank" rel="noopener"' : "";
 
+// A product with no page yet has no href: same card, no link and no arrow.
 function productCard(p) {
-  const lane = LANES[p.category] || LANES.other;
-  return `<article class="reveal group flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6 transition-colors hover:border-primary-500/50">
-    <span class="grid h-12 w-12 place-items-center rounded-xl ring-1 ring-inset ${lane.tile}">${icon(p.icon, "h-5 w-5")}</span>
+  return `<article class="reveal group flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6 transition-colors${p.href ? " hover:border-primary-500/50" : ""}">
+    <span class="grid h-12 w-12 place-items-center rounded-xl ring-1 ring-inset bg-primary-500/10 text-primary-200 ring-primary-500/25">${icon(p.icon, "h-5 w-5")}</span>
     <h3 class="mt-5 text-lg font-bold text-fg">
       ${p.href ? `<a href="${p.href}"${external(p.href)} class="after:absolute after:inset-0 focus:outline-none focus-visible:underline">${p.name}</a>` : p.name}
     </h3>
@@ -72,13 +59,27 @@ function productCard(p) {
     <!-- mt-auto, so the badge and the link below it sit on one baseline across the row
          however long a description runs. Without it a six-line blurb pushed its own badge
          a line lower than its neighbours' and the row read as ragged. -->
-    <span class="mt-auto inline-flex w-fit items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset ${lane.badge}">${p.badge}</span>
+    <span class="mt-auto inline-flex w-fit items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-surface-800 text-fg-secondary ring-surface-700">${p.badge}</span>
     <!-- One arrow on every card, as the mock draws it. The mix of arrows and jump-out
          marks made a uniform row of cards look like two different kinds of thing; that a
          link leaves the site is already carried by target/rel and by the hostname in the
          status bar. -->
     <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${p.href ? `text-primary-200">${p.cta || "View details"} ${icon("arrow", "h-4 w-4")}` : `text-fg-secondary">Coming soon`}</span>
   </article>`;
+}
+
+function productGrid(title, id, items, columns) {
+  return `<section class="px-5 py-12 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+      <div class="flex items-center gap-5">
+        <h2 class="shrink-0 text-2xl font-bold tracking-tight text-fg">${title}</h2>
+        <span class="h-px flex-1 bg-surface-800" aria-hidden="true"></span>
+      </div>
+      <div id="${id}" class="mt-8 grid gap-5 sm:grid-cols-2 ${columns}">
+        ${items.map(productCard).join("\n")}
+      </div>
+    </div>
+  </section>`;
 }
 
 export const productsPage = {
@@ -89,7 +90,7 @@ export const productsPage = {
     "Products, platforms, and tools built for impact — the AI software, SaaS platforms, and developer tools designed and built by " + site.owner + ".",
   render: () => `
   ${heroGlow(`
-    <div class="mx-auto max-w-6xl px-5 pb-12 pt-20 sm:px-8 sm:pt-24">
+    <div class="mx-auto max-w-page px-5 pb-12 pt-20 sm:px-8 sm:pt-24">
       <p class="eyebrow mb-3 text-primary-200">Our products</p>
       <h1 class="max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-fg sm:text-5xl">Products, platforms, and tools built for impact.</h1>
       <p class="mt-5 max-w-md text-lg leading-relaxed text-fg-secondary">Explore the software, SaaS platforms, and AI tools we’ve designed and developed.</p>
@@ -102,17 +103,10 @@ export const productsPage = {
     </div>
   </section>
 
-  <section class="px-5 py-12 sm:px-8">
-    <div class="mx-auto max-w-6xl">
-      <div class="flex items-center gap-5">
-        <h2 class="shrink-0 text-2xl font-bold tracking-tight text-fg">Tools &amp; Projects</h2>
-        <span class="h-px flex-1 bg-surface-800" aria-hidden="true"></span>
-      </div>
-      <div id="product-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        ${products.items.map(productCard).join("\n")}
-      </div>
-    </div>
-  </section>
+  ${productGrid("Tools &amp; Projects", "product-grid", cards.filter(isOut), "lg:grid-cols-4")}
+  ${productGrid("Coming Soon", "coming-soon", cards.filter((p) => !isOut(p)), "lg:grid-cols-3")}
+
+  <p class="-mt-4 px-5 pb-12 text-center"><a href="/updates" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary-200 hover:text-fg">See the roadmap ${icon("arrow", "h-4 w-4")}</a></p>
 
   <section class="px-5 pb-24 sm:px-8">
     <div class="reveal cta-field relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-primary-500/20 px-6 py-10 sm:px-10">
@@ -125,7 +119,7 @@ export const productsPage = {
           <p class="mt-2 max-w-xl leading-relaxed text-fg-secondary">We build custom software, SaaS platforms, and AI tools that turn ideas into scalable solutions.</p>
         </div>
         <div class="flex shrink-0 flex-wrap gap-3">
-          <a href="/contact" class="btn btn-primary">Start a Project ${icon("arrow", "h-4 w-4")}</a>
+          <a href="/contact" class="btn btn-signature">Start a project ${icon("arrow", "h-4 w-4")}</a>
           <a href="/services" class="btn btn-ghost">Learn More</a>
         </div>
       </div>

@@ -51,7 +51,7 @@ export const contactPage = {
         <!-- Google's box is 304 by 78 px, or 164 by 144 where the form is narrower.
              Its room is kept so the button doesn't move. -->
         ${site.recaptchaSiteKey ? `<div data-recaptcha="${site.recaptchaSiteKey}" class="mt-5 min-h-[78px] max-[386px]:min-h-[144px] text-sm text-fg-secondary"></div>` : ""}
-        <button type="submit" class="btn btn-primary mt-5 w-full sm:w-auto">Send message ${icon("arrow", "h-4 w-4")}</button>
+        <button type="submit" class="btn btn-signature mt-5 w-full sm:w-auto">Send message ${icon("arrow", "h-4 w-4")}</button>
         <p id="form-note" class="mt-3 text-sm text-fg-muted"></p>
       </form>
 

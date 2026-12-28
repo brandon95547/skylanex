@@ -52,13 +52,13 @@ function detail(s) {
       <div class="mt-6 flex items-start gap-5">
         <span class="hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-500/10 text-primary-200 sm:grid">${icon(s.icon, "h-7 w-7")}</span>
         <div>
-          <p class="eyebrow text-secondary-400">${s.eyebrow}</p>
+          <p class="eyebrow text-primary-200">${s.eyebrow}</p>
           <h1 class="mt-2 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-fg sm:text-5xl">${s.title}</h1>
           <p class="mt-4 max-w-2xl text-lg leading-relaxed text-fg-secondary">${s.tagline}</p>
         </div>
       </div>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/contact" class="btn btn-primary">Start a project ${icon("arrow", "h-4 w-4")}</a>
+        <a href="/contact" class="btn btn-signature">Start a project ${icon("arrow", "h-4 w-4")}</a>
         <a href="/services" class="btn btn-ghost">All services</a>
       </div>
     </div>

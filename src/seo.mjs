@@ -241,6 +241,12 @@ export function jsonLdForPage(page) {
       },
     ];
   }
+  if (page.path === "/updates") {
+    return [breadcrumb([home, { name: "Product updates", path: "/updates" }])];
+  }
+  if (page.path === "/changelog") {
+    return [breadcrumb([home, { name: "Product updates", path: "/updates" }, { name: "Changelog", path: "/changelog" }])];
+  }
   if (page.path === "/products") {
     // A breadcrumb and nothing else. This used to also emit a VideoObject ItemList for
     // the films, which was correct while they were on the page and became a false claim
@@ -284,10 +290,10 @@ export function jsonLdForPage(page) {
       },
     ];
   }
-  // Breadcrumb only: Mercavo is unreleased, so there is no application or offer to
+  // Breadcrumb only: these are unreleased, so there is no application or offer to
   // describe yet — the same rule that took the VideoObjects off /products.
-  if (page.path === "/products/mercavo") {
-    return [breadcrumb([home, { name: "Products", path: "/products" }, { name: "Mercavo", path: page.path }])];
+  if (["/products/mercavo", "/products/talari", "/products/motius", "/products/pulse"].includes(page.path)) {
+    return [breadcrumb([home, { name: "Products", path: "/products" }, { name: page.title, path: page.path }])];
   }
   if (page.path === "/phansora") {
     return [breadcrumb([home, { name: "Phansora", path: page.path }])];

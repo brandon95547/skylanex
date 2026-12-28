@@ -6,7 +6,7 @@
   <title>Phansora — the AI creation suite · Skylanex</title>
   <meta name="description" content="Phansora is a suite of AI-powered tools for creators, researchers, and thinkers — video production, audio courses, research reports, origin tracing, and speech." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#0a0b12" />
+  <meta name="theme-color" content="#101012" />
   <meta name="ga-measurement-id" content="G-9QTFWHWVF7" />
   <link rel="canonical" href="https://www.skylanex.com/phansora/" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -31,7 +31,7 @@
        is otherwise discovered only after the CSS parses, which puts it a full
        round trip behind the stylesheet that asks for it. -->
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/app.css?v=5f27233b03" />
+  <link rel="stylesheet" href="/css/app.css?v=90503bb451" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.skylanex.com/#org","name":"Skylanex","url":"https://www.skylanex.com/","logo":"https://www.skylanex.com/images/skylanex-mark-512.png","image":"https://www.skylanex.com/images/og/home.jpg","description":"Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.","email":"info@skylanex.com","founder":{"@type":"Person","name":"Brandon Sanders","sameAs":["https://github.com/brandon95547"]},"address":{"@type":"PostalAddress","addressLocality":"Mooresboro","addressRegion":"NC","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Charlotte, NC"},{"@type":"City","name":"Gastonia, NC"},{"@type":"City","name":"Shelby, NC"},{"@type":"City","name":"Spartanburg, SC"},{"@type":"City","name":"Greenville, SC"},{"@type":"City","name":"Gaffney, SC"},{"@type":"State","name":"North Carolina"},{"@type":"State","name":"South Carolina"},{"@type":"Country","name":"United States"}],"knowsAbout":["Web Design","Web Application Development","Mobile App Development","Artificial Intelligence","Machine Learning","Natural Language Processing","Computer Vision","AI Application Development","Large Language Models"],"sameAs":["https://www.facebook.com/profile.php?id=61592734813287","https://www.instagram.com/xphansorax/","https://x.com/_skylanex_"]},{"@type":"WebSite","@id":"https://www.skylanex.com/#website","url":"https://www.skylanex.com/","name":"Skylanex","publisher":{"@id":"https://www.skylanex.com/#org"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.skylanex.com/"},{"@type":"ListItem","position":2,"name":"Phansora","item":"https://www.skylanex.com/phansora/"}]}</script>
 </head>
@@ -40,7 +40,7 @@
 
   <!-- ===== NAV ===== -->
   <header id="site-nav" class="sticky top-0 z-50 border-b border-transparent transition-colors">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+    <nav class="mx-auto flex max-w-page items-center justify-between px-5 py-4 sm:px-8">
       <a href="/" class="group flex items-center gap-2.5" aria-label="Skylanex home">
     <svg class="h-9 w-9 text-fg shrink-0 transition-colors" viewBox="0 0 1152 924" aria-hidden="true">
     <use href="#skx-eagle" />
@@ -107,15 +107,15 @@
     
     <!-- Below lg the copy reaches the right-hand side, where the line rises: keep it clear. -->
     <div class="relative pb-6 lg:pb-0">
-    <div class="mx-auto max-w-6xl px-5 pb-14 pt-20 sm:px-8 sm:pt-24">
+    <div class="mx-auto max-w-page px-5 pb-14 pt-20 sm:px-8 sm:pt-24">
       <!-- The eyebrow and the pillars flank the headline on a wide screen and stack
            above and below it on a narrow one, which is the only arrangement that keeps
            the headline centred without pushing it off-centre to make room. -->
       <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-start lg:gap-8">
-        <p class="eyebrow text-primary-200 lg:pt-3">The AI creation suite</p>
-        <div class="mt-6 text-center lg:mt-0">
+        <p class="eyebrow text-center text-primary-200 lg:pt-3 lg:text-left">The AI creation suite</p>
+        <div class="mt-3 text-center lg:mt-0">
           <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight text-fg sm:text-6xl">
-            Discover <span class="bg-gradient-to-r from-primary-300 via-primary-200 to-accent-400 bg-clip-text text-transparent">Phansora</span>
+            Discover Phansora
           </h1>
           <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-fg-secondary">
             A suite of AI-powered tools for creators, researchers, and thinkers.
@@ -134,7 +134,7 @@
         <linearGradient id="skx-chev" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
           <stop stop-color="var(--color-primary-400)" stop-opacity="0"/>
           <stop offset="0.62" stop-color="var(--color-primary-400)" stop-opacity="0.5"/>
-          <stop offset="0.78" stop-color="var(--color-secondary-300)" stop-opacity="0.85"/>
+          <stop offset="0.78" stop-color="var(--color-primary-200)" stop-opacity="0.85"/>
           <stop offset="1" stop-color="var(--color-primary-400)" stop-opacity="0.08"/>
         </linearGradient>
       </defs>
@@ -162,15 +162,12 @@
   </div>
 
       <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <!-- The editor itself. Native resolution is 1672 wide and the card never
-             renders wider than that, so there is no 2x variant to serve — the smaller
-             file is for phones, where the full one is four times the pixels needed. -->
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/narrava-studio.webp"
-            srcset="/images/phansora/narrava-studio-940.webp 940w, /images/phansora/narrava-studio.webp 1672w"
+            srcset="/images/phansora/narrava-studio-940.webp 940w, /images/phansora/narrava-studio.webp 1480w"
             sizes="(min-width: 1024px) 56vw, 100vw"
-            width="1672" height="941" loading="lazy" decoding="async"
-            alt="The Narrava Studio editor: a media library of generated clips, a preview of a cloaked figure before a mountain castle reading “Ideas Become Reality”, and a multi-track timeline with narration, text, and a cinematic look applied."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="The Narrava Studio editor with a video called The Corner Bakery: its pictures in the media library, a preview of golden bread captioned “By seven, the bread is golden”, and a timeline of five scenes with narration and music."
             class="block w-full" />
         </figure>
 
@@ -274,7 +271,7 @@
 
       <!-- Product 02. The sides swap: the panel leads and the screenshot follows, so
            two sections running down the page do not read as the same shape twice. The
-           timeline picture is also wider than the editor one (2:1 against 16:9), so it
+           timeline picture is also wider than the editor one (2:1 against 16:10), so it
            takes the larger share of the row here. -->
       <div class="mt-24"><div id="chrono-origin" class="reveal scroll-mt-28 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end">
     <div>
@@ -296,8 +293,8 @@
         <div class="flex flex-col gap-3 rounded-2xl border border-surface-800 bg-surface-900/60 p-5">
           <div class="flex items-start gap-3 rounded-xl border border-primary-400/70 bg-surface-900/80 ring-1 ring-primary-400/30 p-4">
     <span class="min-w-0 flex-1">
-      <span class="block text-sm font-semibold text-fg">Ancient Israelite Religion</span>
-      <span class="mt-1 block text-sm leading-relaxed text-fg-secondary">From Canaanite roots to Second Temple Judaism.</span>
+      <span class="block text-sm font-semibold text-fg">The Printed Book</span>
+      <span class="mt-1 block text-sm leading-relaxed text-fg-secondary">From a woodblock scroll in 868 to the first copyright law.</span>
     </span>
     <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold bg-primary-500/20 text-primary-200 ring-1 ring-inset ring-primary-400/40">1</span>
   </div>
@@ -310,8 +307,8 @@
   </div>
 <div class="flex items-start gap-3 rounded-xl border border-surface-800 bg-surface-950 p-4">
     <span class="min-w-0 flex-1">
-      <span class="block text-sm font-semibold text-fg">Jesus Parallels</span>
-      <span class="mt-1 block text-sm leading-relaxed text-fg-secondary">Comparative figures and influences across history.</span>
+      <span class="block text-sm font-semibold text-fg">Ancient Israelite Religion</span>
+      <span class="mt-1 block text-sm leading-relaxed text-fg-secondary">From Canaanite roots to Second Temple Judaism.</span>
     </span>
     <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold bg-surface-800 text-fg-muted">3</span>
   </div>
@@ -319,10 +316,10 @@
 
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/chrono-origin.webp"
-            srcset="/images/phansora/chrono-origin-940.webp 940w, /images/phansora/chrono-origin.webp 1774w"
+            srcset="/images/phansora/chrono-origin-940.webp 940w, /images/phansora/chrono-origin.webp 1480w"
             sizes="(min-width: 1024px) 64vw, 100vw"
-            width="1774" height="887" loading="lazy" decoding="async"
-            alt="Chrono Origin tracing Ancient Israelite Religion: five evidence cards from Canaanite Religion, marked first trace, through the Tel Dan and Mesha steles and the Hebrew Bible to Second Temple Judaism, plotted on a dated axis from 1600 BCE to 400 CE above a density strip and a count of 42 sources."
+            width="1480" height="740" loading="lazy" decoding="async"
+            alt="A Chrono Origin timeline of the printed book: Bi Sheng’s movable type in the 1040s, the Jikji in 1377 and the Gutenberg Bible around 1455, joined by arrows under a line of dates."
             class="block w-full" />
         </figure>
       </div>
@@ -365,10 +362,7 @@
 
       <!-- Product 03. Back to screenshot-left, so the page alternates rather than
            settling into one shape — and because this pairing is section 01's again:
-           an editor, and beside it what came out of it. The screenshot is 3:2 where
-           Narrava's was 16:9, so it takes a smaller share of the row than that one
-           did; at 1.35fr a picture this tall left the panel too narrow to lay a
-           waveform out in. -->
+           an editor, and beside it what came out of it. -->
       <div class="mt-24"><div id="book-alchemy" class="reveal scroll-mt-28 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end">
     <div>
       <p class="text-sm font-semibold tracking-wider text-fg-muted">
@@ -388,96 +382,39 @@
       <div class="reveal mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/book-alchemy.webp"
-            srcset="/images/phansora/book-alchemy-940.webp 940w, /images/phansora/book-alchemy.webp 1536w"
+            srcset="/images/phansora/book-alchemy-940.webp 940w, /images/phansora/book-alchemy.webp 1480w"
             sizes="(min-width: 1024px) 52vw, 100vw"
-            width="1536" height="1024" loading="lazy" decoding="async"
-            alt="The Book Alchemy converter: The Kybalion loaded as a 342-page PDF beside its cover, a neutral narration voice, playback speed and output format, and the book's six chapters — The All through Rhythm — each with its own play control, above a waveform scrubber."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="Book Alchemy’s My Courses: Meditations, The Art of War and The Kybalion on the shelf, with Meditations open beside them, its eight lessons listed above the player."
             class="block w-full" />
         </figure>
 
         <div class="flex flex-col rounded-2xl border border-surface-800 bg-surface-900/60 p-5">
           <h3 class="text-sm font-semibold text-fg">From Book to Audio</h3>
-          <!-- The reference's line here is "Original content on the left. AI-narrated
-               audio on the right", which describes a split these cards do not have —
-               the cover and the player are stacked in each one. This says what the
-               cards actually are, and keeps the promise the films panel makes about
-               not fetching anything until asked. -->
-          <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Three books, and the narration made from them. Nothing loads until you press play.</p>
-          <!-- Capped between sm and lg. Left to fill the page at those widths the
-               cards run to 240px and the waveform stretches to a bar chart; the
-               Bible's count is one bar per 3-4px of width, and this is what keeps
-               one set of bars inside that range at every width the page has. -->
-          <ol class="mt-4 grid w-full max-w-md grid-cols-1 gap-3 sm:max-w-xl sm:grid-cols-3 lg:max-w-none">
-            <li>
-    <article class="audio-row flex h-full gap-3 rounded-xl border border-surface-800 bg-surface-950 p-3 sm:flex-col"
-      data-src="/audio/book-alchemy/kybalion.mp3" data-title="The Kybalion" data-seconds="90">
-      <!-- self-start, or the cover stretches to the card's height in the phone
-           layout and object-cover crops the title off its own spine. -->
-      <img src="/images/phansora/covers/kybalion.webp" width="142" height="178" loading="lazy" decoding="async"
-        alt="The Kybalion, a black clothbound cover lettered in gold above a triangle set in a circle."
-        class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
-      <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="text-sm font-semibold text-fg">The Kybalion</h4>
-        <p class="mt-0.5 text-[13px] text-fg-muted">342 pages · 2h 18m</p>
-        <div class="mt-3 flex items-center gap-2">
-          <button type="button" class="session-play" aria-label="Play a sample of The Kybalion">
-            <svg class="h-3.5 w-3.5 g-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
-            <svg class="h-3.5 w-3.5 g-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5h2.5v14H8.5zM13 5h2.5v14H13z" fill="currentColor" stroke="none"/></svg>
-          </button>
-          <div class="wave" role="slider" tabindex="0" aria-label="Seek within the The Kybalion sample"
-            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-            aria-valuetext="0:00 of 1:30"><span style="height:32%"></span><span style="height:45%"></span><span style="height:37%"></span><span style="height:70%"></span><span style="height:49%"></span><span style="height:45%"></span><span style="height:84%"></span><span style="height:55%"></span><span style="height:82%"></span><span style="height:83%"></span><span style="height:38%"></span><span style="height:80%"></span><span style="height:35%"></span><span style="height:59%"></span><span style="height:72%"></span><span style="height:39%"></span><span style="height:92%"></span><span style="height:30%"></span><span style="height:48%"></span><span style="height:59%"></span><span style="height:31%"></span><span style="height:30%"></span><span style="height:44%"></span><span style="height:52%"></span></div>
-        </div>
-      </div>
-    </article>
-  </li>
-<li>
-    <article class="audio-row flex h-full gap-3 rounded-xl border border-surface-800 bg-surface-950 p-3 sm:flex-col"
-      data-src="/audio/book-alchemy/art-of-war.mp3" data-title="The Art of War" data-seconds="90">
-      <!-- self-start, or the cover stretches to the card's height in the phone
-           layout and object-cover crops the title off its own spine. -->
-      <img src="/images/phansora/covers/art-of-war.webp" width="142" height="178" loading="lazy" decoding="async"
-        alt="The Art of War, an aged paper cover with an ink-wash rider on horseback carrying a standard."
-        class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
-      <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="text-sm font-semibold text-fg">The Art of War</h4>
-        <p class="mt-0.5 text-[13px] text-fg-muted">273 pages · 1h 52m</p>
-        <div class="mt-3 flex items-center gap-2">
-          <button type="button" class="session-play" aria-label="Play a sample of The Art of War">
-            <svg class="h-3.5 w-3.5 g-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
-            <svg class="h-3.5 w-3.5 g-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5h2.5v14H8.5zM13 5h2.5v14H13z" fill="currentColor" stroke="none"/></svg>
-          </button>
-          <div class="wave" role="slider" tabindex="0" aria-label="Seek within the The Art of War sample"
-            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-            aria-valuetext="0:00 of 1:30"><span style="height:39%"></span><span style="height:41%"></span><span style="height:31%"></span><span style="height:59%"></span><span style="height:34%"></span><span style="height:32%"></span><span style="height:37%"></span><span style="height:46%"></span><span style="height:65%"></span><span style="height:89%"></span><span style="height:36%"></span><span style="height:47%"></span><span style="height:34%"></span><span style="height:43%"></span><span style="height:60%"></span><span style="height:65%"></span><span style="height:63%"></span><span style="height:90%"></span><span style="height:47%"></span><span style="height:30%"></span><span style="height:72%"></span><span style="height:45%"></span><span style="height:61%"></span><span style="height:26%"></span></div>
-        </div>
-      </div>
-    </article>
-  </li>
-<li>
-    <article class="audio-row flex h-full gap-3 rounded-xl border border-surface-800 bg-surface-950 p-3 sm:flex-col"
-      data-src="/audio/book-alchemy/meditations.mp3" data-title="Meditations" data-seconds="90">
-      <!-- self-start, or the cover stretches to the card's height in the phone
-           layout and object-cover crops the title off its own spine. -->
-      <img src="/images/phansora/covers/meditations.webp" width="142" height="178" loading="lazy" decoding="async"
-        alt="Meditations, a dark cover lettered in gold over a marble bust of Marcus Aurelius."
-        class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
-      <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="text-sm font-semibold text-fg">Meditations</h4>
-        <p class="mt-0.5 text-[13px] text-fg-muted">256 pages · 1h 46m</p>
-        <div class="mt-3 flex items-center gap-2">
-          <button type="button" class="session-play" aria-label="Play a sample of Meditations">
-            <svg class="h-3.5 w-3.5 g-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
-            <svg class="h-3.5 w-3.5 g-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5h2.5v14H8.5zM13 5h2.5v14H13z" fill="currentColor" stroke="none"/></svg>
-          </button>
-          <div class="wave" role="slider" tabindex="0" aria-label="Seek within the Meditations sample"
-            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-            aria-valuetext="0:00 of 1:30"><span style="height:37%"></span><span style="height:38%"></span><span style="height:26%"></span><span style="height:61%"></span><span style="height:63%"></span><span style="height:36%"></span><span style="height:39%"></span><span style="height:76%"></span><span style="height:44%"></span><span style="height:84%"></span><span style="height:73%"></span><span style="height:50%"></span><span style="height:63%"></span><span style="height:30%"></span><span style="height:97%"></span><span style="height:52%"></span><span style="height:48%"></span><span style="height:72%"></span><span style="height:79%"></span><span style="height:33%"></span><span style="height:36%"></span><span style="height:67%"></span><span style="height:53%"></span><span style="height:42%"></span></div>
-        </div>
-      </div>
-    </article>
-  </li>
-          </ol>
+          <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Three steps from the page to your headphones.</p>
+          <div class="mt-4 flex flex-col gap-3">
+            <div class="flex items-start gap-3 rounded-xl border border-surface-800 bg-surface-950 p-4">
+    <span class="min-w-0 flex-1">
+      <span class="block text-sm font-semibold text-fg">Add your source</span>
+      <span class="mt-1 block text-sm leading-relaxed text-fg-secondary">Upload a book, add up to ten links, or paste the text.</span>
+    </span>
+    <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold bg-surface-800 text-fg-muted">1</span>
+  </div>
+<div class="flex items-start gap-3 rounded-xl border border-surface-800 bg-surface-950 p-4">
+    <span class="min-w-0 flex-1">
+      <span class="block text-sm font-semibold text-fg">Choose the settings</span>
+      <span class="mt-1 block text-sm leading-relaxed text-fg-secondary">Pick how much detail the course goes into, and the voice that reads it.</span>
+    </span>
+    <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold bg-surface-800 text-fg-muted">2</span>
+  </div>
+<div class="flex items-start gap-3 rounded-xl border border-surface-800 bg-surface-950 p-4">
+    <span class="min-w-0 flex-1">
+      <span class="block text-sm font-semibold text-fg">Listen, lesson by lesson</span>
+      <span class="mt-1 block text-sm leading-relaxed text-fg-secondary">The book comes back as a course of short lessons you can play or download.</span>
+    </span>
+    <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold bg-surface-800 text-fg-muted">3</span>
+  </div>
+          </div>
         </div>
       </div>
 
@@ -503,8 +440,8 @@
         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg>
       </span>
       <span class="min-w-0">
-        <span class="block text-sm font-semibold text-fg">Smart Chapters</span>
-        <span class="mt-0.5 block text-sm text-fg-secondary">Automatic chapter detection and easy navigation.</span>
+        <span class="block text-sm font-semibold text-fg">Structured Lessons</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">Each book becomes a course, one lesson at a time.</span>
       </span>
     </li><li class="flex items-start gap-3 bg-surface-900/60 p-5">
       <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
@@ -535,35 +472,23 @@
     </div>
   </div></div>
 
-      <!-- 1.35fr : 1fr is section 01's split, and it is what stands these two at the
-           same height: the map is 1.41:1, and at that share the panel's heading, its
-           line of copy and a 1.31:1 diagram come out within a few pixels of the
-           figure. items-start so the remainder is a few pixels of nothing rather than
-           a stretched card. -->
       <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <!-- Cropped out of the reference at 1083x769 — inside the mock's own card
-             border, because the figure draws that chrome itself. That is all the
-             resolution there is, so it is 1.7x at the width this renders and will be
-             soft on a retina screen until a real capture lands. -->
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/research-atlas.webp"
-            srcset="/images/phansora/research-atlas-940.webp 940w, /images/phansora/research-atlas.webp 1083w"
+            srcset="/images/phansora/research-atlas-940.webp 940w, /images/phansora/research-atlas.webp 1480w"
             sizes="(min-width: 1024px) 56vw, 100vw"
-            width="1083" height="769" loading="lazy" decoding="async"
-            alt="The Research Atlas map for “another world in antarctica”: five sources and 1963 attributed items broken out into People, Organizations, Places, a core timeline, events, connections and claims, then where the sources overlap, where they differ, the evidence behind them and the open research gaps — each row carrying its own count."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="A Research Atlas map of the Great Fire of London, drawn from three sources: the People branch is open to show King Charles II, Thomas Farriner, John Evelyn and others, each with the sources that name them."
             class="block w-full" />
         </figure>
 
         <div class="flex flex-col rounded-2xl border border-surface-800 bg-surface-900/60 p-5">
           <h3 class="text-sm font-semibold text-fg">From Question to Knowledge</h3>
           <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Start with a subject and watch the research expand into connected sources, evidence, people, events, and ideas.</p>
-          <!-- The reference's diagram, not a rebuild of it: curved coloured edges, a
-               glow and a handwritten aside are a picture, and drawing them in SVG would
-               be a different picture. The heading and the line above it are real text
-               rather than part of the crop, which is how the other four panels read. -->
-          <img src="/images/phansora/research-atlas-map.webp" width="766" height="586"
+          <!-- A close-up of the same map, large enough to read a card. -->
+          <img src="/images/phansora/research-atlas-map.webp" width="960" height="735"
             loading="lazy" decoding="async"
-            alt="The subject “another world in antarctica”, 5 sources and 1963 items, fanning out into People, Organizations, Places, a core timeline, events and connections, which in turn link on to ancient maps, government records, similar accounts and research notes."
+            alt="The People branch of the map up close: Thomas Farriner, John Evelyn, Samuel Pepys and Sir Thomas Bloodworth, each with a line about them and the source it came from."
             class="mt-4 block w-full rounded-xl border border-surface-800" />
         </div>
       </div>
@@ -621,18 +546,13 @@
     </div>
   </div></div>
 
-      <!-- 1.35fr : 1fr, section 01's split again, and for the same reason: at that share
-           the panel — its heading, a 16:9 player and a row of two-line chips — stands at
-           the 3:2 screenshot's height to the pixel. items-start, so the widths where the
-           two part company leave a gap under the shorter card rather than a stretched
-           figure with a band of empty frame below its picture. -->
       <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
           <img src="/images/phansora/spokenverse.webp"
-            srcset="/images/phansora/spokenverse-940.webp 940w, /images/phansora/spokenverse.webp 1536w"
+            srcset="/images/phansora/spokenverse-940.webp 940w, /images/phansora/spokenverse.webp 1480w"
             sizes="(min-width: 1024px) 56vw, 100vw"
-            width="1536" height="1024" loading="lazy" decoding="async"
-            alt="The SpokenVerse text-to-speech studio: a line on knowledge being shared, at 107 of 5,000 characters, read by the Nova voice — female, natural, expressive — in English (US) at 1.0x speed, 0% pitch and a neutral emotion, above a twelve-second waveform ready to play and three recent generations: The Forgotten Library, Beyond the Veil and Ancient Civilizations."
+            width="1480" height="925" loading="lazy" decoding="async"
+            alt="SpokenVerse’s text-to-speech screen: a short text about a lighthouse keeper, the voice, speed and output format beside it, and a recording playing below as a waveform."
             class="block w-full" />
         </figure>
 
@@ -747,15 +667,15 @@
       </span>
       <span class="min-w-0">
         <span class="block text-sm font-semibold text-fg">Realistic AI Voices</span>
-        <span class="mt-0.5 block text-sm text-fg-secondary">Human-like, natural speech across languages.</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">Natural speech from text you type or paste.</span>
       </span>
     </li><li class="flex items-start gap-3 bg-surface-900/60 p-5">
       <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
         <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h10M18.5 7.5H20"/><path d="M4 16.5h4M12.5 16.5H20"/><circle cx="16" cy="7.5" r="2.3"/><circle cx="10" cy="16.5" r="2.3"/></svg>
       </span>
       <span class="min-w-0">
-        <span class="block text-sm font-semibold text-fg">Voice Customization</span>
-        <span class="mt-0.5 block text-sm text-fg-secondary">Adjust tone, emotion, speed, and pitch.</span>
+        <span class="block text-sm font-semibold text-fg">Your Choice of Voice</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">Pick a voice or add your own, and set the speed.</span>
       </span>
     </li><li class="flex items-start gap-3 bg-surface-900/60 p-5">
       <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
@@ -763,7 +683,7 @@
       </span>
       <span class="min-w-0">
         <span class="block text-sm font-semibold text-fg">Multiple Formats</span>
-        <span class="mt-0.5 block text-sm text-fg-secondary">Export as MP3, WAV and more.</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">Export as MP3 or WAV.</span>
       </span>
     </li><li class="flex items-start gap-3 bg-surface-900/60 p-5">
       <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
@@ -794,7 +714,7 @@
   </main>
 
   <footer class="border-t border-surface-800 bg-surface-950">
-    <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+    <div class="mx-auto max-w-page px-5 py-14 sm:px-8">
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
         <div>
           <a href="/" class="group flex items-center gap-2.5" aria-label="Skylanex home">
@@ -830,7 +750,7 @@
         </div><div>
           <h3 class="eyebrow text-fg-secondary">Company</h3>
           <ul class="mt-4 space-y-2.5 text-sm">
-            <li><a href="/about/" class="text-surface-50 hover:text-primary-200">About Us</a></li><li><a href="/products/" class="text-surface-50 hover:text-primary-200">Products</a></li><li><a href="/contact/" class="text-surface-50 hover:text-primary-200">Contact</a></li><li><a href="https://www.phansora.com" class="text-surface-50 hover:text-primary-200">Phansora ↗</a></li>
+            <li><a href="/about/" class="text-surface-50 hover:text-primary-200">About Us</a></li><li><a href="/products/" class="text-surface-50 hover:text-primary-200">Products</a></li><li><a href="/updates/" class="text-surface-50 hover:text-primary-200">Product updates</a></li><li><a href="/contact/" class="text-surface-50 hover:text-primary-200">Contact</a></li><li><a href="https://www.phansora.com" class="text-surface-50 hover:text-primary-200">Phansora ↗</a></li>
           </ul>
         </div>
         <div>
@@ -850,6 +770,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=4e4bc51474" defer></script>
+  <script src="/js/main.js?v=b667c3c71a" defer></script>
 </body>
 </html>

@@ -47,11 +47,11 @@ function conceptDetail(p, c) {
   ${heroGlow(`
     <div class="mx-auto max-w-5xl px-5 pb-10 pt-20 sm:px-8 sm:pt-24">
       <a href="/solutions/${p.slug}#concepts" class="inline-flex items-center gap-1.5 text-sm text-fg-muted hover:text-primary-200">${icon("arrow", "h-4 w-4 rotate-180")} All ${p.eyebrow} concepts</a>
-      <p class="eyebrow mt-6 text-secondary-400">${c.label}</p>
+      <p class="eyebrow mt-6 text-primary-200">${c.label}</p>
       <h1 class="mt-2 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-fg sm:text-5xl">${c.firm}</h1>
       <p class="mt-5 max-w-2xl text-lg leading-relaxed text-fg-secondary">${c.blurb}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/contact" class="btn btn-primary">Design mine ${icon("arrow", "h-4 w-4")}</a>
+        <a href="/contact" class="btn btn-signature">Design mine ${icon("arrow", "h-4 w-4")}</a>
         <a href="/solutions/${p.slug}#concepts" class="btn btn-ghost">See other concepts</a>
       </div>
     </div>
@@ -126,13 +126,13 @@ function detail(p) {
       <div class="mt-6 flex items-start gap-5">
         <span class="hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-500/10 text-primary-200 sm:grid">${icon(p.icon, "h-7 w-7")}</span>
         <div>
-          <p class="eyebrow text-secondary-400">${p.eyebrow}</p>
+          <p class="eyebrow text-primary-200">${p.eyebrow}</p>
           <h1 class="mt-2 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-fg sm:text-5xl">${p.h1}</h1>
           <p class="mt-5 max-w-2xl text-lg leading-relaxed text-fg-secondary">${p.lede}</p>
         </div>
       </div>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/contact" class="btn btn-primary">Start a project ${icon("arrow", "h-4 w-4")}</a>
+        <a href="/contact" class="btn btn-signature">Start a project ${icon("arrow", "h-4 w-4")}</a>
         <a href="#concepts" class="btn btn-ghost">See the designs</a>
       </div>
       <div class="mt-12 grid max-w-2xl grid-cols-3 gap-6 border-t border-surface-800 pt-8">

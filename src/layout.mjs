@@ -163,7 +163,7 @@ function logo() {
   </a>`;
 }
 
-function esc(s) {
+export function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
@@ -188,7 +188,7 @@ export function layout({ title, metaTitle, description, path = "/", content = ""
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(desc)}" />
   <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />
-  <meta name="theme-color" content="#0a0b12" />
+  <meta name="theme-color" content="#101012" />
 ${site.gaMeasurementId ? `  <meta name="ga-measurement-id" content="${site.gaMeasurementId}" />\n` : ""}  <link rel="canonical" href="${canonical}" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/images/skylanex-mark.svg" type="image/svg+xml" />
@@ -220,7 +220,7 @@ ${ldScripts}
 
   <!-- ===== NAV ===== -->
   <header id="site-nav" class="sticky top-0 z-50 border-b border-transparent transition-colors">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+    <nav class="mx-auto flex max-w-page items-center justify-between px-5 py-4 sm:px-8">
       ${logo()}
       <div class="hidden items-center gap-8 nav:flex">
         ${navLinks(path)}
@@ -280,7 +280,7 @@ function footer(path) {
     {
       // The mock lists the product CATEGORIES here. The products page has no per-category
       // view — its filter row came out — so these land on the page as a whole, where each
-      // card's colour and badge carry its category.
+      // card's badge carries its category.
       title: "Solutions",
       links: [
         { label: "SaaS Platforms", href: "/products" },
@@ -295,6 +295,7 @@ function footer(path) {
       links: [
         { label: "About Us", href: "/about" },
         { label: "Products", href: "/products" },
+        { label: "Product updates", href: "/updates" },
         { label: "Contact", href: "/contact" },
         { label: "Phansora ↗", href: site.phansoraUrl },
       ],
@@ -309,7 +310,7 @@ function footer(path) {
   // Both are deliberate and both look like mistakes at a glance, so they are said here.
 
   return `<footer class="border-t border-surface-800 bg-surface-950">
-    <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+    <div class="mx-auto max-w-page px-5 py-14 sm:px-8">
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
         <div>
           ${logo()}

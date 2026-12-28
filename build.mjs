@@ -211,6 +211,7 @@ function build() {
       ["Websites built for your industry", "/website-solutions"],
       ["Services", "/services"],
       ["Products", "/products"],
+      ["Product updates and roadmap", "/updates"],
       ["Shot Matrix — free cross-browser, cross-device screenshots", "/products/shot-matrix"],
       ["About", "/about"],
       ["Contact", "/contact"],

@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mercavo — WordPress commerce without WooCommerce · Skylanex</title>
-  <meta name="description" content="Mercavo is standalone WordPress commerce — products, cart, checkout, orders, inventory, tax and shipping, with no WooCommerce underneath. In development." />
+  <meta name="description" content="Mercavo is a WordPress plugin that adds a complete online store: products, cart, checkout, orders, stock, tax and shipping, without WooCommerce. Coming soon." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#0a0b12" />
+  <meta name="theme-color" content="#101012" />
   <meta name="ga-measurement-id" content="G-9QTFWHWVF7" />
   <link rel="canonical" href="https://www.skylanex.com/products/mercavo/" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Skylanex" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Mercavo — WordPress commerce without WooCommerce · Skylanex" />
-  <meta property="og:description" content="Mercavo is standalone WordPress commerce — products, cart, checkout, orders, inventory, tax and shipping, with no WooCommerce underneath. In development." />
+  <meta property="og:description" content="Mercavo is a WordPress plugin that adds a complete online store: products, cart, checkout, orders, stock, tax and shipping, without WooCommerce. Coming soon." />
   <meta property="og:url" content="https://www.skylanex.com/products/mercavo/" />
   <meta property="og:image" content="https://www.skylanex.com/images/og/products-mercavo.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -25,13 +25,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@_skylanex_" />
   <meta name="twitter:title" content="Mercavo — WordPress commerce without WooCommerce · Skylanex" />
-  <meta name="twitter:description" content="Mercavo is standalone WordPress commerce — products, cart, checkout, orders, inventory, tax and shipping, with no WooCommerce underneath. In development." />
+  <meta name="twitter:description" content="Mercavo is a WordPress plugin that adds a complete online store: products, cart, checkout, orders, stock, tax and shipping, without WooCommerce. Coming soon." />
   <meta name="twitter:image" content="https://www.skylanex.com/images/og/products-mercavo.jpg" />
   <!-- Fonts are self-hosted (see src/styles/app.css). Preloaded because a webfont
        is otherwise discovered only after the CSS parses, which puts it a full
        round trip behind the stylesheet that asks for it. -->
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/app.css?v=5f27233b03" />
+  <link rel="stylesheet" href="/css/app.css?v=90503bb451" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.skylanex.com/#org","name":"Skylanex","url":"https://www.skylanex.com/","logo":"https://www.skylanex.com/images/skylanex-mark-512.png","image":"https://www.skylanex.com/images/og/home.jpg","description":"Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.","email":"info@skylanex.com","founder":{"@type":"Person","name":"Brandon Sanders","sameAs":["https://github.com/brandon95547"]},"address":{"@type":"PostalAddress","addressLocality":"Mooresboro","addressRegion":"NC","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Charlotte, NC"},{"@type":"City","name":"Gastonia, NC"},{"@type":"City","name":"Shelby, NC"},{"@type":"City","name":"Spartanburg, SC"},{"@type":"City","name":"Greenville, SC"},{"@type":"City","name":"Gaffney, SC"},{"@type":"State","name":"North Carolina"},{"@type":"State","name":"South Carolina"},{"@type":"Country","name":"United States"}],"knowsAbout":["Web Design","Web Application Development","Mobile App Development","Artificial Intelligence","Machine Learning","Natural Language Processing","Computer Vision","AI Application Development","Large Language Models"],"sameAs":["https://www.facebook.com/profile.php?id=61592734813287","https://www.instagram.com/xphansorax/","https://x.com/_skylanex_"]},{"@type":"WebSite","@id":"https://www.skylanex.com/#website","url":"https://www.skylanex.com/","name":"Skylanex","publisher":{"@id":"https://www.skylanex.com/#org"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.skylanex.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.skylanex.com/products/"},{"@type":"ListItem","position":3,"name":"Mercavo","item":"https://www.skylanex.com/products/mercavo/"}]}</script>
 </head>
@@ -40,7 +40,7 @@
 
   <!-- ===== NAV ===== -->
   <header id="site-nav" class="sticky top-0 z-50 border-b border-transparent transition-colors">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+    <nav class="mx-auto flex max-w-page items-center justify-between px-5 py-4 sm:px-8">
       <a href="/" class="group flex items-center gap-2.5" aria-label="Skylanex home">
     <svg class="h-9 w-9 text-fg shrink-0 transition-colors" viewBox="0 0 1152 924" aria-hidden="true">
     <use href="#skx-eagle" />
@@ -107,25 +107,25 @@
     
     <!-- Below lg the copy reaches the right-hand side, where the line rises: keep it clear. -->
     <div class="relative pb-6 lg:pb-0">
-    <div class="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
-      <nav aria-label="Breadcrumb" class="mb-6 text-sm text-fg-muted">
+    <div class="mx-auto max-w-page px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
+      <nav aria-label="Breadcrumb" class="text-sm text-fg-muted">
         <a href="/products/" class="hover:text-fg">Products</a> <span aria-hidden="true" class="mx-1.5">/</span> <span class="text-fg-secondary">Mercavo</span>
       </nav>
-      <p class="eyebrow mb-3 text-primary-200">WordPress plugin</p>
-      <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight text-fg sm:text-5xl">Standalone WordPress commerce. Coming soon.</h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-fg-secondary">Mercavo is a commerce plugin that owns its own stack — products, cart, checkout, orders, inventory, tax and shipping, with <span class="text-fg">no WooCommerce underneath it</span>. It is currently in development and is not available yet.</p>
-      <div class="mt-9 flex flex-wrap items-center gap-3">
-        <a href="/contact/" class="btn btn-primary min-h-[3.25rem] px-6 text-base">Tell us you want it <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-        <a href="/products/" class="btn btn-ghost min-h-[3.25rem] px-6 text-base">See what is shipping</a>
+      <div class="mx-auto mt-8 max-w-2xl text-center">
+        <p class="eyebrow text-primary-200">WordPress plugin</p>
+        <h1 class="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-fg sm:text-6xl">
+          Discover Mercavo
+        </h1>
+        <p class="mt-5 text-xl font-semibold text-fg">An online store for WordPress, without WooCommerce.</p>
+        <p class="mt-3 text-lg leading-relaxed text-fg-secondary">Products, cart, checkout, orders, tax and shipping, all in one plugin.</p>
+        <p class="mt-6 inline-flex items-center gap-2 rounded-lg border border-surface-700 bg-surface-900 px-3 py-2 text-sm text-fg-secondary">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.4 2"/></svg> Coming soon
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="/contact/" class="btn btn-signature min-h-[3.25rem] px-6 text-base">Tell us you want it <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a href="/products/" class="btn btn-ghost min-h-[3.25rem] px-6 text-base">See all products</a>
+        </div>
       </div>
-      <!-- accent, not amber. The theme declares four ramps (surface / primary / secondary
-           / accent) and reserves emerald and rose for success and error; amber is not in
-           it. accent is violet and documented as the hue to reach for when something
-           needs contrast AGAINST the blue, which is what a status chip beside a primary
-           CTA is asking for. -->
-      <p class="mt-5 inline-flex items-center gap-2 rounded-lg border border-accent-500/25 bg-accent-500/10 px-3 py-2 text-sm text-accent-200">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 3.3a5.2 5.2 0 0 0-6 6.7L3 16.6V21h4.4l6.6-6.6a5.2 5.2 0 0 0 6.7-6l-3.2 3.2-2.9-.7-.7-2.9 3.2-3.2z"/></svg> In development — no release date announced
-      </p>
     </div>
   </div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 overflow-hidden" aria-hidden="true">
@@ -135,7 +135,7 @@
         <linearGradient id="skx-chev" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
           <stop stop-color="var(--color-primary-400)" stop-opacity="0"/>
           <stop offset="0.62" stop-color="var(--color-primary-400)" stop-opacity="0.5"/>
-          <stop offset="0.78" stop-color="var(--color-secondary-300)" stop-opacity="0.85"/>
+          <stop offset="0.78" stop-color="var(--color-primary-200)" stop-opacity="0.85"/>
           <stop offset="1" stop-color="var(--color-primary-400)" stop-opacity="0.08"/>
         </linearGradient>
       </defs>
@@ -143,55 +143,158 @@
   </div>
   </section>
 
-  <section class="pt-12 sm:pt-16 px-5 pb-20 sm:px-8">
+  <section class="px-5 pt-12 sm:pt-16 pb-20 sm:px-8">
     <div class="mx-auto max-w-6xl">
-      <h2 class="reveal text-2xl font-bold tracking-tight text-fg sm:text-3xl">What it will do</h2>
-      <p class="reveal mt-3 max-w-2xl text-base leading-relaxed text-fg-secondary">Written as intent, not as a feature list of something you can install today.</p>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2">
-        <article class="reveal flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-surface-700/40 text-fg-secondary ring-1 ring-inset ring-surface-600/40"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.2 11.2a1 1 0 0 0 1 .8h9.1a1 1 0 0 0 1-.8L21 8H6"/></svg></span>
-          <h3 class="mt-5 text-lg font-bold text-fg">Products, cart and checkout</h3>
-          <p class="mt-2 text-sm leading-relaxed text-fg-secondary">A catalogue, a cart and a checkout that belong to the plugin rather than to a framework layered on top of it. Simple and variable products, stock counts, and a checkout that is one page.</p>
-        </article><article class="reveal flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-surface-700/40 text-fg-secondary ring-1 ring-inset ring-surface-600/40"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg></span>
-          <h3 class="mt-5 text-lg font-bold text-fg">Orders and inventory</h3>
-          <p class="mt-2 text-sm leading-relaxed text-fg-secondary">Orders with a real status history, inventory that decrements when it should, and refunds that reverse both. The parts a shop discovers it needs in its second week, not its sixth month.</p>
-        </article><article class="reveal flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-surface-700/40 text-fg-secondary ring-1 ring-inset ring-surface-600/40"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6 7h12"/><path d="M6 7l-3 6h6l-3-6z"/><path d="M18 7l-3 6h6l-3-6z"/><path d="M8.5 20.5h7"/></svg></span>
-          <h3 class="mt-5 text-lg font-bold text-fg">Tax and shipping</h3>
-          <p class="mt-2 text-sm leading-relaxed text-fg-secondary">Rates by region, per-product tax classes, and shipping priced by weight, by zone or by flat rate — configured in the admin rather than in a filter hook.</p>
-        </article><article class="reveal flex flex-col rounded-2xl border border-surface-800 bg-surface-900/50 p-6">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-surface-700/40 text-fg-secondary ring-1 ring-inset ring-surface-600/40"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
-          <h3 class="mt-5 text-lg font-bold text-fg">No WooCommerce underneath</h3>
-          <p class="mt-2 text-sm leading-relaxed text-fg-secondary">Not a WooCommerce extension and not a fork. Mercavo is the commerce layer itself, so a site carries one plugin's tables, one plugin's admin and one plugin's updates.</p>
-        </article>
-      </div>
+      <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
+    <div role="img" aria-label="A drawing of a small shop: three products with an Add to cart button each, beside a cart showing two items, shipping, tax and the total."><div class="grid gap-5 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+    <div class="rounded-xl border border-surface-800 bg-surface-900 p-3 ">
+      <div class="grid aspect-square place-items-center rounded-lg bg-surface-800 text-fg-secondary"><svg viewBox="0 0 64 64" class="h-1/2 w-1/2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18h26v20a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8zM40 23h4a6 6 0 0 1 0 12h-4"/></svg></div>
+      <p class="mt-3 text-sm font-semibold text-fg">Stoneware mug</p>
+      <p class="mt-0.5 text-sm text-fg-secondary">$18.00</p>
+      <p class="mt-3 rounded-full border border-surface-600 py-1.5 text-center text-xs font-semibold text-fg">Add to cart</p>
+    </div><div class="rounded-xl border border-surface-800 bg-surface-900 p-3 ">
+      <div class="grid aspect-square place-items-center rounded-lg bg-surface-800 text-fg-secondary"><svg viewBox="0 0 64 64" class="h-1/2 w-1/2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h20l7 18H15zM32 30v18M22 50h20"/></svg></div>
+      <p class="mt-3 text-sm font-semibold text-fg">Reading lamp</p>
+      <p class="mt-0.5 text-sm text-fg-secondary">$64.00</p>
+      <p class="mt-3 rounded-full border border-surface-600 py-1.5 text-center text-xs font-semibold text-fg">Add to cart</p>
+    </div><div class="rounded-xl border border-surface-800 bg-surface-900 p-3 hidden sm:block">
+      <div class="grid aspect-square place-items-center rounded-lg bg-surface-800 text-fg-secondary"><svg viewBox="0 0 64 64" class="h-1/2 w-1/2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h36l-3 26H17zM24 24v-4a8 8 0 0 1 16 0v4"/></svg></div>
+      <p class="mt-3 text-sm font-semibold text-fg">Canvas bag</p>
+      <p class="mt-0.5 text-sm text-fg-secondary">$32.00</p>
+      <p class="mt-3 rounded-full border border-surface-600 py-1.5 text-center text-xs font-semibold text-fg">Add to cart</p>
     </div>
-  </section>
+  </div>
+  <div class="rounded-xl border border-surface-700 bg-surface-900 p-5 text-sm">
+    <p class="text-base font-semibold text-fg">Your cart</p>
+    <div class="mt-4 space-y-2.5">
+      <p class="flex justify-between gap-4 text-fg-secondary"><span>Stoneware mug × 2</span><span class="tabular-nums">$36.00</span></p>
+      <p class="flex justify-between gap-4 text-fg-secondary"><span>Reading lamp</span><span class="tabular-nums">$64.00</span></p>
+    </div>
+    <div class="mt-4 space-y-2.5 border-t border-surface-800 pt-4">
+      <p class="flex justify-between gap-4 text-fg-secondary"><span>Shipping</span><span class="tabular-nums">$6.00</span></p>
+      <p class="flex justify-between gap-4 text-fg-secondary"><span>Tax</span><span class="tabular-nums">$7.00</span></p>
+      <p class="flex justify-between gap-4 font-semibold text-fg"><span>Total</span><span class="tabular-nums">$113.00</span></p>
+    </div>
+    <p class="mt-5 rounded-full bg-primary-100 py-2.5 text-center text-sm font-semibold text-surface-950">Check out</p>
+  </div>
+</div></div>
+    <figcaption class="border-t border-surface-800 px-5 py-3 text-sm text-fg-muted">A drawing, not a screenshot.</figcaption>
+  </figure>
+      <ul class="reveal mt-6 grid gap-px overflow-hidden rounded-2xl border border-surface-800 bg-surface-800 sm:grid-cols-2 lg:grid-cols-4">
+    <li class="flex items-start gap-3 bg-surface-900/60 p-5">
+      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
+        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+      </span>
+      <span class="min-w-0">
+        <span class="block text-sm font-semibold text-fg">Products</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">Sizes, colors and downloads, with stock counts.</span>
+      </span>
+    </li><li class="flex items-start gap-3 bg-surface-900/60 p-5">
+      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
+        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.2 11.2a1 1 0 0 0 1 .8h9.1a1 1 0 0 0 1-.8L21 8H6"/></svg>
+      </span>
+      <span class="min-w-0">
+        <span class="block text-sm font-semibold text-fg">Cart and checkout</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">Coupons, shipping and tax, added up for you.</span>
+      </span>
+    </li><li class="flex items-start gap-3 bg-surface-900/60 p-5">
+      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
+        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg>
+      </span>
+      <span class="min-w-0">
+        <span class="block text-sm font-semibold text-fg">Orders</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">Full or partial refunds that put stock back.</span>
+      </span>
+    </li><li class="flex items-start gap-3 bg-surface-900/60 p-5">
+      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-200 ring-1 ring-inset ring-primary-500/25">
+        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-6"/></svg>
+      </span>
+      <span class="min-w-0">
+        <span class="block text-sm font-semibold text-fg">Reports</span>
+        <span class="mt-0.5 block text-sm text-fg-secondary">See your sales, and export them to a spreadsheet.</span>
+      </span>
+    </li>
+  </ul>
 
-  <section class="px-5 pb-24 sm:px-8">
-    <div class="mx-auto max-w-6xl">
-      <h2 class="reveal text-2xl font-bold tracking-tight text-fg sm:text-3xl">Where it actually stands</h2>
-      <dl class="reveal mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-        <div>
-          <dt class="text-sm font-semibold text-fg">Where it is</dt>
-          <dd class="mt-1 text-sm leading-relaxed text-fg-secondary">In active development. The data model and the product/cart layer are the parts being built now.</dd>
-        </div><div>
-          <dt class="text-sm font-semibold text-fg">What is not decided</dt>
-          <dd class="mt-1 text-sm leading-relaxed text-fg-secondary">Payment gateway coverage beyond the first integration, and whether migration from an existing WooCommerce store ships in the first release.</dd>
-        </div><div>
-          <dt class="text-sm font-semibold text-fg">When</dt>
-          <dd class="mt-1 text-sm leading-relaxed text-fg-secondary">No date yet. We would rather say nothing than name a month twice.</dd>
-        </div>
-      </dl>
+      <div class="reveal mt-24 max-w-2xl">
+        <h2 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">One plugin runs the whole shop</h2>
+        <p class="mt-3 text-lg leading-relaxed text-fg-secondary">It works with classic and block themes.</p>
+      </div>
+      <div class="reveal mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        <ol class="flex flex-col gap-5 rounded-2xl border border-surface-800 bg-surface-900/60 p-6">
+          <li class="flex gap-4">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/20 text-xs font-semibold text-primary-200 ring-1 ring-inset ring-primary-400/40" aria-hidden="true">1</span>
+            <div class="min-w-0">
+              <h3 class="font-semibold text-fg">Add your products</h3>
+              <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Type them in, or import them from a spreadsheet.</p>
+            </div>
+          </li><li class="flex gap-4">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/20 text-xs font-semibold text-primary-200 ring-1 ring-inset ring-primary-400/40" aria-hidden="true">2</span>
+            <div class="min-w-0">
+              <h3 class="font-semibold text-fg">Set shipping and tax</h3>
+              <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Charge a flat rate, ship free or offer local pickup. Tax follows your own rate table.</p>
+            </div>
+          </li><li class="flex gap-4">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/20 text-xs font-semibold text-primary-200 ring-1 ring-inset ring-primary-400/40" aria-hidden="true">3</span>
+            <div class="min-w-0">
+              <h3 class="font-semibold text-fg">Choose how you’re paid</h3>
+              <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Bank transfer, check, Stripe or PayPal.</p>
+            </div>
+          </li><li class="flex gap-4">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/20 text-xs font-semibold text-primary-200 ring-1 ring-inset ring-primary-400/40" aria-hidden="true">4</span>
+            <div class="min-w-0">
+              <h3 class="font-semibold text-fg">Look after your orders</h3>
+              <p class="mt-1 text-sm leading-relaxed text-fg-secondary">Follow each order, refund it, and hear about it when stock runs low.</p>
+            </div>
+          </li>
+        </ol>
+        <figure class="overflow-hidden rounded-2xl border border-surface-800 bg-surface-950">
+    <div role="img" aria-label="A drawing of an order list: four orders, each with its total and whether it is processing, completed or refunded."><div class="p-5 text-sm sm:p-8">
+  <p class="text-base font-semibold text-fg">Orders</p>
+  <div class="mt-4 divide-y divide-surface-800 rounded-xl border border-surface-800 bg-surface-900">
+    <p class="grid grid-cols-3 items-center gap-3 px-4 py-3.5 text-fg-secondary">
+      <span class="font-semibold text-fg">#1042</span><span class="tabular-nums">$113.00</span>
+      <span class="justify-self-end rounded-md bg-surface-800 px-2 py-1 text-xs font-medium text-fg">Processing</span>
+    </p><p class="grid grid-cols-3 items-center gap-3 px-4 py-3.5 text-fg-secondary">
+      <span class="font-semibold text-fg">#1041</span><span class="tabular-nums">$32.00</span>
+      <span class="justify-self-end rounded-md bg-surface-800 px-2 py-1 text-xs font-medium text-fg">Completed</span>
+    </p><p class="grid grid-cols-3 items-center gap-3 px-4 py-3.5 text-fg-secondary">
+      <span class="font-semibold text-fg">#1040</span><span class="tabular-nums">$64.00</span>
+      <span class="justify-self-end rounded-md bg-surface-800 px-2 py-1 text-xs font-medium text-fg">Refunded</span>
+    </p><p class="grid grid-cols-3 items-center gap-3 px-4 py-3.5 text-fg-secondary">
+      <span class="font-semibold text-fg">#1039</span><span class="tabular-nums">$82.00</span>
+      <span class="justify-self-end rounded-md bg-surface-800 px-2 py-1 text-xs font-medium text-fg">Completed</span>
+    </p>
+  </div>
+</div></div>
+    <figcaption class="border-t border-surface-800 px-5 py-3 text-sm text-fg-muted">A drawing, not a screenshot.</figcaption>
+  </figure>
+      </div>
+
+      <div class="reveal mt-20 rounded-2xl border border-surface-800 bg-surface-900/40 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-fg">Where it stands</h2>
+        <dl class="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+          <div>
+            <dt class="text-sm font-semibold text-fg">Built so far</dt>
+            <dd class="mt-1 text-sm leading-relaxed text-fg-secondary">Products, cart, checkout, orders, stock, coupons, tax, shipping and reports.</dd>
+          </div><div>
+            <dt class="text-sm font-semibold text-fg">Still to do</dt>
+            <dd class="mt-1 text-sm leading-relaxed text-fg-secondary">Testing Stripe and PayPal with real accounts.</dd>
+          </div><div>
+            <dt class="text-sm font-semibold text-fg">When</dt>
+            <dd class="mt-1 text-sm leading-relaxed text-fg-secondary">We’ll announce the date once it’s ready.</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
   <section class="px-5 pb-24 sm:px-8">
     <div class="reveal cta-field relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-primary-500/20 px-6 py-14 text-center sm:px-12">
       <div class="relative">
-        <h2 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">Need commerce on WordPress before Mercavo lands?</h2>
-        <p class="mx-auto mt-4 max-w-xl text-lg text-fg-secondary">We build the shop as well as the plugin. Tell us what it has to sell and how, and we'll tell you honestly whether to wait for this or to build now.</p>
+        <h2 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">Need a store before Mercavo is ready?</h2>
+        <p class="mx-auto mt-4 max-w-xl text-lg text-fg-secondary">We build online stores too. Tell us what you sell, and we’ll tell you whether to wait or start now.</p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a href="/contact/" class="btn btn-primary">Start a project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
           <a href="mailto:info@skylanex.com" class="btn btn-ghost">Email us</a>
@@ -203,7 +306,7 @@
   </main>
 
   <footer class="border-t border-surface-800 bg-surface-950">
-    <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+    <div class="mx-auto max-w-page px-5 py-14 sm:px-8">
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
         <div>
           <a href="/" class="group flex items-center gap-2.5" aria-label="Skylanex home">
@@ -239,7 +342,7 @@
         </div><div>
           <h3 class="eyebrow text-fg-secondary">Company</h3>
           <ul class="mt-4 space-y-2.5 text-sm">
-            <li><a href="/about/" class="text-surface-50 hover:text-primary-200">About Us</a></li><li><a href="/products/" class="text-surface-50 hover:text-primary-200">Products</a></li><li><a href="/contact/" class="text-surface-50 hover:text-primary-200">Contact</a></li><li><a href="https://www.phansora.com" class="text-surface-50 hover:text-primary-200">Phansora ↗</a></li>
+            <li><a href="/about/" class="text-surface-50 hover:text-primary-200">About Us</a></li><li><a href="/products/" class="text-surface-50 hover:text-primary-200">Products</a></li><li><a href="/updates/" class="text-surface-50 hover:text-primary-200">Product updates</a></li><li><a href="/contact/" class="text-surface-50 hover:text-primary-200">Contact</a></li><li><a href="https://www.phansora.com" class="text-surface-50 hover:text-primary-200">Phansora ↗</a></li>
           </ul>
         </div>
         <div>
@@ -259,6 +362,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=4e4bc51474" defer></script>
+  <script src="/js/main.js?v=b667c3c71a" defer></script>
 </body>
 </html>

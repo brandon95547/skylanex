@@ -13,7 +13,9 @@
     "dev": "node dev.mjs",
     "deploy": "git push && ssh root@phansora.com 'bash /var/www/skylanex/deploy/prod-deploy.sh'",
     "clean": "rm -rf dist",
-    "og": "node scripts/og-cards.mjs"
+    "og": "node scripts/og-cards.mjs",
+    "solution-pictures": "node scripts/solution-pictures.mjs",
+    "roadmap": "node scripts/roadmap.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.2",
