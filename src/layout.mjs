@@ -62,6 +62,7 @@ const ICONS = {
   folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2.2h7.4a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/>',
   "chevron-left": '<path d="M14.5 6l-6 6 6 6"/>',
   "chevron-right": '<path d="M9.5 6l6 6-6 6"/>',
+  "chevron-down": '<path d="M6 9.5l6 6 6-6"/>',
   download: '<path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   /* industry marks for /solutions */

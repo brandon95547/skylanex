@@ -33,11 +33,16 @@ export const contactPage = {
         </div>
         <label class="mt-4 block">
           <span class="mb-1.5 block text-sm font-medium text-surface-200">What do you need?</span>
-          <select name="topic" class="${field}">
-            <option value="">Select a service…</option>
-            ${services.map((s) => `<option value="${s.eyebrow}">${s.eyebrow}</option>`).join("")}
-            <option value="Something else">Something else</option>
-          </select>
+          <!-- Safari ignores the padding of a select in its own style, so it is drawn as
+               a field, with our arrow. Taps on the arrow go through to the select. -->
+          <span class="relative block">
+            <select name="topic" class="${field} appearance-none pr-11">
+              <option value="">Select a service…</option>
+              ${services.map((s) => `<option value="${s.eyebrow}">${s.eyebrow}</option>`).join("")}
+              <option value="Something else">Something else</option>
+            </select>
+            ${icon("chevron-down", "pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-secondary")}
+          </span>
         </label>
         <label class="mt-4 block">
           <span class="mb-1.5 block text-sm font-medium text-surface-200">Project details</span>
