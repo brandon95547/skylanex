@@ -63,6 +63,10 @@
 @source inline("text-{fg,fg-secondary,fg-muted}");
 
 @theme {
+  /* Where the top menu replaces the phone menu: 920px. The logo, six links and the
+   * button touch below about 850px, so the `md` step (768px) is too early for them. */
+  --breakpoint-nav: 57.5rem;
+
   /* ================================================================
    * Skylanex design tokens v1.0 — transcribed from the design sheet.
    *

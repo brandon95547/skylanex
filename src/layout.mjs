@@ -221,14 +221,14 @@ ${ldScripts}
   <header id="site-nav" class="sticky top-0 z-50 border-b border-transparent transition-colors">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
       ${logo()}
-      <div class="hidden items-center gap-8 md:flex">
+      <div class="hidden items-center gap-8 nav:flex">
         ${navLinks(path)}
       </div>
-      <div class="hidden md:block">
-        <a href="/contact" class="btn btn-primary">Let's talk ${icon("arrow", "h-4 w-4")}</a>
+      <div class="hidden nav:block">
+        <a href="/contact" class="btn btn-primary whitespace-nowrap">Let's talk ${icon("arrow", "h-4 w-4")}</a>
       </div>
       <!-- burger -->
-      <button id="menu-toggle" class="burger relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button id="menu-toggle" class="burger relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 nav:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span class="block h-0.5 w-6 rounded bg-surface-100"></span>
         <span class="block h-0.5 w-6 rounded bg-surface-100"></span>
         <span class="block h-0.5 w-6 rounded bg-surface-100"></span>
@@ -237,7 +237,7 @@ ${ldScripts}
   </header>
 
   <!-- ===== MOBILE MENU ===== -->
-  <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col bg-surface-950/98 px-6 pb-10 pt-24 backdrop-blur-xl md:hidden">
+  <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col bg-surface-950/98 px-6 pb-10 pt-24 backdrop-blur-xl nav:hidden">
     <nav class="flex flex-col">
       ${navLinks(path, true)}
     </nav>

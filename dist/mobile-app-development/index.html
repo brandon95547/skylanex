@@ -31,7 +31,7 @@
        is otherwise discovered only after the CSS parses, which puts it a full
        round trip behind the stylesheet that asks for it. -->
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/app.css?v=6e36059498" />
+  <link rel="stylesheet" href="/css/app.css?v=1a035b2325" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.skylanex.com/#org","name":"Skylanex","url":"https://www.skylanex.com/","logo":"https://www.skylanex.com/images/skylanex-mark-512.png","image":"https://www.skylanex.com/images/og/home.jpg","description":"Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.","email":"info@skylanex.com","founder":{"@type":"Person","name":"Brandon Sanders","sameAs":["https://github.com/brandon95547"]},"address":{"@type":"PostalAddress","addressLocality":"Mooresboro","addressRegion":"NC","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Charlotte, NC"},{"@type":"City","name":"Gastonia, NC"},{"@type":"City","name":"Shelby, NC"},{"@type":"City","name":"Spartanburg, SC"},{"@type":"City","name":"Greenville, SC"},{"@type":"City","name":"Gaffney, SC"},{"@type":"State","name":"North Carolina"},{"@type":"State","name":"South Carolina"},{"@type":"Country","name":"United States"}],"knowsAbout":["Web Design","Web Application Development","Mobile App Development","Artificial Intelligence","Machine Learning","Natural Language Processing","Computer Vision","AI Application Development","Large Language Models"],"sameAs":["https://www.facebook.com/profile.php?id=61592734813287","https://www.instagram.com/xphansorax/","https://x.com/_skylanex_"]},{"@type":"WebSite","@id":"https://www.skylanex.com/#website","url":"https://www.skylanex.com/","name":"Skylanex","publisher":{"@id":"https://www.skylanex.com/#org"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.skylanex.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.skylanex.com/services/"},{"@type":"ListItem","position":3,"name":"Mobile App Development","item":"https://www.skylanex.com/mobile-app-development/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Mobile App Development","serviceType":"Mobile App Development","description":"We design and build mobile apps for iPhone and Android from a single codebase, with the backend, accounts, and payments behind them, and see them through store review and launch.","url":"https://www.skylanex.com/mobile-app-development/","provider":{"@id":"https://www.skylanex.com/#org"},"areaServed":"Worldwide","offers":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"iPhone & Android apps"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App design & prototyping"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Backend, accounts & payments"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Push notifications"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App Store & Google Play launch"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Updates & maintenance"}}]}</script>
@@ -49,7 +49,7 @@
   </svg>
     <span class="font-display text-lg font-semibold uppercase leading-none tracking-[0.22em] text-fg">Skylanex</span>
   </a>
-      <div class="hidden items-center gap-8 md:flex">
+      <div class="hidden items-center gap-8 nav:flex">
         <a href="/" class="text-sm font-medium transition-colors text-fg-secondary hover:text-fg">Home</a>
 <a href="/services/" class="text-sm font-medium transition-colors text-fg-secondary hover:text-fg">Services</a>
 <a href="/solutions/" class="text-sm font-medium transition-colors text-fg-secondary hover:text-fg">Solutions</a>
@@ -57,11 +57,11 @@
 <a href="/about/" class="text-sm font-medium transition-colors text-fg-secondary hover:text-fg">About</a>
 <a href="/contact/" class="text-sm font-medium transition-colors text-fg-secondary hover:text-fg">Contact</a>
       </div>
-      <div class="hidden md:block">
-        <a href="/contact/" class="btn btn-primary">Let's talk <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <div class="hidden nav:block">
+        <a href="/contact/" class="btn btn-primary whitespace-nowrap">Let's talk <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       </div>
       <!-- burger -->
-      <button id="menu-toggle" class="burger relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button id="menu-toggle" class="burger relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 nav:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span class="block h-0.5 w-6 rounded bg-surface-100"></span>
         <span class="block h-0.5 w-6 rounded bg-surface-100"></span>
         <span class="block h-0.5 w-6 rounded bg-surface-100"></span>
@@ -70,7 +70,7 @@
   </header>
 
   <!-- ===== MOBILE MENU ===== -->
-  <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col bg-surface-950/98 px-6 pb-10 pt-24 backdrop-blur-xl md:hidden">
+  <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col bg-surface-950/98 px-6 pb-10 pt-24 backdrop-blur-xl nav:hidden">
     <nav class="flex flex-col">
       <a href="/" class="m-link flex items-center justify-between border-b border-surface-800 py-5 text-2xl font-semibold text-surface-100 hover:text-primary-200">
           <span>Home</span>
