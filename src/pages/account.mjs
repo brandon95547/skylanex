@@ -1,3 +1,4 @@
+import { site } from "../../site.config.mjs";
 import { heroGlow } from "../ui.mjs";
 
 // Log in and sign up. The accounts are Phansora's: these pages post to /api/auth/*, and
@@ -19,6 +20,12 @@ function label(text, input) {
           ${input}
         </label>`;
 }
+
+// The accounts are Phansora's, so its reset page is the one that changes the password.
+const passwordReset = `<div class="mt-1">
+          <a href="${site.phansoraUrl}/forgot-password" aria-describedby="reset-note" class="inline-flex min-h-[2.75rem] items-center text-sm font-semibold text-primary-200 hover:underline">Forgot password?</a>
+          <p id="reset-note" class="text-xs leading-relaxed text-fg-muted">Resets on Phansora, which shares your account.</p>
+        </div>`;
 
 function accountPage({ mode, title, lead, fields, submit, switchText, switchLabel, switchHref, footnote }) {
   return heroGlow(`
@@ -60,7 +67,8 @@ export const loginPage = {
       lead: "To use Shot Matrix, our free screenshot tool.",
       fields: [
         label("Email", `<input name="email" type="email" inputmode="email" autocomplete="email username" autocapitalize="off" spellcheck="false" required class="${field}" />`),
-        label("Password", `<input name="password" type="password" autocomplete="current-password" required class="${field}" />`),
+        `<div>${label("Password", `<input name="password" type="password" autocomplete="current-password" required class="${field}" />`)}
+        ${passwordReset}</div>`,
       ].join("\n          "),
       submit: "Log in",
       switchText: "New here?",

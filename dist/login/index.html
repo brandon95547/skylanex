@@ -31,7 +31,7 @@
        is otherwise discovered only after the CSS parses, which puts it a full
        round trip behind the stylesheet that asks for it. -->
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/app.css?v=1a035b2325" />
+  <link rel="stylesheet" href="/css/app.css?v=2c0f9933ce" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.skylanex.com/#org","name":"Skylanex","url":"https://www.skylanex.com/","logo":"https://www.skylanex.com/images/skylanex-mark-512.png","image":"https://www.skylanex.com/images/og/home.jpg","description":"Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.","email":"info@skylanex.com","founder":{"@type":"Person","name":"Brandon Sanders","sameAs":["https://github.com/brandon95547"]},"address":{"@type":"PostalAddress","addressLocality":"Mooresboro","addressRegion":"NC","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Charlotte, NC"},{"@type":"City","name":"Gastonia, NC"},{"@type":"City","name":"Shelby, NC"},{"@type":"City","name":"Spartanburg, SC"},{"@type":"City","name":"Greenville, SC"},{"@type":"City","name":"Gaffney, SC"},{"@type":"State","name":"North Carolina"},{"@type":"State","name":"South Carolina"},{"@type":"Country","name":"United States"}],"knowsAbout":["Web Design","Web Application Development","Mobile App Development","Artificial Intelligence","Machine Learning","Natural Language Processing","Computer Vision","AI Application Development","Large Language Models"],"sameAs":["https://www.facebook.com/profile.php?id=61592734813287","https://www.instagram.com/xphansorax/","https://x.com/_skylanex_"]},{"@type":"WebSite","@id":"https://www.skylanex.com/#website","url":"https://www.skylanex.com/","name":"Skylanex","publisher":{"@id":"https://www.skylanex.com/#org"}}]}</script>
 </head>
 <body class="min-h-screen bg-surface-950 text-surface-100 antialiased">
@@ -120,10 +120,14 @@
           <span class="mb-1.5 block text-sm font-medium text-fg-secondary">Email</span>
           <input name="email" type="email" inputmode="email" autocomplete="email username" autocapitalize="off" spellcheck="false" required class="w-full rounded-xl border border-surface-700 bg-surface-950/80 px-4 py-3 text-base text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-primary-400" />
         </label>
-          <label class="block">
+          <div><label class="block">
           <span class="mb-1.5 block text-sm font-medium text-fg-secondary">Password</span>
           <input name="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-surface-700 bg-surface-950/80 px-4 py-3 text-base text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-primary-400" />
         </label>
+        <div class="mt-1">
+          <a href="https://www.phansora.com/forgot-password" aria-describedby="reset-note" class="inline-flex min-h-[2.75rem] items-center text-sm font-semibold text-primary-200 hover:underline">Forgot password?</a>
+          <p id="reset-note" class="text-xs leading-relaxed text-fg-muted">Resets on Phansora, which shares your account.</p>
+        </div></div>
           <p id="account-error" class="text-sm text-rose-300" role="alert" hidden></p>
           <button type="submit" class="btn btn-primary min-h-[3rem] w-full text-base"><span data-label>Log in</span></button>
         </form>
