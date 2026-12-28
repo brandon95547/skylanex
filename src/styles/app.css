@@ -367,6 +367,16 @@
     background-position: 0 0;
     background-repeat: no-repeat;
   }
+  /* Supplied hero artwork (heroGlow in src/ui.mjs). heroArtPreload uses the same widths. */
+  .hero-art {
+    background-image: var(--hero-art-phone);
+  }
+  @media (min-width: 480px) {
+    .hero-art {
+      background-image: var(--hero-art);
+    }
+  }
+
   /* A hero with no artwork takes its extra light from here: a wash down from the top and
    * a fainter one in from the right. It used to be blurred ellipses up to 720px wide
    * pushed past the section's edges, which is the same mistake as an oversized gradient —

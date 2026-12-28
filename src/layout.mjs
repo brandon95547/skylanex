@@ -167,7 +167,7 @@ function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
-export function layout({ title, metaTitle, description, path = "/", content = "", jsonLd = [], scripts = [], noindex = false }) {
+export function layout({ title, metaTitle, description, path = "/", content = "", jsonLd = [], scripts = [], noindex = false, preload = "" }) {
   const pageTitle = metaTitle || (title ? `${title} · ${site.name}` : `${site.name} — Websites, Apps & AI Software`);
   const desc = description || site.description;
   const canonical = absUrl(path);
@@ -212,7 +212,7 @@ ${site.gaMeasurementId ? `  <meta name="ga-measurement-id" content="${site.gaMea
        is otherwise discovered only after the CSS parses, which puts it a full
        round trip behind the stylesheet that asks for it. -->
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="${assetUrl("/css/app.css")}" />
+${preload ? `  ${preload}\n` : ""}  <link rel="stylesheet" href="${assetUrl("/css/app.css")}" />
 ${ldScripts}
 </head>
 <body class="min-h-screen bg-surface-950 text-surface-100 antialiased">
@@ -315,7 +315,7 @@ function footer(path) {
           ${logo()}
           <p class="mt-4 max-w-xs text-sm leading-relaxed text-fg-secondary">Independent software studio building websites, apps, and AI software for businesses and creators.</p>
           <div class="mt-5 flex flex-col gap-2.5 text-sm text-fg-secondary">
-            <a href="mailto:${site.email}" class="inline-flex items-center gap-2 hover:text-fg">${icon("mail", "h-4 w-4 text-primary-200")} ${site.email}</a>
+            <a href="mailto:${site.email}" class="inline-flex min-h-6 items-center gap-2 hover:text-fg">${icon("mail", "h-4 w-4 text-primary-200")} ${site.email}</a>
             <p class="flex max-w-xs items-start gap-2">${icon("pin", "mt-0.5 h-4 w-4 shrink-0 text-primary-200")} Charlotte · Greenville–Spartanburg · Remote</p>
           </div>
           <!-- Shown by main.js once Opios says signups are open. -->
@@ -354,8 +354,8 @@ function footer(path) {
       <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-surface-800 pt-6 text-xs text-fg-secondary sm:flex-row">
         <p>© ${new Date().getFullYear()} ${site.name}. All rights reserved.</p>
         <div class="flex items-center gap-6">
-          <a href="/privacy" class="hover:text-fg">Privacy Policy</a>
-          <a href="/terms" class="hover:text-fg">Terms of Service</a>
+          <a href="/privacy" class="inline-flex min-h-6 items-center hover:text-fg">Privacy Policy</a>
+          <a href="/terms" class="inline-flex min-h-6 items-center hover:text-fg">Terms of Service</a>
         </div>
       </div>
     </div>

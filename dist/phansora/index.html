@@ -31,7 +31,7 @@
        is otherwise discovered only after the CSS parses, which puts it a full
        round trip behind the stylesheet that asks for it. -->
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/app.css?v=f68cd643dd" />
+  <link rel="stylesheet" href="/css/app.css?v=5f27233b03" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.skylanex.com/#org","name":"Skylanex","url":"https://www.skylanex.com/","logo":"https://www.skylanex.com/images/skylanex-mark-512.png","image":"https://www.skylanex.com/images/og/home.jpg","description":"Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.","email":"info@skylanex.com","founder":{"@type":"Person","name":"Brandon Sanders","sameAs":["https://github.com/brandon95547"]},"address":{"@type":"PostalAddress","addressLocality":"Mooresboro","addressRegion":"NC","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Charlotte, NC"},{"@type":"City","name":"Gastonia, NC"},{"@type":"City","name":"Shelby, NC"},{"@type":"City","name":"Spartanburg, SC"},{"@type":"City","name":"Greenville, SC"},{"@type":"City","name":"Gaffney, SC"},{"@type":"State","name":"North Carolina"},{"@type":"State","name":"South Carolina"},{"@type":"Country","name":"United States"}],"knowsAbout":["Web Design","Web Application Development","Mobile App Development","Artificial Intelligence","Machine Learning","Natural Language Processing","Computer Vision","AI Application Development","Large Language Models"],"sameAs":["https://www.facebook.com/profile.php?id=61592734813287","https://www.instagram.com/xphansorax/","https://x.com/_skylanex_"]},{"@type":"WebSite","@id":"https://www.skylanex.com/#website","url":"https://www.skylanex.com/","name":"Skylanex","publisher":{"@id":"https://www.skylanex.com/#org"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.skylanex.com/"},{"@type":"ListItem","position":2,"name":"Phansora","item":"https://www.skylanex.com/phansora/"}]}</script>
 </head>
@@ -105,7 +105,8 @@
     
   <section class="brand-field brand-field--lit relative overflow-hidden">
     
-    <div class="relative">
+    <!-- Below lg the copy reaches the right-hand side, where the line rises: keep it clear. -->
+    <div class="relative pb-6 lg:pb-0">
     <div class="mx-auto max-w-6xl px-5 pb-14 pt-20 sm:px-8 sm:pt-24">
       <!-- The eyebrow and the pillars flank the headline on a wide screen and stack
            above and below it on a narrow one, which is the only arrangement that keeps
@@ -121,7 +122,7 @@
           </p>
         </div>
         <ul class="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-1.5 lg:mt-1 lg:flex-col lg:items-end lg:justify-start lg:gap-1.5">
-          <li class="text-[11px] font-semibold uppercase tracking-[0.18em] text-surface-300">Ideas</li><li class="text-[11px] font-semibold uppercase tracking-[0.18em] text-surface-300">Knowledge</li><li class="text-[11px] font-semibold uppercase tracking-[0.18em] text-surface-300">Creation</li><li class="text-[11px] font-semibold uppercase tracking-[0.18em] text-surface-300">Real impact</li>
+          <li class="text-[13px] font-semibold uppercase tracking-[0.18em] text-surface-300">Ideas</li><li class="text-[13px] font-semibold uppercase tracking-[0.18em] text-surface-300">Knowledge</li><li class="text-[13px] font-semibold uppercase tracking-[0.18em] text-surface-300">Creation</li><li class="text-[13px] font-semibold uppercase tracking-[0.18em] text-surface-300">Real impact</li>
         </ul>
       </div>
     </div>
@@ -185,14 +186,16 @@
     <img src="/images/videos/yeshua.webp" width="540" height="960" alt="Yeshua — a short film made in Narrava Studio"
       loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/20 to-transparent"></span>
-    <span class="pointer-events-none absolute inset-0 grid place-items-center">
-      <span class="grid h-9 w-9 place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
+    <!-- Three posters share a phone's width: the button sits higher there, and the caption
+         is the name and the length alone, so a two-line name has room under it. -->
+    <span class="pointer-events-none absolute inset-x-0 bottom-1/3 top-0 grid place-items-center max-[359px]:bottom-[60%] sm:bottom-0">
+      <span class="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
       </span>
     </span>
-    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-3">
-      <span class="block truncate text-xs font-semibold text-fg">Yeshua</span>
-      <span class="mt-0.5 block text-[11px] text-surface-300">Short film · 0:39</span>
+    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-2 sm:p-3">
+      <span class="block text-[13px] sm:text-sm font-semibold leading-snug text-fg">Yeshua</span>
+      <span class="mt-0.5 block text-[13px] text-surface-300"><span class="max-sm:hidden lg:max-xl:hidden">Short film · </span>0:39</span>
     </span>
   </button>
 <button type="button" class="film group relative block w-full overflow-hidden rounded-xl border border-surface-800 bg-surface-950 text-left transition-colors hover:border-primary-400/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
@@ -200,14 +203,16 @@
     <img src="/images/videos/the-teacher.webp" width="540" height="960" alt="The Teacher — a short film made in Narrava Studio"
       loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/20 to-transparent"></span>
-    <span class="pointer-events-none absolute inset-0 grid place-items-center">
-      <span class="grid h-9 w-9 place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
+    <!-- Three posters share a phone's width: the button sits higher there, and the caption
+         is the name and the length alone, so a two-line name has room under it. -->
+    <span class="pointer-events-none absolute inset-x-0 bottom-1/3 top-0 grid place-items-center max-[359px]:bottom-[60%] sm:bottom-0">
+      <span class="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
       </span>
     </span>
-    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-3">
-      <span class="block truncate text-xs font-semibold text-fg">The Teacher</span>
-      <span class="mt-0.5 block text-[11px] text-surface-300">Short film · 0:33</span>
+    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-2 sm:p-3">
+      <span class="block text-[13px] sm:text-sm font-semibold leading-snug text-fg">The Teacher</span>
+      <span class="mt-0.5 block text-[13px] text-surface-300"><span class="max-sm:hidden lg:max-xl:hidden">Short film · </span>0:33</span>
     </span>
   </button>
 <button type="button" class="film group relative block w-full overflow-hidden rounded-xl border border-surface-800 bg-surface-950 text-left transition-colors hover:border-primary-400/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
@@ -215,14 +220,16 @@
     <img src="/images/videos/the-face-of-god.webp" width="540" height="960" alt="The Face of God — a short film made in Narrava Studio"
       loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/20 to-transparent"></span>
-    <span class="pointer-events-none absolute inset-0 grid place-items-center">
-      <span class="grid h-9 w-9 place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
+    <!-- Three posters share a phone's width: the button sits higher there, and the caption
+         is the name and the length alone, so a two-line name has room under it. -->
+    <span class="pointer-events-none absolute inset-x-0 bottom-1/3 top-0 grid place-items-center max-[359px]:bottom-[60%] sm:bottom-0">
+      <span class="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
       </span>
     </span>
-    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-3">
-      <span class="block truncate text-xs font-semibold text-fg">The Face of God</span>
-      <span class="mt-0.5 block text-[11px] text-surface-300">Short film · 0:36</span>
+    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-2 sm:p-3">
+      <span class="block text-[13px] sm:text-sm font-semibold leading-snug text-fg">The Face of God</span>
+      <span class="mt-0.5 block text-[13px] text-surface-300"><span class="max-sm:hidden lg:max-xl:hidden">Short film · </span>0:36</span>
     </span>
   </button>
           </div>
@@ -410,8 +417,8 @@
         alt="The Kybalion, a black clothbound cover lettered in gold above a triangle set in a circle."
         class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
       <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="truncate text-sm font-semibold text-fg">The Kybalion</h4>
-        <p class="mt-0.5 text-[11px] text-fg-muted">342 pages · 2h 18m</p>
+        <h4 class="text-sm font-semibold text-fg">The Kybalion</h4>
+        <p class="mt-0.5 text-[13px] text-fg-muted">342 pages · 2h 18m</p>
         <div class="mt-3 flex items-center gap-2">
           <button type="button" class="session-play" aria-label="Play a sample of The Kybalion">
             <svg class="h-3.5 w-3.5 g-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
@@ -433,8 +440,8 @@
         alt="The Art of War, an aged paper cover with an ink-wash rider on horseback carrying a standard."
         class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
       <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="truncate text-sm font-semibold text-fg">The Art of War</h4>
-        <p class="mt-0.5 text-[11px] text-fg-muted">273 pages · 1h 52m</p>
+        <h4 class="text-sm font-semibold text-fg">The Art of War</h4>
+        <p class="mt-0.5 text-[13px] text-fg-muted">273 pages · 1h 52m</p>
         <div class="mt-3 flex items-center gap-2">
           <button type="button" class="session-play" aria-label="Play a sample of The Art of War">
             <svg class="h-3.5 w-3.5 g-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
@@ -456,8 +463,8 @@
         alt="Meditations, a dark cover lettered in gold over a marble bust of Marcus Aurelius."
         class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
       <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="truncate text-sm font-semibold text-fg">Meditations</h4>
-        <p class="mt-0.5 text-[11px] text-fg-muted">256 pages · 1h 46m</p>
+        <h4 class="text-sm font-semibold text-fg">Meditations</h4>
+        <p class="mt-0.5 text-[13px] text-fg-muted">256 pages · 1h 46m</p>
         <div class="mt-3 flex items-center gap-2">
           <button type="button" class="session-play" aria-label="Play a sample of Meditations">
             <svg class="h-3.5 w-3.5 g-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
@@ -666,7 +673,7 @@
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
         </span>
       </span>
-      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-white">0:20</span>
+      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[13px] font-medium tabular-nums text-white">0:20</span>
     </button>
             <button type="button" data-reel-poster data-video="/videos/spokenverse/audio-courses.mp4" data-title="Audio Courses"
       aria-label="Play Audio Courses, 0:13" hidden
@@ -678,7 +685,7 @@
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
         </span>
       </span>
-      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-white">0:13</span>
+      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[13px] font-medium tabular-nums text-white">0:13</span>
     </button>
             <button type="button" data-reel-poster data-video="/videos/spokenverse/character-voices.mp4" data-title="Character Voices"
       aria-label="Play Character Voices, 0:18" hidden
@@ -690,7 +697,7 @@
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
         </span>
       </span>
-      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-white">0:18</span>
+      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[13px] font-medium tabular-nums text-white">0:18</span>
     </button>
           </div>
 
@@ -703,7 +710,7 @@
           class="h-11 w-11 shrink-0 rounded-lg object-cover lg:hidden xl:block" />
         <span class="min-w-0 lg:pl-1.5 xl:pl-0">
           <span class="block text-[13px] font-semibold leading-snug text-fg">Video Narration</span>
-          <span class="mt-0.5 block text-[11px] tabular-nums text-fg-muted">0:20</span>
+          <span class="mt-0.5 block text-[13px] tabular-nums text-fg-muted">0:20</span>
         </span>
       </button>
     </li>
@@ -714,7 +721,7 @@
           class="h-11 w-11 shrink-0 rounded-lg object-cover lg:hidden xl:block" />
         <span class="min-w-0 lg:pl-1.5 xl:pl-0">
           <span class="block text-[13px] font-semibold leading-snug text-fg">Audio Courses</span>
-          <span class="mt-0.5 block text-[11px] tabular-nums text-fg-muted">0:13</span>
+          <span class="mt-0.5 block text-[13px] tabular-nums text-fg-muted">0:13</span>
         </span>
       </button>
     </li>
@@ -725,7 +732,7 @@
           class="h-11 w-11 shrink-0 rounded-lg object-cover lg:hidden xl:block" />
         <span class="min-w-0 lg:pl-1.5 xl:pl-0">
           <span class="block text-[13px] font-semibold leading-snug text-fg">Character Voices</span>
-          <span class="mt-0.5 block text-[11px] tabular-nums text-fg-muted">0:18</span>
+          <span class="mt-0.5 block text-[13px] tabular-nums text-fg-muted">0:18</span>
         </span>
       </button>
     </li>
@@ -798,7 +805,7 @@
   </a>
           <p class="mt-4 max-w-xs text-sm leading-relaxed text-fg-secondary">Independent software studio building websites, apps, and AI software for businesses and creators.</p>
           <div class="mt-5 flex flex-col gap-2.5 text-sm text-fg-secondary">
-            <a href="mailto:info@skylanex.com" class="inline-flex items-center gap-2 hover:text-fg"><svg class="h-4 w-4 text-primary-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg> info@skylanex.com</a>
+            <a href="mailto:info@skylanex.com" class="inline-flex min-h-6 items-center gap-2 hover:text-fg"><svg class="h-4 w-4 text-primary-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg> info@skylanex.com</a>
             <p class="flex max-w-xs items-start gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg> Charlotte · Greenville–Spartanburg · Remote</p>
           </div>
           <!-- Shown by main.js once Opios says signups are open. -->
@@ -836,8 +843,8 @@
       <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-surface-800 pt-6 text-xs text-fg-secondary sm:flex-row">
         <p>© 2026 Skylanex. All rights reserved.</p>
         <div class="flex items-center gap-6">
-          <a href="/privacy/" class="hover:text-fg">Privacy Policy</a>
-          <a href="/terms/" class="hover:text-fg">Terms of Service</a>
+          <a href="/privacy/" class="inline-flex min-h-6 items-center hover:text-fg">Privacy Policy</a>
+          <a href="/terms/" class="inline-flex min-h-6 items-center hover:text-fg">Terms of Service</a>
         </div>
       </div>
     </div>

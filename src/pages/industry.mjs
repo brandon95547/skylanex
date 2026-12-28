@@ -97,7 +97,7 @@ function conceptDetail(p, c) {
             .map(
               ([k, label]) => `<div class="min-w-0 flex-1">
             <div class="h-12 rounded-lg border border-surface-700/60" style="background:${palette.colors[k]}"></div>
-            <p class="mt-1.5 truncate text-[11px] text-fg-secondary">${label}</p>
+            <p class="mt-1.5 text-[13px] leading-snug break-words text-fg-secondary">${label}</p>
           </div>`
             )
             .join("")}

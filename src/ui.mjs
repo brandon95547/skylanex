@@ -58,7 +58,8 @@ export function statRow() {
  * Hero container: the deep blue-black field, plus either supplied artwork or the two
  * soft blooms that keep the corners from going dead flat.
  *
- * `image` takes supplied artwork. It is a background-image on a layer rather than an
+ * `art` takes supplied artwork: `wide`, and `phone`, its right-hand part for narrow
+ * screens (.hero-art in app.css picks one; heroArtPreload asks for the same one). It is a background-image on a layer rather than an
  * `<img>`, because the artwork IS the field — it has no subject to describe, and
  * announcing it to a screen reader would be noise. Anchored right, so the composition's
  * empty left half stays under the headline at every width, and covered so it never
@@ -69,10 +70,10 @@ export function statRow() {
  * section's own background (.brand-field--lit), never shapes pushed past its edges: iOS
  * paints those as black squares, see .brand-field in app.css.
  */
-export function heroGlow(inner, { image = null, image2x = null } = {}) {
-  const art = image
-    ? `<div class="pointer-events-none absolute inset-0 bg-cover bg-right bg-no-repeat opacity-40 lg:opacity-100"
-        style="background-image:image-set(url('${image}') 1x${image2x ? `, url('${image2x}') 2x` : ""})"></div>
+export function heroGlow(inner, { art: files = null } = {}) {
+  const art = files
+    ? `<div class="hero-art pointer-events-none absolute inset-0 bg-cover bg-right bg-no-repeat opacity-40 lg:opacity-100"
+        style="--hero-art:url('${files.wide}');--hero-art-phone:url('${files.phone}')"></div>
       <!-- Two scrims, because the artwork means different things at different widths.
            This composition puts its subject on the right and leaves the left empty, so on
            a wide screen the copy lands on the empty half and the scrim only has to sweep
@@ -84,11 +85,19 @@ export function heroGlow(inner, { image = null, image2x = null } = {}) {
            rather than a picture competing with it. -->
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface-950/85 via-surface-950/70 to-surface-950/85 lg:bg-gradient-to-r lg:from-surface-950 lg:via-surface-950/75 lg:to-transparent"></div>`
     : "";
-  return `<section class="brand-field${image ? "" : " brand-field--lit"} relative overflow-hidden">
+  return `<section class="brand-field${files ? "" : " brand-field--lit"} relative overflow-hidden">
     ${art}
-    <div class="relative">${inner}</div>
+    <!-- Below lg the copy reaches the right-hand side, where the line rises: keep it clear. -->
+    <div class="relative pb-6 lg:pb-0">${inner}</div>
     ${chevronRule()}
   </section>`;
+}
+
+// A CSS background is only discovered once the stylesheet has loaded, so the head asks
+// for it early. The widths match .hero-art, or a phone would fetch both files.
+export function heroArtPreload({ wide, phone }) {
+  return `<link rel="preload" href="${phone}" as="image" type="image/webp" media="(max-width: 479.98px)" fetchpriority="high" />
+  <link rel="preload" href="${wide}" as="image" type="image/webp" media="(min-width: 480px)" fetchpriority="high" />`;
 }
 
 // The banner's diagonal, as the seam under the hero.

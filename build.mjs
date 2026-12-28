@@ -106,6 +106,7 @@ function build() {
         content: page.render(),
         scripts: page.scripts,
         noindex: page.noindex,
+        preload: page.preload,
         jsonLd: [orgGraph(), ...jsonLdForPage(page)],
       })
     );

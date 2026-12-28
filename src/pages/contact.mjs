@@ -10,7 +10,7 @@ export const contactPage = {
   description: `Start a project with ${site.owner} — tell us what you’re building and we’ll get back to you.`,
   render: () => `
   ${heroGlow(`
-    <div class="mx-auto max-w-5xl px-5 pb-8 pt-20 text-center sm:px-8 sm:pt-24">
+    <div class="mx-auto max-w-5xl px-5 pb-10 pt-20 text-center sm:px-8 sm:pt-24">
       <p class="eyebrow mb-3 text-primary-200">Contact</p>
       <h1 class="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">Let’s talk about your project</h1>
       <p class="mx-auto mt-5 max-w-xl text-lg text-fg-secondary">Tell us what you’re working on. We read every message and reply personally.</p>

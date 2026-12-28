@@ -1,5 +1,5 @@
 import { icon } from "../layout.mjs";
-import { heading, heroGlow, ctaBadge } from "../ui.mjs";
+import { heading, heroGlow, heroArtPreload, ctaBadge } from "../ui.mjs";
 import { services, site, trustedBy, stats } from "../../site.config.mjs";
 
 function serviceCard(s) {
@@ -23,11 +23,19 @@ const HOME_SERVICES = [
   "intelligent-process-automation",
 ];
 
+// `wide` is the source at its native 1717 x 916; there is no larger original. `phone` is
+// its right-hand 760px, all that a screen under 480px ever shows of it.
+const HERO_ART = {
+  wide: "/images/hero/home-hero-1717.webp",
+  phone: "/images/hero/home-hero-phone-760.webp",
+};
+
 export const home = {
   path: "/",
   file: "index.html",
   title: null,
   description: site.description,
+  preload: heroArtPreload(HERO_ART),
   render: () => `
   ${heroGlow(`
     <div class="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8 sm:pt-20 lg:pb-32 lg:pt-32">
@@ -58,10 +66,7 @@ export const home = {
     // Supplied artwork. The composition puts the platform on the right and leaves the
     // left half empty, which is exactly where the headline sits — so the grid below
     // stays one column of copy rather than copy beside a picture.
-    // One file, at the source's native 1717px. There is no 2x to offer — the supplied
-    // PNG is 1717 wide, so a "2x" entry would be the same pixels under a second name and
-    // would only ever cost a decision the browser did not need to make.
-    image: "/images/hero/home-hero-1717.webp",
+    art: HERO_ART,
   })}
 
   <!-- TRUSTED BY -->

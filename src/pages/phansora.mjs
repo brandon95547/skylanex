@@ -181,14 +181,16 @@ function film(f, featured = false) {
     <img src="/images/videos/${f.slug}.webp" width="540" height="960" alt="${f.name} — a short film made in Narrava Studio"
       loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/20 to-transparent"></span>
-    <span class="pointer-events-none absolute inset-0 grid place-items-center">
-      <span class="grid ${featured ? "h-14 w-14" : "h-9 w-9"} place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
+    <!-- Three posters share a phone's width: the button sits higher there, and the caption
+         is the name and the length alone, so a two-line name has room under it. -->
+    <span class="pointer-events-none absolute inset-x-0 bottom-1/3 top-0 grid place-items-center max-[359px]:bottom-[60%] sm:bottom-0">
+      <span class="grid ${featured ? "h-14 w-14" : "h-8 w-8 sm:h-9 sm:w-9"} place-items-center rounded-full bg-surface-950/70 text-fg ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform group-hover:scale-110">
         ${icon("play", featured ? "h-6 w-6" : "h-4 w-4")}
       </span>
     </span>
-    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-3">
-      <span class="block truncate text-${featured ? "sm" : "xs"} font-semibold text-fg">${f.name}</span>
-      <span class="mt-0.5 block text-[11px] text-surface-300">${f.kind} · ${f.duration}</span>
+    <span class="pointer-events-none absolute inset-x-0 bottom-0 p-2 sm:p-3">
+      <span class="block text-[13px] sm:text-sm font-semibold leading-snug text-fg">${f.name}</span>
+      <span class="mt-0.5 block text-[13px] text-surface-300"><span class="max-sm:hidden lg:max-xl:hidden">${f.kind} · </span>${f.duration}</span>
     </span>
   </button>`;
 }
@@ -311,8 +313,8 @@ function example(e) {
         alt="${e.cover}"
         class="w-20 shrink-0 self-start rounded-lg border border-surface-800 object-cover sm:w-full" />
       <div class="flex min-w-0 flex-1 flex-col">
-        <h4 class="truncate text-sm font-semibold text-fg">${e.title}</h4>
-        <p class="mt-0.5 text-[11px] text-fg-muted">${e.meta}</p>
+        <h4 class="text-sm font-semibold text-fg">${e.title}</h4>
+        <p class="mt-0.5 text-[13px] text-fg-muted">${e.meta}</p>
         <div class="mt-3 flex items-center gap-2">
           <button type="button" class="session-play" aria-label="Play a sample of ${e.title}">
             ${icon("play", "h-3.5 w-3.5 g-play")}
@@ -349,7 +351,7 @@ function reelPoster(r, i) {
           ${icon("play", "h-6 w-6")}
         </span>
       </span>
-      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-white">${clock(r.seconds)}</span>
+      <span class="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[13px] font-medium tabular-nums text-white">${clock(r.seconds)}</span>
     </button>`;
 }
 
@@ -371,7 +373,7 @@ function reelChip(r, i) {
           class="h-11 w-11 shrink-0 rounded-lg object-cover lg:hidden xl:block" />
         <span class="min-w-0 lg:pl-1.5 xl:pl-0">
           <span class="block text-[13px] font-semibold leading-snug text-fg">${r.title}</span>
-          <span class="mt-0.5 block text-[11px] tabular-nums text-fg-muted">${clock(r.seconds)}</span>
+          <span class="mt-0.5 block text-[13px] tabular-nums text-fg-muted">${clock(r.seconds)}</span>
         </span>
       </button>
     </li>`;
@@ -418,7 +420,7 @@ export const phansoraPage = {
         <ul class="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-1.5 lg:mt-1 lg:flex-col lg:items-end lg:justify-start lg:gap-1.5">
           ${PILLARS.map(
             (p) =>
-              `<li class="text-[11px] font-semibold uppercase tracking-[0.18em] text-surface-300">${p}</li>`
+              `<li class="text-[13px] font-semibold uppercase tracking-[0.18em] text-surface-300">${p}</li>`
           ).join("")}
         </ul>
       </div>
