@@ -319,14 +319,6 @@ function footer(path) {
             <a href="mailto:${site.email}" class="inline-flex min-h-6 items-center gap-2 hover:text-fg">${icon("mail", "h-4 w-4 text-primary-200")} ${site.email}</a>
             <p class="flex max-w-xs items-start gap-2">${icon("pin", "mt-0.5 h-4 w-4 shrink-0 text-primary-200")} Charlotte · Greenville–Spartanburg · Remote</p>
           </div>
-          <!-- Shown by main.js once Opios says signups are open. -->
-          <form method="post" action="/opios/join" data-newsletter="Skylanex" class="mt-6 max-w-xs" hidden>
-            <label for="newsletter-email" class="text-sm font-medium text-fg">Get Skylanex updates by email</label>
-            <input type="hidden" name="brand" value="Skylanex" />
-            <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
-            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" class="mt-2 ${field}" />
-            <button type="submit" class="btn btn-primary mt-2">Subscribe</button>
-          </form>
         </div>
         ${cols
           .map(
@@ -350,6 +342,14 @@ function footer(path) {
               )
               .join("")}
           </ul>
+          <!-- Shown by main.js once Opios says signups are open. -->
+          <form method="post" action="/opios/join" data-newsletter="Skylanex" class="mt-6 w-full max-w-xs lg:w-64" hidden>
+            <label for="newsletter-email" class="text-sm font-medium text-fg">Get Skylanex updates by email</label>
+            <input type="hidden" name="brand" value="Skylanex" />
+            <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" class="mt-2 ${field}" />
+            <button type="submit" class="btn btn-primary mt-2">Subscribe</button>
+          </form>
         </div>
       </div>
       <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-surface-800 pt-6 text-xs text-fg-secondary sm:flex-row">
