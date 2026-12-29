@@ -62,5 +62,13 @@
     }
   ],
   "updates": [],
-  "releases": []
+  "releases": [
+    {
+      "product": "Book Alchemy",
+      "version": "1.0.1",
+      "day": "2026-12-29",
+      "title": "Controls reached with the keyboard no longer hide behind the course's tabs and player.",
+      "notes": null
+    }
+  ]
 }
