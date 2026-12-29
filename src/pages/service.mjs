@@ -1,6 +1,6 @@
 import { icon } from "../layout.mjs";
 import { ctaBand, heroGlow } from "../ui.mjs";
-import { services } from "../../site.config.mjs";
+import { services, priceText } from "../../site.config.mjs";
 
 // The long-form body and FAQ a page carries when it has them. The buyer-facing
 // pages do; the older technical AI pages are the short form and skip both.
@@ -39,6 +39,25 @@ function faq(s) {
   </section>`;
 }
 
+// What the service starts at, shown above the buttons that lead to the contact form.
+function prices(s) {
+  const hourly = s.prices.every((p) => p.per === "an hour");
+  return `<div class="mt-8 max-w-xl">
+    <h2 class="eyebrow text-fg-secondary">${hourly ? "Rate" : "Starting prices"}</h2>
+    <dl class="mt-3 divide-y divide-surface-800 border-y border-surface-800">
+      ${s.prices
+        .map(
+          (p) => `<div class="flex items-baseline justify-between gap-4 py-3">
+        <dt class="text-sm text-fg-secondary">${p.label}</dt>
+        <dd class="shrink-0 text-right text-base font-semibold text-fg">${priceText(p)}</dd>
+      </div>`
+        )
+        .join("")}
+    </dl>
+    <p class="mt-3 text-sm text-fg-muted">${hourly ? "For a defined project, you get one fixed price before any work starts." : s.group === "ongoing" ? "The price is agreed with you before any work starts." : "You get one fixed price before any work starts."}</p>
+  </div>`;
+}
+
 // Renders one service detail page. Suggests three siblings at the bottom — from the
 // page's own group first, so a website page points at apps and stores, not at
 // computer vision.
@@ -57,6 +76,7 @@ function detail(s) {
           <p class="mt-4 max-w-2xl text-lg leading-relaxed text-fg-secondary">${s.tagline}</p>
         </div>
       </div>
+      ${prices(s)}
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="/contact" class="btn btn-signature">Start a project ${icon("arrow", "h-4 w-4")}</a>
         <a href="/services" class="btn btn-ghost">All services</a>

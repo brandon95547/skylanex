@@ -1,5 +1,5 @@
 import { icon } from "../layout.mjs";
-import { heading, ctaBand, heroGlow, afterHero } from "../ui.mjs";
+import { heading, ctaBand, heroGlow, afterHero, cardPrice } from "../ui.mjs";
 import { services, serviceGroups } from "../../site.config.mjs";
 
 function row(s, i) {
@@ -10,6 +10,7 @@ function row(s, i) {
       <p class="eyebrow text-primary-200">${s.eyebrow}</p>
       <h3 class="mt-2 text-2xl font-bold text-fg">${s.title}</h3>
       <p class="mt-3 leading-relaxed text-fg-secondary">${s.summary}</p>
+      ${cardPrice(s)}
       <a href="/${s.slug}" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-200 hover:text-primary-200">Explore ${s.eyebrow} ${icon("arrow", "h-4 w-4")}</a>
     </div>
     <ul class="grid gap-3 ${flip ? "lg:order-1" : ""}">
@@ -31,6 +32,7 @@ function card(s) {
     <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary-500/10 text-primary-200 transition-colors group-hover:bg-primary-500/20">${icon(s.icon)}</span>
     <h3 class="text-base font-semibold text-fg">${s.eyebrow}</h3>
     <p class="mt-2 flex-1 text-sm leading-relaxed text-fg-secondary">${s.tagline}</p>
+    ${cardPrice(s)}
     <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-200">Learn more ${icon("arrow", "h-4 w-4 transition-transform group-hover:translate-x-0.5")}</span>
   </a>`;
 }

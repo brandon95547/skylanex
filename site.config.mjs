@@ -187,8 +187,7 @@ const aiTechServices = [
 // Beyond the fields the AI pages carry, these have `metaTitle`/`description` (the
 // eyebrow alone makes a weak <title>), `sections` (the body a page needs before it
 // can rank for anything), and `faqs` (rendered on the page and as FAQPage schema).
-// Nothing here quotes a price or names a client: every project is quoted after a
-// call, and the copy says so rather than inventing a number.
+// Nothing here names a client. Prices live in PRICES below, never in this copy.
 const buildServices = [
   {
     slug: "website-design",
@@ -233,7 +232,7 @@ const buildServices = [
     faqs: [
       {
         q: "How much does a website cost?",
-        a: "It depends on the number of pages, whether you need booking, a store, or custom features, and how much of the writing we do. After a short call we give you one fixed price for the whole project, not an hourly estimate that keeps growing.",
+        a: "The starting prices are at the top of this page. What moves yours is the number of pages, whether you need booking, a store, or custom features, and how much of the writing we do. After a short call we give you one fixed price for the whole project, not an hourly estimate that keeps growing.",
       },
       {
         q: "How long does a website take?",
@@ -304,7 +303,7 @@ const buildServices = [
       },
       {
         q: "How much does custom software cost?",
-        a: "It ranges widely with scope, so we scope it with you first and quote a fixed price per phase. A small internal tool and a full customer platform are very different projects, and you'll know which you're buying before work starts.",
+        a: "It starts at the price at the top of this page and rises with scope, so we scope it with you first and quote a fixed price per phase. A small internal tool and a full customer platform are very different projects, and you'll know which you're buying before work starts.",
       },
     ],
   },
@@ -583,16 +582,56 @@ const AI_ORDER = [
   "ai-consulting-strategy",
 ];
 
+// Starting prices, the one home for them on the site. `usd` is a project's starting
+// price, or the rate itself when `per` is an hour. The first line of each service is
+// the one its cards show.
+const hourly = (label) => [{ label, usd: 45, per: "an hour" }];
+const PRICES = {
+  "website-design": [
+    { label: "Business website, up to 5 pages", usd: 350 },
+    { label: "Larger website, up to 15 pages", usd: 1000 },
+    { label: "Website redesign", usd: 250 },
+    { label: "Website and app fixes", usd: 75 },
+    { label: "SEO setup", usd: 75 },
+  ],
+  "custom-software-development": [{ label: "Web app or dashboard", usd: 1000 }],
+  "mobile-app-development": [{ label: "Mobile app for iPhone or Android", usd: 2000 }],
+  "ecommerce-development": [{ label: "Online store", usd: 1000 }],
+  "ai-chatbots": [{ label: "AI chatbot", usd: 750 }],
+  "intelligent-process-automation": [{ label: "AI automation", usd: 350 }],
+  "ai-application-development": [
+    { label: "AI feature for your site or app", usd: 350 },
+    { label: "Custom AI app or agent", usd: 1500 },
+  ],
+  "natural-language-processing": hourly("Language AI work"),
+  "machine-learning-data-science": hourly("Machine learning and data work"),
+  "computer-vision-solutions": hourly("Computer vision work"),
+  "ai-consulting-strategy": hourly("AI consulting"),
+  "website-care-plans": [{ label: "Monthly website care", usd: 50, per: "a month" }],
+  "white-label-development": [{ label: "White-label work for agencies", usd: 35, per: "an hour" }],
+};
+
+export function priceText({ usd, per }) {
+  const amount = `$${usd.toLocaleString("en-US")}`;
+  if (per === "an hour") return `${amount} ${per}`;
+  return per ? `From ${amount} ${per}` : `From ${amount}`;
+}
+
 // `group` places a page on the services index and decides which siblings each page
 // suggests. The AI pages keep their slugs, which match the old phansora.com URLs
 // that 301 here.
-export const services = [
+const allServices = [
   ...buildServices.map((s) => ({ ...s, group: "build" })),
   ...[aiChatbots, ...aiTechServices]
     .sort((a, b) => AI_ORDER.indexOf(a.slug) - AI_ORDER.indexOf(b.slug))
     .map((s) => ({ ...s, group: "ai" })),
   ...ongoingServices.map((s) => ({ ...s, group: "ongoing" })),
 ];
+
+export const services = allServices.map((s) => {
+  if (!PRICES[s.slug]) throw new Error(`No price for the ${s.slug} service`);
+  return { ...s, prices: PRICES[s.slug] };
+});
 
 export const serviceGroups = [
   { key: "build", eyebrow: "Build", title: "Websites, apps & software" },

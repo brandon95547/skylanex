@@ -37,7 +37,7 @@ The changelog page starts with the first release.
 
 ## Structure
 ```
-site.config.mjs      nav, services, work, stats, site meta   (edit content here)
+site.config.mjs      nav, services and their prices, work, stats, site meta   (edit content here)
 src/layout.mjs       HTML shell: <head>, nav, mobile menu, footer, icon set
 src/ui.mjs           shared snippets (headings, CTA band, stat row, hero glow)
 src/pages/*.mjs      one module per page; service.mjs generates all 6 detail pages

@@ -1,6 +1,6 @@
 // ui.mjs — reusable content snippets shared across pages.
 import { icon } from "./layout.mjs";
-import { site, stats as statData } from "../site.config.mjs";
+import { site, stats as statData, priceText } from "../site.config.mjs";
 
 // Top padding for the section that directly follows a hero.
 //
@@ -176,3 +176,8 @@ export function ctaBadge(cls = "h-24 w-24") {
 
 // A text field, as the contact form and the footer's signup draw it.
 export const field = "w-full rounded-xl border border-surface-700 bg-surface-950/60 px-4 py-3 text-sm text-surface-100 placeholder-surface-500 outline-none transition-colors focus:border-primary-400";
+
+// The short price a service card shows. The full list is on the service's own page.
+export function cardPrice(s, cls = "mt-4") {
+  return `<p class="${cls} text-base font-semibold text-fg">${priceText(s.prices[0])}</p>`;
+}

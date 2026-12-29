@@ -1,5 +1,5 @@
 import { icon } from "../layout.mjs";
-import { heading, heroGlow, heroArtPreload, ctaBadge } from "../ui.mjs";
+import { heading, heroGlow, heroArtPreload, ctaBadge, cardPrice } from "../ui.mjs";
 import { services, site, trustedBy, stats } from "../../site.config.mjs";
 
 function serviceCard(s) {
@@ -7,6 +7,7 @@ function serviceCard(s) {
     <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary-500/10 text-primary-200 transition-colors group-hover:bg-primary-500/20">${icon(s.icon)}</span>
     <h3 class="text-base font-semibold text-fg">${s.eyebrow}</h3>
     <p class="mt-2 flex-1 text-sm leading-relaxed text-fg-secondary">${s.tagline}</p>
+    ${cardPrice(s)}
     <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-200">Learn more ${icon("arrow", "h-4 w-4 transition-transform group-hover:translate-x-0.5")}</span>
   </a>`;
 }
