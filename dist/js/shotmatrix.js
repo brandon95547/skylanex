@@ -412,10 +412,14 @@
       line.textContent = "Waiting";
     }
     n.card.appendChild(line);
-    if (c.state !== "done") return;
 
+    // A failed shot can still have had an answer (an empty 404), so the status comes first.
     var flags = el("div", "mt-2 flex flex-wrap gap-1");
     if (c.status >= 400) flags.appendChild(pill("HTTP " + c.status, BAD));
+    if (c.state !== "done") {
+      if (flags.childNodes.length) n.card.appendChild(flags);
+      return;
+    }
     if (c.overflows) flags.appendChild(pill("Scrolls sideways", WARN));
     if (c.truncated) flags.appendChild(pill("Cut at " + job.maxHeight.toLocaleString() + "px", CALM));
     if (flags.childNodes.length) n.card.appendChild(flags);
