@@ -51,6 +51,7 @@ export const privacyPage = legalPage({
       "<strong>Contact form.</strong> Your name, email address, and message. It is delivered to us as email so we can reply.",
       "<strong>Newsletter.</strong> If you sign up for email updates, we keep your address once you confirm it. Every email has an unsubscribe link.",
       "<strong>Accounts.</strong> If you sign up to use a tool here, such as Shot Matrix, we keep your name, email address and sign-in details. The account is the same one Phansora uses, and signing in sets a session cookie.",
+      "<strong>Pulse.</strong> The TikTok username you enter is used to connect to your LIVE. Comments pass through our server to your browser and are not stored. If you pay for Pulse, Square handles your card; we keep its brand and last four digits, with your subscription.",
       "<strong>Server logs.</strong> Our web server records the standard request line — IP address, page requested, timestamp, browser user agent — as every web server does. These are used to keep the site running and secure, and are not linked to anything else.",
       "<strong>Google Analytics.</strong> Which pages were opened, roughly where from, on what kind of device, and which site sent you. It uses cookies that tell a returning visitor from a new one. Google processes this for us; see <a class=\"text-primary-200 underline underline-offset-4 hover:text-fg\" href=\"https://policies.google.com/technologies/partner-sites\">how Google uses it</a>. You can block the cookies in your browser, or use Google's <a class=\"text-primary-200 underline underline-offset-4 hover:text-fg\" href=\"https://tools.google.com/dlpage/gaoptout\">opt-out add-on</a>.",
     ])}</div>`,
@@ -83,11 +84,20 @@ export const termsPage = legalPage({
   file: "terms.html",
   title: "Terms of Service",
   description: "The terms that apply to using the " + site.name + " website.",
-  updated: "September 2026",
+  updated: "December 2026",
   body: [
     `<div>${h("What these cover")}${p(
       `These terms apply to this website. They do not govern any project we do together — that is covered by the written agreement for that engagement, and where the two differ, the agreement wins.`
     )}</div>`,
+    `<div id="pulse">${h("Pulse")}${p(
+      "Pulse reads the comments on a TikTok LIVE out loud. These terms also apply when you use it:"
+    )}${ul([
+      "<strong>Your own LIVE.</strong> You need a Skylanex account, and you may connect Pulse only to a LIVE that is yours.",
+      "<strong>Price.</strong> The free plan costs nothing. The paid plan is $10 a month, charged to your card by Square when you subscribe and then every month until you cancel.",
+      "<strong>Canceling.</strong> Cancel at any time in Pulse, under Plan. It will not renew, and the paid features work until the end of the time you have paid for. Part months are not refunded.",
+      "<strong>TikTok.</strong> Pulse is not made or endorsed by TikTok. TikTok offers no official way to read comments, so Pulse may stop working, or miss comments, without warning. You are responsible for following TikTok’s rules.",
+      "<strong>What it reads.</strong> Comments are written by other people, and filters cannot catch everything.",
+    ])}</div>`,
     `<div>${h("Using the site")}${p(
       "You may read, share, and link to anything here. You may not attempt to disrupt the site, access parts of it that are not public, or use automated means to overload it."
     )}</div>`,

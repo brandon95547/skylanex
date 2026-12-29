@@ -1,8 +1,9 @@
-// product-page.mjs — the page of a product that isn't out yet but has something to show.
+// product-page.mjs — the page of a product with a screen to show, whether it is out yet or not.
 //
 // Talari, Motius, Pulse and Mercavo share this layout and differ only in words and
 // pictures, which live in their own page modules. It follows /phansora: a centred title,
 // the real screen, a strip of what it does, then a second screen beside a panel.
+// A product on sale also passes `app` (where it opens) and `plans`.
 import { icon } from "./layout.mjs";
 import { heroGlow, afterHero, capabilityStrip, ctaBand } from "./ui.mjs";
 
@@ -30,7 +31,27 @@ function screen(picture, { sizes, first = false }) {
   </figure>`;
 }
 
-export function comingSoonPage({ name, slug, metaTitle, description, eyebrow, tagline, intro, hero, capabilities, detail, status, cta }) {
+/** The prices of a product on sale, one card a plan. */
+function planCards({ title, sub, items }) {
+  return `<div class="reveal mt-24 max-w-2xl">
+        <h2 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">${title}</h2>
+        <p class="mt-3 text-lg leading-relaxed text-fg-secondary">${sub}</p>
+      </div>
+      <div class="reveal mt-8 grid gap-5 sm:grid-cols-2">
+        ${items
+          .map(
+            (plan) => `<div class="rounded-2xl border border-surface-800 bg-surface-900/60 p-6">
+          <h3 class="font-semibold text-fg">${plan.name}</h3>
+          <p class="mt-2 text-3xl font-bold text-fg">${plan.price}</p>
+          <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-fg-secondary">${plan.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+        </div>`
+          )
+          .join("")}
+      </div>`;
+}
+
+export function productPage({ name, slug, metaTitle, description, eyebrow, tagline, intro, hero, capabilities, detail, plans, status, cta, app }) {
+  const action = app || { href: "/contact", label: "Tell us you want it", note: "Coming soon", icon: "clock" };
   return {
     path: `/products/${slug}`,
     file: `products/${slug}.html`,
@@ -51,10 +72,10 @@ export function comingSoonPage({ name, slug, metaTitle, description, eyebrow, ta
         <p class="mt-5 text-xl font-semibold text-fg">${tagline}</p>
         <p class="mt-3 text-lg leading-relaxed text-fg-secondary">${intro}</p>
         <p class="mt-6 inline-flex items-center gap-2 rounded-lg border border-surface-700 bg-surface-900 px-3 py-2 text-sm text-fg-secondary">
-          ${icon("clock", "h-4 w-4")} Coming soon
+          ${icon(action.icon, "h-4 w-4")} ${action.note}
         </p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <a href="/contact" class="btn btn-signature min-h-[3.25rem] px-6 text-base">Tell us you want it ${icon("arrow", "h-4 w-4")}</a>
+          <a href="${action.href}" class="btn btn-signature min-h-[3.25rem] px-6 text-base">${action.label} ${icon("arrow", "h-4 w-4")}</a>
           <a href="/products" class="btn btn-ghost min-h-[3.25rem] px-6 text-base">See all products</a>
         </div>
       </div>
@@ -86,6 +107,8 @@ export function comingSoonPage({ name, slug, metaTitle, description, eyebrow, ta
         </ol>
         ${screen(detail.screen, { sizes: "(min-width: 1216px) 650px, (min-width: 1024px) 54vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)" })}
       </div>
+
+      ${plans ? planCards(plans) : ""}
 
       <div class="reveal mt-20 rounded-2xl border border-surface-800 bg-surface-900/40 p-6 sm:p-8">
         <h2 class="text-xl font-bold text-fg">Where it stands</h2>

@@ -1,4 +1,4 @@
-import { comingSoonPage } from "../product-page.mjs";
+import { productPage } from "../product-page.mjs";
 
 // Mercavo isn't running anywhere we can photograph, so its two pictures are drawings and
 // say so. What the page claims comes from the plugin's own README.
@@ -69,7 +69,7 @@ const orders = `<div class="p-5 text-sm sm:p-8">
   </div>
 </div>`;
 
-export const mercavoPage = comingSoonPage({
+export const mercavoPage = productPage({
   name: "Mercavo",
   slug: "mercavo",
   metaTitle: "Mercavo — WordPress commerce without WooCommerce · Skylanex",

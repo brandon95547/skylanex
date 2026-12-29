@@ -1,7 +1,7 @@
-import { comingSoonPage } from "../product-page.mjs";
+import { productPage } from "../product-page.mjs";
 
 // The screenshots are of the real app, signed in as a demo player.
-export const motiusPage = comingSoonPage({
+export const motiusPage = productPage({
   name: "Motius",
   slug: "motius",
   metaTitle: "Motius — learn piano in your browser · Skylanex",

@@ -1,7 +1,7 @@
-import { comingSoonPage } from "../product-page.mjs";
+import { productPage } from "../product-page.mjs";
 
 // The screenshots are of the real studio, with a sample book.
-export const talariPage = comingSoonPage({
+export const talariPage = productPage({
   name: "Talari",
   slug: "talari",
   metaTitle: "Talari — design illustrated books · Skylanex",
