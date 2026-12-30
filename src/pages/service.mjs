@@ -58,6 +58,27 @@ function prices(s) {
   </div>`;
 }
 
+// The towns a service serves and how its clients meet us. Only a service whose
+// site.config entry carries `whereWeWork` renders it; the copy is data there, the
+// layout is here so a second service can add the band without a new template.
+// The leading newline keeps it on its own line after `sections()`; an absent band
+// returns nothing, so the other service pages build byte-for-byte as before.
+function whereWeWork(s) {
+  const w = s.whereWeWork;
+  if (!w) return "";
+  return `
+  <section class="border-y border-surface-800 px-5 py-16 sm:px-8">
+    <div class="mx-auto max-w-5xl">
+      <p class="eyebrow text-primary-200">${w.eyebrow}</p>
+      <h2 class="mt-3 text-2xl font-bold text-fg sm:text-3xl">${w.title}</h2>
+      ${w.paragraphs.map((p) => `<p class="mt-4 max-w-2xl leading-relaxed text-fg-secondary">${p}</p>`).join("")}
+      <ul class="mt-8 flex flex-wrap gap-2">
+        ${w.towns.map((t) => `<li class="rounded-full border border-surface-700 px-3.5 py-1.5 text-sm text-fg-secondary">${t}</li>`).join("")}
+      </ul>
+    </div>
+  </section>`;
+}
+
 // Renders one service detail page. Suggests three siblings at the bottom — from the
 // page's own group first, so a website page points at apps and stores, not at
 // computer vision.
@@ -115,7 +136,7 @@ function detail(s) {
     </div>
   </section>
 
-  ${sections(s)}
+  ${sections(s)}${whereWeWork(s)}
   ${faq(s)}
 
   <section class="px-5 pb-20 sm:px-8">

@@ -34,8 +34,13 @@ const HERO_ART = {
 export const home = {
   path: "/",
   file: "index.html",
-  title: null,
-  description: site.description,
+  // `title` is the hero heading, in one place: the hero prints it and the social card
+  // (scripts/og-cards.mjs) uses it as its headline. `metaTitle` is the search title,
+  // which names the town the studio is near (local search, Dec 2026).
+  title: "Websites, apps & AI for Carolina businesses",
+  metaTitle: "Skylanex — Websites, Apps & AI Software in Shelby, NC",
+  description:
+    "Websites, apps and AI tools for businesses in Shelby, Gastonia, Gaffney, Spartanburg and Charlotte. Based in Mooresboro, NC.",
   preload: heroArtPreload(HERO_ART),
   render: () => `
   ${heroGlow(`
@@ -43,7 +48,7 @@ export const home = {
       <div class="max-w-xl">
         <p class="reveal eyebrow mb-4 text-primary-200">AI. Software. Outcomes.</p>
         <h1 class="reveal text-4xl font-extrabold leading-[1.08] tracking-tight text-fg sm:text-5xl lg:text-[3.5rem]">
-          We build intelligent software that works.
+          ${home.title}
         </h1>
         <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-fg-secondary">
           Websites, web and mobile apps, and custom AI software — we turn complex ideas into reliable products that drive real results.

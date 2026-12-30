@@ -65,11 +65,10 @@ function eyebrowFor(page) {
   return named[p] || "Services";
 }
 
-// The home page has no `title` (its <title> is the brand line), so it needs its own
-// headline — "Skylanex" alone would waste the largest type on the card on a word the
-// wordmark already says.
+// Every page's `title` is its on-page h1 (home's too, since Dec 2026), so the card
+// headline is read from the page rather than typed a second time here. A page with
+// none falls back to the brand, which the wordmark above already says.
 function headlineFor(page) {
-  if (page.path === "/") return "We build intelligent software that works.";
   return page.title || site.name;
 }
 

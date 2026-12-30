@@ -193,10 +193,10 @@ const buildServices = [
     slug: "website-design",
     icon: "browser",
     eyebrow: "Website Design & WordPress",
-    metaTitle: "Website Design & WordPress Development · Skylanex",
+    metaTitle: "Web Design in Shelby, Gastonia & Gaffney · Skylanex",
     description:
       "Custom website design and WordPress development — fast, mobile-first sites built to turn visitors into calls, bookings, and sales. Redesigns and fixes too.",
-    title: "Websites built to bring in business",
+    title: "Websites that bring in business, from Shelby to Spartanburg",
     tagline: "Custom design, fast builds, and WordPress done properly — for a new site, a redesign, or a site that just needs fixing.",
     summary:
       "We design and build websites around the one thing your business needs a visitor to do — call, book, buy, or get in touch — and make them fast on the phone in their pocket.",
@@ -213,6 +213,18 @@ const buildServices = [
       "Forms, booking & analytics",
       "Redesigns, migrations & fixes",
     ],
+    // Local search (Marketing/Local search suggestions 2026-12-27): the towns nearest
+    // the studio, named in text a visitor reads. One page serves this whole area —
+    // deliberately no page per town, which Google treats as spam.
+    whereWeWork: {
+      eyebrow: "Where we work",
+      title: "Shelby, Gastonia, Gaffney, Spartanburg and the towns around them",
+      paragraphs: [
+        "We're based in Mooresboro, NC, between Charlotte and Greenville–Spartanburg, and we build websites for businesses across the western Carolinas.",
+        "If you're in Shelby, Gastonia, Gaffney, Spartanburg or Charlotte, we can meet in person. Everywhere else — or whenever a call is easier — we work by phone and video call, sharing the screen so you see the site as it comes together.",
+      ],
+      towns: ["Shelby, NC", "Gastonia, NC", "Gaffney, SC", "Spartanburg, SC", "Charlotte, NC"],
+    },
     sections: [
       {
         h: "A new site, a redesign, or a rescue",
@@ -1561,11 +1573,11 @@ export const industryPages = [
     // ran to 75 chars and search results cut off the part naming what the page is.
     conceptNoun: "law firm",
     h1: "Law firm websites built to turn a search into a signed client",
-    metaTitle: "Law Firm Web Design & Development · Skylanex",
+    metaTitle: "Law Firm Web Design in North & South Carolina · Skylanex",
     description:
       "Custom law firm website design and development — practice-area architecture, intake that routes, bar-compliant disclaimers, and local SEO. See six original law firm design concepts.",
     lede:
-      "Someone searching for an attorney is usually having a bad week. They are anxious, comparing three firms in three tabs, and deciding in seconds whether yours looks like it can handle their problem. Everything below is built around that moment.",
+      "Someone searching for an attorney is usually having a bad week. They are anxious, comparing three firms in three tabs, and deciding in seconds whether yours looks like it can handle their problem. Everything below is built around that moment. We design and build websites for law firms in Charlotte, Gastonia, Shelby, Spartanburg and across the Carolinas.",
     conceptsTitle: "Built for Law Firms. Designed to Grow Your Practice.",
     conceptsSub:
       "Each targets a different practice area and a different kind of client — a different tone, structure, and first impression.",
@@ -1789,11 +1801,11 @@ export const industryPages = [
     eyebrow: "Medical & Dental Web Design",
     conceptNoun: "healthcare",
     h1: "Medical and dental websites built to fill the schedule",
-    metaTitle: "Medical & Dental Web Design · Skylanex",
+    metaTitle: "Medical & Dental Web Design in North & South Carolina · Skylanex",
     description:
       "Custom medical and dental website design — online scheduling, insurance transparency, patient intake, and local SEO. See six original healthcare design concepts.",
     lede:
-      "A patient choosing a practice decides on three things in seconds: can they get seen soon, are they covered, and does this place feel safe. Surface all three immediately and connect the booking button to the system you already run — everything below is built around that moment.",
+      "A patient choosing a practice decides on three things in seconds: can they get seen soon, are they covered, and does this place feel safe. Surface all three immediately and connect the booking button to the system you already run — everything below is built around that moment. We design and build websites for medical and dental practices in Charlotte, Gastonia, Shelby, Spartanburg and across the Carolinas.",
     conceptsTitle: "Built for Medical & Dental. Designed to Fill Your Schedule.",
     conceptsSub:
       "Each targets a different kind of practice and patient — a different tone, structure, and first impression.",
