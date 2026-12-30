@@ -1,5 +1,5 @@
 import { icon } from "../layout.mjs";
-import { heading, ctaBand, heroGlow, afterHero, cardPrice } from "../ui.mjs";
+import { heading, ctaBand, heroGlow, afterHero, cardPrice, bookHref } from "../ui.mjs";
 import { services, serviceGroups } from "../../site.config.mjs";
 
 function row(s, i) {
@@ -68,6 +68,6 @@ export const servicesPage = {
   `)}
   <div class="${afterHero}"></div>
   ${serviceGroups.map(group).join("\n")}
-  ${ctaBand({ title: "Not sure which you need?", sub: "That’s fine — most projects blend a few. Tell us the problem and we’ll map it to the right approach.", primaryLabel: "Book a call" })}
+  ${ctaBand({ title: "Not sure which you need?", sub: "That’s fine — most projects blend a few. Tell us the problem and we’ll map it to the right approach.", primaryLabel: "Book a call", primaryHref: bookHref() })}
   `,
 };

@@ -320,5 +320,8 @@ export function jsonLdForPage(page) {
       { "@context": "https://schema.org", "@type": "ContactPage", url: absUrl("/contact") },
     ];
   }
+  if (page.path === "/book") {
+    return [breadcrumb([home, { name: "Book a call", path: "/book" }])];
+  }
   return [];
 }

@@ -61,6 +61,7 @@ function eyebrowFor(page) {
     "/terms": "Legal",
     "/about": "About the studio",
     "/contact": "Start a project",
+    "/book": "Book a call",
   };
   return named[p] || "Services";
 }

@@ -13,6 +13,13 @@ export const site = {
     "Skylanex is an independent software studio — we design and build websites, web and mobile apps, and custom AI software for businesses of every size.",
   phansoraUrl: "https://www.phansora.com",
   twitter: "@_skylanex_",
+  // The free intro call. `url` is the hosted scheduling page (Calendly, Cal.com, …) that
+  // holds the times and the calendar. While it is blank, "Book a call" goes to /contact
+  // and /book is kept out of search.
+  booking: {
+    url: "",
+    minutes: 30,
+  },
   // Where the studio says it is. `line` is the sentence the homepage and footer show;
   // `served` is the Organization schema's areaServed. Mooresboro itself is too small to
   // be a search term, so the site names the two metros it sits between. Remote clients

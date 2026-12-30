@@ -23,6 +23,7 @@ import { phansoraPage } from "./pages/phansora.mjs";
 import { updatePages } from "./pages/updates.mjs";
 import { aboutPage } from "./pages/about.mjs";
 import { contactPage } from "./pages/contact.mjs";
+import { bookPage } from "./pages/book.mjs";
 import { privacyPage, termsPage } from "./pages/legal.mjs";
 import { loginPage, signupPage } from "./pages/account.mjs";
 
@@ -45,6 +46,7 @@ export const pages = [
   ...updatePages,
   aboutPage,
   contactPage,
+  bookPage,
   privacyPage,
   termsPage,
   loginPage,

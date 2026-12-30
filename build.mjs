@@ -215,6 +215,7 @@ function build() {
       ["Shot Matrix — free cross-browser, cross-device screenshots", "/products/shot-matrix"],
       ["About", "/about"],
       ["Contact", "/contact"],
+      ...(site.booking.url ? [["Book a free 30-minute call", "/book"]] : []),
     ]
       .map(([name, p]) => `- [${name}](${absUrl(p)})`)
       .join("\n") +

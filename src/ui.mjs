@@ -24,6 +24,12 @@ export function heading({ eyebrow, title, sub, center = true, light = false }) {
   </div>`;
 }
 
+// Where a "Book a call" button goes: the booking page once a scheduling link is set,
+// otherwise the contact form — the only way in until then.
+export function bookHref() {
+  return site.booking.url ? "/book" : "/contact";
+}
+
 export function ctaBand({ title, sub, primaryLabel = "Start a project", primaryHref = "/contact" } = {}) {
   return `<section class="px-5 pb-24 sm:px-8">
     <div class="reveal cta-field relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-primary-500/20 px-6 py-14 text-center sm:px-12">

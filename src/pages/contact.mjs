@@ -60,6 +60,7 @@ export const contactPage = {
         <div class="rounded-2xl border border-surface-800 bg-surface-900/50 p-6">
           <h2 class="text-sm font-semibold text-fg">Prefer direct?</h2>
           <div class="mt-4 space-y-3 text-sm">
+            ${site.booking.url ? `<a href="/book" class="flex items-center gap-3 text-surface-200 hover:text-fg">${icon("calendar", "h-4 w-4 text-primary-200")} Book a free ${site.booking.minutes}-minute call</a>` : ""}
             <a href="mailto:${site.email}" class="flex items-center gap-3 text-surface-200 hover:text-fg">${icon("mail", "h-4 w-4 text-primary-200")} ${site.email}</a>
           </div>
         </div>
