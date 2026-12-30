@@ -7,6 +7,10 @@
 // there is. The service deletes its copy the moment the zip has been sent, so the page
 // keeps the file it received, and "Save zip" saves that rather than asking again.
 //
+// The small preview in each result is read out of that same zip, in this browser, the
+// moment it arrives (shotmatrix-previews.js): the above-the-fold shots are already in
+// it, so nothing is kept on the server for the page to show.
+//
 // Everything the service or a visitor supplies — the address, the host, error messages,
 // the list of failed requests — is written with textContent or as an attribute, never as
 // HTML. The page is showing strangers' input back to strangers.
@@ -261,9 +265,17 @@
     try { history.replaceState(null, "", location.pathname); } catch (err) { /* sandboxed */ }
   }
 
+  function releasePreviews() {
+    if (!current) return;
+    current.urls.forEach(function (u) { URL.revokeObjectURL(u); });
+    current.urls = [];
+    current.shots = {};
+  }
+
   function attach(id, scroll) {
     clearTimeout(pollTimer);
-    current = { id: id, built: false, nodes: {}, seen: {}, misses: 0, finished: false };
+    releasePreviews();
+    current = { id: id, built: false, nodes: {}, seen: {}, misses: 0, finished: false, shots: {}, urls: [], previewNote: "" };
     // The run's id rides in the address while it runs, so a reload picks it back up.
     try { history.replaceState(null, "", "#run=" + id); } catch (err) { /* sandboxed */ }
     section.hidden = false;
@@ -309,6 +321,7 @@
   }
 
   function gone(message) {
+    releasePreviews();
     setRunning(false);
     ui.host.textContent = "This run is gone";
     ui.status.textContent = message || "Screenshots are deleted once they’re downloaded, or 10 minutes after the run finishes. Start a new run above.";
@@ -393,7 +406,18 @@
     current.seen[key] = sig;
 
     n.card.textContent = "";
+    n.frame = null;
     n.card.appendChild(el("p", "font-semibold text-fg", engineLabel[c.engine] || c.engine));
+    if (c.state === "done") {
+      // The box is held at the shot's own proportions from the first paint, capped at a
+      // small height so a phone's tall portrait shot still reads as a thumbnail: the
+      // preview lands in it without moving anything, cropped to the top of the page.
+      var frame = el("div", "mt-3 max-h-80 w-full overflow-hidden rounded-lg bg-surface-950 ring-1 ring-inset ring-surface-800" + (n.vp.width && n.vp.height ? "" : " aspect-[16/10]"));
+      if (n.vp.width && n.vp.height) frame.style.aspectRatio = n.vp.width + " / " + n.vp.height;
+      n.frame = frame;
+      n.card.appendChild(frame);
+      paintFrame(n, key);
+    }
     var line = el("p", "mt-1");
     if (c.state === "done") {
       line.className = "mt-1 text-fg-secondary";
@@ -432,6 +456,70 @@
       details.appendChild(list);
       n.card.appendChild(details);
     }
+  }
+
+  // ── previews: read out of the zip, in this browser ─────────────────────────
+  // Each result's frame holds the above-the-fold shot the service already put in the zip.
+  // Until the zip arrives it says so; once it does, the JPEG is shown from a blob URL
+  // pointing into the zip in memory. Nothing is fetched from the server to draw these.
+  function frameNote(text) {
+    return el("span", "flex h-full w-full items-center justify-center px-3 text-center text-xs leading-relaxed text-fg-muted", text);
+  }
+
+  function paintFrame(n, key) {
+    if (!n.frame) return;
+    n.frame.textContent = "";
+    var url = current.shots[key];
+    if (!url) {
+      n.frame.appendChild(frameNote(current.previewNote || "Preview appears once the zip is downloaded."));
+      return;
+    }
+    var img = el("img", "h-full w-full object-cover object-top");
+    img.alt = (engineLabel[n.engine] || n.engine) + " capture of the top of the page at " + n.vp.label + ", " + n.vp.width + " × " + n.vp.height;
+    img.width = n.vp.width;
+    img.height = n.vp.height;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", function () {
+      n.frame.textContent = "";
+      n.frame.appendChild(frameNote("Preview unavailable."));
+    }, { once: true });
+    img.src = url;
+    n.frame.appendChild(img);
+  }
+
+  function repaintFrames(run) {
+    Object.keys(run.nodes).forEach(function (key) {
+      var n = run.nodes[key];
+      if (n && n.frame) paintFrame(n, key);
+    });
+  }
+
+  function showPreviews(job, blob) {
+    var run = current;
+    if (!run || run.id !== job.id) return;
+    if (!window.ShotMatrixPreviews) {
+      run.previewNote = "Preview unavailable.";
+      repaintFrames(run);
+      return;
+    }
+    window.ShotMatrixPreviews.foldShots(blob)
+      .then(function (shots) {
+        if (current !== run) return;
+        Object.keys(shots).forEach(function (key) {
+          if (!run.nodes[key]) return;
+          var url = URL.createObjectURL(shots[key]);
+          run.shots[key] = url;
+          run.urls.push(url);
+        });
+        run.previewNote = "This shot has no preview in the zip.";
+        repaintFrames(run);
+      })
+      .catch(function () {
+        if (current !== run) return;
+        run.previewNote = "Preview unavailable.";
+        repaintFrames(run);
+      });
   }
 
   // ── the zip: fetched once, kept here ───────────────────────────────────────
@@ -473,8 +561,9 @@
         saved = { blob: blob, name: name };
         save();
         ui.actions.hidden = false;
-        ui.download.textContent = "Downloaded " + name + " (" + size(blob.size) + "). Nothing is kept on our server: our copy was deleted as it downloaded.";
+        ui.download.textContent = "Downloaded " + name + " (" + size(blob.size) + "). Nothing is kept on our server: our copy was deleted as it downloaded, and the previews below are read out of the zip in your browser.";
         clearHash();
+        showPreviews(job, blob);
       })
       .catch(function (err) {
         if (err && err.gone) {
@@ -484,6 +573,10 @@
         }
         if (err && err.login) { sessionEnded(); return; }
         // Cut off part-way: the service keeps the run for a retry until it expires.
+        if (current && current.id === job.id) {
+          current.previewNote = "Preview comes with the zip — try the download again.";
+          repaintFrames(current);
+        }
         ui.download.textContent = "The download didn’t finish. ";
         ui.download.appendChild(link("Try again", function () { download(job); }));
         if (job.expiresAt) ui.download.appendChild(document.createTextNode(" — it’s kept until " + clock(job.expiresAt) + "."));

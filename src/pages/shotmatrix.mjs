@@ -116,8 +116,10 @@ function tool() {
 
 // The run's progress and then its report live here once a run starts; the script builds
 // them. `hidden` until then, so a visitor who never presses the button never sees an empty
-// frame. The screenshots themselves are never shown: they arrive as one zip, downloaded
-// the moment the run finishes, and the service deletes its copy as the download completes.
+// frame. The full screenshots arrive as one zip, downloaded the moment the run finishes,
+// and the service deletes its copy as the download completes. The small previews under
+// each result are the above-the-fold shots already inside that zip, read out in the
+// browser after it arrives (assets/js/shotmatrix-previews.js) — nothing extra is stored.
 function results() {
   return `<section id="sm-results" class="scroll-mt-24 px-5 ${afterHero} sm:px-8" hidden aria-labelledby="sm-results-title">
     <div class="mx-auto max-w-6xl">
@@ -154,7 +156,7 @@ const CHECKS = [
   {
     icon: "eye",
     title: "What a picture can’t show",
-    body: "Each shot is flagged if the page scrolls sideways, if a stylesheet, font, script or image failed to load, if it threw a JavaScript error, or if the server answered with an error page. The page lists what it found; the zip’s report.json has every detail.",
+    body: "Each shot is flagged if the page scrolls sideways, if a stylesheet, font, script or image failed to load, if it threw a JavaScript error, or if the server answered with an error page. The page shows a small preview of each shot and lists what it found; the zip’s report.json has every detail.",
   },
 ];
 
@@ -164,7 +166,7 @@ const DETAILS = [
   ["Rendered at 1x.", "Full-page shots stop at 10,000px tall. The terminal version below has no limit and uses each device’s real pixel density."],
   ["Firefox has no mobile mode.", "Its phone-width shots get the width, which is what most responsive CSS keys on, but not touch."],
   ["WebKit is the engine, not the app.", "These are Playwright’s builds of Safari’s engine. Read those shots as “WebKit says”, not “Safari says”."],
-  ["Yours, then gone.", "Up to six runs an hour per account, one at a time. The zip is the only copy: ours is deleted the moment it downloads, or 10 minutes after the run if it never does."],
+  ["Yours, then gone.", "Up to six runs an hour per account, one at a time. The zip is the only copy: ours is deleted the moment it downloads, or 10 minutes after the run if it never does. The small previews are read out of the zip in your browser, so nothing extra is kept."],
 ];
 
 export const shotMatrixPage = {
@@ -174,7 +176,7 @@ export const shotMatrixPage = {
   metaTitle: "Shot Matrix — free cross-browser screenshot tool · Skylanex",
   description:
     "Free cross-browser screenshot tool: capture any page in Chromium, Firefox and WebKit at eight device widths, and catch layout breaks and failed requests.",
-  scripts: ["/js/shotmatrix.js"],
+  scripts: ["/js/shotmatrix-previews.js", "/js/shotmatrix.js"],
   render: () => `
   ${heroGlow(`
     <div class="mx-auto max-w-page px-5 pb-24 pt-16 sm:px-8 sm:pt-20">
