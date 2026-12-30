@@ -17,7 +17,7 @@ export const site = {
   // holds the times and the calendar. While it is blank, "Book a call" goes to /contact
   // and /book is kept out of search.
   booking: {
-    url: "",
+    url: "https://calendly.com/brandon95547/30min",
     minutes: 30,
   },
   // Where the studio says it is. `line` is the sentence the homepage and footer show;

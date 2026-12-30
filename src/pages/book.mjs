@@ -6,7 +6,7 @@ const minutes = site.booking.minutes;
 const url = site.booking.url;
 
 const callPoints = [
-  `${minutes} minutes, by video call or phone — whichever suits you.`,
+  `${minutes} minutes, by video call over Google Meet.`,
   "A look at what you’re building and what’s getting in the way.",
   "An honest answer on the best approach — including if AI isn’t the right tool.",
   "Clear next steps, and a rough idea of cost and timing.",

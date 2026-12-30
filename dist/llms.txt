@@ -40,3 +40,4 @@ Skylanex is an independent software studio led by Brandon Sanders. We design and
 - [Shot Matrix — free cross-browser, cross-device screenshots](https://www.skylanex.com/products/shot-matrix/)
 - [About](https://www.skylanex.com/about/)
 - [Contact](https://www.skylanex.com/contact/)
+- [Book a free 30-minute call](https://www.skylanex.com/book/)
